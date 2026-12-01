@@ -4,11 +4,10 @@ import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react'
-import { useCatalogProducts } from '@/lib/admin-storage'
+import { useCatalogProducts, getAdminEditedProductIds } from '@/lib/admin-storage'
 import { useStoreInteractive } from '@/components/StoreInteractiveProvider'
 import { InkFlutedHero } from '@/components/InkFlutedHero'
 import { HolidayOrnamentBadge } from '@/components/HolidayAmbience'
-import { ADMIN_IMAGE_STORAGE_KEY } from '@/components/ProductCard'
 
 type CategoryTab =
   | 'descuentos'
@@ -30,7 +29,6 @@ const CATEGORY_TABS: { slug: CategoryTab; label: string; isPromo?: boolean }[] =
 export function HomeInteractive() {
   const { openWhatsApp } = useStoreInteractive()
   const [selectedCategory, setSelectedCategory] = useState<CategoryTab>('descuentos')
-  const [customImages, setCustomImages] = useState<Record<string, string>>({})
   const [carouselStatus, setCarouselStatus] = useState('')
   const [isDragging, setIsDragging] = useState(false)
 
@@ -50,24 +48,6 @@ export function HomeInteractive() {
     autoPausedUntilRef.current = performance.now() + ms
   }, [])
 
-  useEffect(() => {
-    const sync = () => {
-      try {
-        const raw = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
-        setCustomImages(raw ? JSON.parse(raw) : {})
-      } catch {
-        setCustomImages({})
-      }
-    }
-    sync()
-    window.addEventListener('storage', sync)
-    window.addEventListener('don-bolivia-images-updated', sync)
-    return () => {
-      window.removeEventListener('storage', sync)
-      window.removeEventListener('don-bolivia-images-updated', sync)
-    }
-  }, [])
-
   const { products: allProducts } = useCatalogProducts()
 
   const publishedProducts = useMemo(
@@ -75,18 +55,29 @@ export function HomeInteractive() {
     [allProducts]
   )
 
-  // All 22 distinct Fin de Año offers from the PDF (1 representative card per offer group, ordered by PDF order)
+  // All distinct Fin de Año offers (1 representative card per offer group).
+  // If any variant inside a sale_group was customized in Admin (photo/price/gallery),
+  // prefer that edited variant so Admin changes always show up immediately on Home.
   const holidayOffers = useMemo(() => {
-    const seenGroups = new Set<string>()
-    const offers = publishedProducts
+    const editedIds = getAdminEditedProductIds()
+    const grouped = new Map<string, typeof publishedProducts>()
+
+    const onSaleList = publishedProducts
       .filter(p => p.on_sale && p.sale_group)
       .sort((a, b) => (a.sale_group || '').localeCompare(b.sale_group || ''))
-      .filter(p => {
-        const key = p.sale_group || p.id
-        if (seenGroups.has(key)) return false
-        seenGroups.add(key)
-        return true
-      })
+
+    for (const p of onSaleList) {
+      const key = p.sale_group || p.id
+      const arr = grouped.get(key)
+      if (arr) arr.push(p)
+      else grouped.set(key, [p])
+    }
+
+    const offers: typeof publishedProducts = []
+    for (const variants of grouped.values()) {
+      const editedVariant = variants.find(v => editedIds.has(v.id))
+      offers.push(editedVariant || variants[0])
+    }
     return offers
   }, [publishedProducts])
 
@@ -425,9 +416,10 @@ export function HomeInteractive() {
             {carouselSlides.map((product, index) => {
               const isClone = showcaseProducts.length >= 3 && index >= showcaseProducts.length
               const imgUrl =
-                customImages[product.id] ||
-                product.primary_image_url ||
-                product.images?.[0]?.url
+                product.images?.[0]?.url ||
+                product.primary_image_url
+              const photoCount = product.images?.length || (imgUrl ? 1 : 0)
+              const isDataImg = Boolean(imgUrl && imgUrl.startsWith('data:'))
               const displayTitle =
                 isPromoTab && product.sale_label
                   ? `Sire ${product.sale_label}`
@@ -475,16 +467,48 @@ export function HomeInteractive() {
                       </div>
                     ) : null}
 
+                    {photoCount > 1 && (
+                      <span
+                        style={{
+                          position: 'absolute',
+                          right: '10px',
+                          bottom: '10px',
+                          zIndex: 4,
+                          padding: '3px 8px',
+                          borderRadius: '999px',
+                          background: 'rgba(20, 20, 19, 0.78)',
+                          color: '#FAF8F5',
+                          fontSize: '0.6875rem',
+                          fontWeight: 600,
+                          letterSpacing: '0.04em',
+                          backdropFilter: 'blur(4px)',
+                        }}
+                      >
+                        {photoCount} fotos
+                      </span>
+                    )}
+
                     {imgUrl ? (
-                      <Image
-                        src={imgUrl}
-                        alt={product.name}
-                        fill
-                        sizes="(max-width: 640px) 240px, 275px"
-                        className="lux-marquee-card__img"
-                        loading={index < 4 ? 'eager' : 'lazy'}
-                        draggable={false}
-                      />
+                      isDataImg ? (
+                        <img
+                          src={imgUrl}
+                          alt={product.name}
+                          className="lux-marquee-card__img"
+                          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+                          loading={index < 4 ? 'eager' : 'lazy'}
+                          draggable={false}
+                        />
+                      ) : (
+                        <Image
+                          src={imgUrl}
+                          alt={product.name}
+                          fill
+                          sizes="(max-width: 640px) 240px, 275px"
+                          className="lux-marquee-card__img"
+                          loading={index < 4 ? 'eager' : 'lazy'}
+                          draggable={false}
+                        />
+                      )
                     ) : (
                       <div className="lux-mono-placeholder">
                         <span className="lux-mono-placeholder__brand">

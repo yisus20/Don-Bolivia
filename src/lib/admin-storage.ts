@@ -124,90 +124,111 @@ export function notifyCatalogUpdated() {
   window.dispatchEvent(new Event('don-bolivia-catalog-updated'))
 }
 
-export function saveNewCustomProduct(newProduct: Product, imageUrls?: string | string[]) {
-  if (typeof window === 'undefined') return
+export function saveNewCustomProduct(
+  newProduct: Product,
+  imageUrls?: string | string[]
+): { ok: boolean; error?: string } {
+  if (typeof window === 'undefined') return { ok: false, error: 'Entorno sin navegador' }
   const urls = Array.isArray(imageUrls)
     ? imageUrls.map(u => u.trim()).filter(Boolean)
     : imageUrls?.trim()
       ? [imageUrls.trim()]
       : []
 
+  // Store image URLs in ADMIN_GALLERY_STORAGE_KEY only (avoid duplicating base64 in customList & imagesMap)
   const productToSave: Product = {
     ...newProduct,
-    primary_image_url: urls[0] || newProduct.primary_image_url,
-    images: urls.length > 0 ? buildProductImages(newProduct.id, newProduct.name, urls) : newProduct.images || [],
+    primary_image_url: urls[0] && !urls[0].startsWith('data:') ? urls[0] : newProduct.primary_image_url,
+    images: [],
   }
 
-  const rawCustom = window.localStorage.getItem(ADMIN_CUSTOM_PRODUCTS_KEY)
-  const customList: Product[] = rawCustom ? JSON.parse(rawCustom) : []
-  customList.unshift(productToSave)
-  window.localStorage.setItem(ADMIN_CUSTOM_PRODUCTS_KEY, JSON.stringify(customList))
+  try {
+    const rawCustom = window.localStorage.getItem(ADMIN_CUSTOM_PRODUCTS_KEY)
+    const customList: Product[] = rawCustom ? JSON.parse(rawCustom) : []
+    customList.unshift(productToSave)
+    window.localStorage.setItem(ADMIN_CUSTOM_PRODUCTS_KEY, JSON.stringify(customList))
 
-  if (urls.length > 0) {
-    const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
-    const galleriesMap: Record<string, string[]> = rawGalleries ? JSON.parse(rawGalleries) : {}
-    galleriesMap[newProduct.id] = urls
-    window.localStorage.setItem(ADMIN_GALLERY_STORAGE_KEY, JSON.stringify(galleriesMap))
+    if (urls.length > 0) {
+      const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
+      const galleriesMap: Record<string, string[]> = rawGalleries ? JSON.parse(rawGalleries) : {}
+      galleriesMap[newProduct.id] = urls
+      window.localStorage.setItem(ADMIN_GALLERY_STORAGE_KEY, JSON.stringify(galleriesMap))
+    }
 
-    const rawImages = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
-    const imagesMap: Record<string, string> = rawImages ? JSON.parse(rawImages) : {}
-    imagesMap[newProduct.id] = urls[0]
-    window.localStorage.setItem(ADMIN_IMAGE_STORAGE_KEY, JSON.stringify(imagesMap))
+    notifyCatalogUpdated()
+    return { ok: true }
+  } catch (err) {
+    console.error('Error saving custom product to localStorage:', err)
+    return {
+      ok: false,
+      error:
+        'Espacio de almacenamiento del navegador lleno. Intenta subir menos fotos o imágenes más livianas.',
+    }
   }
-
-  notifyCatalogUpdated()
 }
 
 export function saveProductEdit(
   productId: string,
   updates: Partial<Product>,
   imageUrls?: string | string[]
-) {
-  if (typeof window === 'undefined') return
-  const rawEdits = window.localStorage.getItem(ADMIN_PRODUCT_EDITS_KEY)
-  const editsMap: Record<string, Partial<Product>> = rawEdits ? JSON.parse(rawEdits) : {}
+): { ok: boolean; error?: string } {
+  if (typeof window === 'undefined') return { ok: false, error: 'Entorno sin navegador' }
 
-  const normalizedUpdates: Partial<Product> = { ...updates }
-  if (normalizedUpdates.price !== undefined && normalizedUpdates.price_bs === undefined) {
-    normalizedUpdates.price_bs = Number((normalizedUpdates.price * EXCHANGE_RATE_BS).toFixed(2))
-  }
-  if (normalizedUpdates.original_price !== undefined && normalizedUpdates.original_price_bs === undefined) {
-    normalizedUpdates.original_price_bs = Number((normalizedUpdates.original_price * EXCHANGE_RATE_BS).toFixed(2))
-  }
+  try {
+    const rawEdits = window.localStorage.getItem(ADMIN_PRODUCT_EDITS_KEY)
+    const editsMap: Record<string, Partial<Product>> = rawEdits ? JSON.parse(rawEdits) : {}
 
-  editsMap[productId] = {
-    ...(editsMap[productId] || {}),
-    ...normalizedUpdates,
-    updated_at: new Date().toISOString(),
-  }
-  window.localStorage.setItem(ADMIN_PRODUCT_EDITS_KEY, JSON.stringify(editsMap))
-
-  if (imageUrls !== undefined) {
-    const urls = Array.isArray(imageUrls)
-      ? imageUrls.map(u => u.trim()).filter(Boolean)
-      : imageUrls.trim()
-        ? [imageUrls.trim()]
-        : []
-
-    const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
-    const galleriesMap: Record<string, string[]> = rawGalleries ? JSON.parse(rawGalleries) : {}
-    galleriesMap[productId] = urls
-    window.localStorage.setItem(ADMIN_GALLERY_STORAGE_KEY, JSON.stringify(galleriesMap))
-
-    const rawImages = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
-    const imagesMap: Record<string, string> = rawImages ? JSON.parse(rawImages) : {}
-    if (urls[0]) {
-      imagesMap[productId] = urls[0]
-    } else {
-      delete imagesMap[productId]
+    const normalizedUpdates: Partial<Product> = { ...updates }
+    if (normalizedUpdates.price !== undefined && normalizedUpdates.price_bs === undefined) {
+      normalizedUpdates.price_bs = Number((normalizedUpdates.price * EXCHANGE_RATE_BS).toFixed(2))
     }
-    window.localStorage.setItem(ADMIN_IMAGE_STORAGE_KEY, JSON.stringify(imagesMap))
-  }
+    if (normalizedUpdates.original_price !== undefined && normalizedUpdates.original_price_bs === undefined) {
+      normalizedUpdates.original_price_bs = Number((normalizedUpdates.original_price * EXCHANGE_RATE_BS).toFixed(2))
+    }
 
-  notifyCatalogUpdated()
+    editsMap[productId] = {
+      ...(editsMap[productId] || {}),
+      ...normalizedUpdates,
+      updated_at: new Date().toISOString(),
+    }
+    window.localStorage.setItem(ADMIN_PRODUCT_EDITS_KEY, JSON.stringify(editsMap))
+
+    if (imageUrls !== undefined) {
+      const urls = Array.isArray(imageUrls)
+        ? imageUrls.map(u => u.trim()).filter(Boolean)
+        : imageUrls.trim()
+          ? [imageUrls.trim()]
+          : []
+
+      const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
+      const galleriesMap: Record<string, string[]> = rawGalleries ? JSON.parse(rawGalleries) : {}
+      galleriesMap[productId] = urls
+      window.localStorage.setItem(ADMIN_GALLERY_STORAGE_KEY, JSON.stringify(galleriesMap))
+
+      // Clean up legacy single-image key for this product to avoid duplicating base64 data
+      const rawImages = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
+      if (rawImages) {
+        const imagesMap: Record<string, string> = JSON.parse(rawImages)
+        if (Object.prototype.hasOwnProperty.call(imagesMap, productId)) {
+          delete imagesMap[productId]
+          window.localStorage.setItem(ADMIN_IMAGE_STORAGE_KEY, JSON.stringify(imagesMap))
+        }
+      }
+    }
+
+    notifyCatalogUpdated()
+    return { ok: true }
+  } catch (err) {
+    console.error('Error saving product edit to localStorage:', err)
+    return {
+      ok: false,
+      error:
+        'Espacio de almacenamiento del navegador lleno. Intenta quitar algunas fotos antiguas o usar URLs de imagen.',
+    }
+  }
 }
 
-export function compressImageFileToWebp(file: File, maxDim = 800, quality = 0.8): Promise<string> {
+export function compressImageFileToWebp(file: File, maxDim = 680, quality = 0.74): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onerror = () => reject(new Error('No se pudo leer el archivo'))
@@ -244,6 +265,28 @@ export function compressImageFileToWebp(file: File, maxDim = 800, quality = 0.8)
   })
 }
 
+export function getAdminEditedProductIds(): Set<string> {
+  if (typeof window === 'undefined') return new Set()
+  const ids = new Set<string>()
+  try {
+    const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
+    if (rawGalleries) {
+      Object.keys(JSON.parse(rawGalleries) || {}).forEach(id => ids.add(id))
+    }
+    const rawImages = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
+    if (rawImages) {
+      Object.keys(JSON.parse(rawImages) || {}).forEach(id => ids.add(id))
+    }
+    const rawEdits = window.localStorage.getItem(ADMIN_PRODUCT_EDITS_KEY)
+    if (rawEdits) {
+      Object.keys(JSON.parse(rawEdits) || {}).forEach(id => ids.add(id))
+    }
+  } catch {
+    // ignore parse errors
+  }
+  return ids
+}
+
 export function useCatalogProducts() {
   const [products, setProducts] = useState<Product[]>(STATIC_PRODUCTS)
 
@@ -253,13 +296,22 @@ export function useCatalogProducts() {
 
   useEffect(() => {
     refresh()
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') refresh()
+    }
     window.addEventListener('storage', refresh)
     window.addEventListener('don-bolivia-images-updated', refresh)
     window.addEventListener('don-bolivia-catalog-updated', refresh)
+    window.addEventListener('focus', refresh)
+    window.addEventListener('pageshow', refresh)
+    document.addEventListener('visibilitychange', onVisibility)
     return () => {
       window.removeEventListener('storage', refresh)
       window.removeEventListener('don-bolivia-images-updated', refresh)
       window.removeEventListener('don-bolivia-catalog-updated', refresh)
+      window.removeEventListener('focus', refresh)
+      window.removeEventListener('pageshow', refresh)
+      document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [refresh])
 

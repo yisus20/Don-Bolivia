@@ -299,7 +299,7 @@ export default function AdminProductosPage() {
       ? [...editGallery, newImageUrl.trim()]
       : editGallery
 
-    saveProductEdit(
+    const result = saveProductEdit(
       editingProduct.id,
       {
         name: editName.trim() || editingProduct.name,
@@ -311,6 +311,11 @@ export default function AdminProductosPage() {
       },
       finalGallery
     )
+    if (!result.ok) {
+      setSavedNotice(result.error || 'No se pudieron guardar los cambios.')
+      window.setTimeout(() => setSavedNotice(null), 5000)
+      return
+    }
     refresh()
     setSavedNotice(
       `Guardado: ${editName.trim() || editingProduct.name} (${finalGallery.length} ${

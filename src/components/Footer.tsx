@@ -26,6 +26,10 @@ export function Footer() {
               «Don Bolivia no se hace responsable por bandas que se disolvieron después de comprar
               instrumentos caros, ni por vecinos intolerantes a las frecuencias graves.»
             </p>
+            <div className="xmas-footer-badge">
+              <span aria-hidden="true">✦</span>
+              <span>Felices Fiestas &amp; Próspero Año Nuevo · Cochabamba, Bolivia</span>
+            </div>
           </div>
 
           {/* Col 2: Navegación */}

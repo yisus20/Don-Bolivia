@@ -6519,3 +6519,715 @@ h1, h2, h3, h4 {
   font-weight: 500;
   color: #6E6B65;
 }
+
+
+/* ============================================================
+   FIN DE AÑO 2026 — HOLIDAY AMBIENCE, SWIPABLE CAROUSEL,
+   DISCOUNT BADGES & PERFORMANCE CONTAINMENT
+   ============================================================ */
+
+:root {
+  --xmas-gold: #D4AF37;
+  --xmas-gold-soft: #F3DC92;
+  --xmas-pine: #153B2E;
+  --xmas-pine-deep: #0E2920;
+  --xmas-ruby: #8E1B16;
+  --xmas-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Defer offscreen below-the-fold sections for faster initial render */
+.lux-defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+/* ---- 1. Instant CSS Hero Entrance & Holiday Pill ---- */
+.lux-ink-hero__video-wrap {
+  transform: scale(1.12) translate3d(0, 0, 0);
+  transition: transform 240ms var(--xmas-ease-out);
+}
+
+.lux-ink-hero__title--instant {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  animation: lux-hero-enter 560ms var(--xmas-ease-out) 120ms forwards;
+}
+
+@keyframes lux-hero-enter {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.lux-hero-holiday-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(21, 59, 46, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  color: #FAF3DC;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: lux-hero-enter 480ms var(--xmas-ease-out) 40ms forwards;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms var(--xmas-ease-out);
+}
+
+.lux-hero-holiday-pill__star {
+  color: var(--xmas-gold-soft);
+}
+
+.lux-hero-holiday-pill__arrow {
+  color: var(--xmas-gold-soft);
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lux-hero-holiday-pill:hover {
+    background: rgba(142, 27, 22, 0.85);
+    border-color: var(--xmas-gold-soft);
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* ---- 2. Top Holiday Announcement Ribbon ---- */
+.xmas-ribbon {
+  position: relative;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--xmas-pine-deep) 0%, #581018 50%, var(--xmas-pine-deep) 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  color: #FAF6EC;
+}
+
+.xmas-ribbon__inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0.45rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.xmas-ribbon__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  color: #FAF6EC;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  line-height: 1.3;
+  text-align: center;
+  padding-right: 1.75rem;
+}
+
+.xmas-ribbon__icon {
+  color: var(--xmas-gold-soft);
+  flex-shrink: 0;
+}
+
+.xmas-ribbon__text strong {
+  color: var(--xmas-gold-soft);
+  font-weight: 700;
+}
+
+.xmas-ribbon__cta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1A1412;
+  background: var(--xmas-gold-soft);
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.xmas-ribbon__close {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: rgba(250, 246, 236, 0.72);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.xmas-ribbon__close:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---- 3. Subtle Festive Garland Lights Beneath Header ---- */
+.xmas-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 10px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.xmas-garland__wire {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.1) 0%,
+    rgba(212, 175, 55, 0.45) 50%,
+    rgba(212, 175, 55, 0.1) 100%
+  );
+}
+
+.xmas-garland__bulbs {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  padding-top: 2px;
+}
+
+.xmas-bulb {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  opacity: 0.55;
+  animation: xmas-twinkle 3.2s ease-in-out infinite;
+}
+
+.xmas-bulb--0 {
+  background: #F6DC8C;
+  box-shadow: 0 0 6px rgba(246, 220, 140, 0.85);
+}
+
+.xmas-bulb--1 {
+  background: #D9453E;
+  box-shadow: 0 0 6px rgba(217, 69, 62, 0.75);
+}
+
+.xmas-bulb--2 {
+  background: #5EC295;
+  box-shadow: 0 0 6px rgba(94, 194, 149, 0.75);
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* ---- 4. Ambient GPU Snowfall & Gold Dust ---- */
+.xmas-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+  contain: strict;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  animation-name: xmas-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.xmas-flake--gold {
+  background: rgba(243, 220, 146, 0.78);
+  box-shadow: 0 0 6px rgba(212, 175, 55, 0.55);
+}
+
+@keyframes xmas-snow-fall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--xmas-drift, 16px), 102vh, 0);
+    opacity: 0;
+  }
+}
+
+/* ---- 5. NavBar Holiday Link & Footer Holiday Greeting ---- */
+.lux-nav-link--xmas {
+  color: var(--xmas-ruby) !important;
+  font-weight: 700 !important;
+}
+
+.lux-header--over-hero .lux-nav-link--xmas {
+  color: var(--xmas-gold-soft) !important;
+}
+
+.lux-mobile-drawer__sublink--xmas {
+  color: var(--xmas-ruby) !important;
+  font-weight: 700 !important;
+}
+
+.xmas-footer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(21, 59, 46, 0.55);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--xmas-gold-soft);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+}
+
+/* ---- 6. Category Strip Promo Pill ---- */
+.lux-cat-strip__item--promo {
+  color: var(--xmas-ruby);
+  font-weight: 700;
+}
+
+.lux-cat-strip__item--promo.lux-cat-strip__item--active {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #8E1B16 0%, #5F1018 100%);
+  border-radius: 999px;
+  padding: 0.42rem 1rem;
+  box-shadow: 0 6px 18px -6px rgba(142, 27, 22, 0.5);
+}
+
+/* ---- 7. ¡Descuentazoooo! Interactive Swipable & Draggable Carousel ---- */
+.lux-section-selection--holiday {
+  position: relative;
+  background: linear-gradient(180deg, #FAF8F5 0%, #F6F1EA 52%, #FAF8F5 100%);
+}
+
+.lux-holiday-header {
+  position: relative;
+  padding-inline: 1rem;
+}
+
+.lux-holiday-ornament-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+}
+
+.xmas-ornament-svg {
+  transform-origin: top center;
+  animation: xmas-ornament-sway 4.8s ease-in-out infinite;
+}
+
+@keyframes xmas-ornament-sway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.lux-eyebrow--holiday {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--xmas-pine);
+  background: rgba(21, 59, 46, 0.08);
+  border: 1px solid rgba(21, 59, 46, 0.2);
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.lux-heading-holiday {
+  letter-spacing: -0.03em;
+}
+
+.lux-holiday-subtitle {
+  max-width: 620px;
+  margin: 0.75rem auto 0;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #54504B;
+}
+
+.lux-holiday-subtitle strong {
+  color: #8E1B16;
+  font-weight: 700;
+}
+
+.lux-accent-bar--gold {
+  background: linear-gradient(90deg, var(--xmas-pine), var(--xmas-gold), var(--xmas-ruby));
+}
+
+.lux-carousel-shell {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: clamp(0.75rem, 2.5vw, 2rem);
+}
+
+.lux-carousel-controls {
+  position: absolute;
+  inset-inline: clamp(0.4rem, 1.5vw, 1.25rem);
+  top: 40%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.lux-carousel-btn {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 24, 24, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  color: #181818;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 10px 26px -10px rgba(24, 24, 24, 0.28);
+  transition: transform 180ms var(--xmas-ease-out), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.lux-carousel-btn:focus-visible {
+  outline: 2px solid var(--xmas-ruby);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lux-carousel-btn:hover {
+    background: #8E1B16;
+    color: #FFFFFF;
+    border-color: #8E1B16;
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 640px) {
+  .lux-carousel-controls {
+    top: 34%;
+  }
+  .lux-carousel-btn {
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.lux-carousel-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 1.5rem 0.5rem 1.75rem;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.lux-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.lux-carousel-track:focus-visible {
+  outline: 2px solid var(--xmas-ruby);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.lux-carousel-track--dragging {
+  cursor: grabbing;
+}
+
+.lux-carousel-card {
+  width: 245px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  position: relative;
+  transition: transform 260ms var(--xmas-ease-out);
+}
+
+@media (min-width: 768px) {
+  .lux-carousel-track {
+    gap: 1.65rem;
+    padding-inline: 1.25rem;
+  }
+  .lux-carousel-card {
+    width: 275px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lux-carousel-card:hover {
+    transform: translate3d(0, -5px, 0);
+  }
+  .lux-carousel-card:hover .lux-marquee-card__box {
+    background: #FFFFFF;
+    border-color: rgba(142, 27, 22, 0.28);
+    box-shadow: 0 22px 44px -16px rgba(24, 24, 24, 0.16);
+  }
+  .lux-carousel-card:hover .lux-marquee-card__img {
+    transform: scale(1.05);
+  }
+}
+
+.lux-carousel-hint {
+  text-align: center;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: #7D7871;
+  text-transform: uppercase;
+}
+
+.lux-selection-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.lux-btn-holiday-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8E1B16 0%, #5F1018 100%);
+  color: #FAF6EC;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 26px -10px rgba(142, 27, 22, 0.45);
+  transition: transform 200ms var(--xmas-ease-out), box-shadow 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lux-btn-holiday-cta:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 18px 32px -12px rgba(142, 27, 22, 0.55);
+  }
+}
+
+/* ---- 8. Sale Badges & Discount Pricing Styles ---- */
+.lux-sale-badges {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.lux-sale-badge-pct {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8E1B16 0%, #64111E 100%);
+  color: #FAF3DC;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 12px rgba(100, 17, 30, 0.28);
+}
+
+.lux-sale-badge-units {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(21, 59, 46, 0.9);
+  color: #F3DC92;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lux-sale-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.lux-sale-price-old {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #8A847C;
+  text-decoration: line-through;
+}
+
+.lux-sale-price-now {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #8E1B16;
+  letter-spacing: -0.02em;
+}
+
+.lux-sale-price-now small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #54504B;
+}
+
+.lux-catalog-card__old-price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.1rem;
+}
+
+.lux-catalog-card__savings {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--xmas-pine);
+  background: rgba(21, 59, 46, 0.1);
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+}
+
+.lux-catalog-card__price-num--sale {
+  color: #8E1B16 !important;
+}
+
+/* ---- 9. Catalog "Descuentos" Filter Pill & Promo Banner ---- */
+.lux-filter-pill--discount {
+  border-color: rgba(142, 27, 22, 0.38) !important;
+  background: rgba(142, 27, 22, 0.06) !important;
+  color: #8E1B16 !important;
+  font-weight: 700 !important;
+}
+
+.lux-filter-pill--discount-active {
+  background: linear-gradient(135deg, #8E1B16 0%, #5F1018 100%) !important;
+  color: #FAF6EC !important;
+  border-color: rgba(212, 175, 55, 0.75) !important;
+  box-shadow: 0 8px 20px -8px rgba(142, 27, 22, 0.55);
+}
+
+.lux-filter-pill--discount-active .lux-filter-pill__num {
+  background: rgba(243, 220, 146, 0.22);
+  color: #F3DC92;
+}
+
+.lux-catalog-promo-banner {
+  margin-bottom: 1.75rem;
+  padding: 1.35rem 1.6rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--xmas-pine-deep) 0%, #581018 65%, #7A141E 100%);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #FAF6EC;
+}
+
+.lux-catalog-promo-banner__tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--xmas-gold-soft);
+  margin-bottom: 0.35rem;
+}
+
+.lux-catalog-promo-banner__title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+  color: #FFFFFF;
+}
+
+.lux-catalog-promo-banner__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(250, 246, 236, 0.82);
+}
+
+/* ---- 10. Reduced Motion Accessibility ---- */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow-layer {
+    display: none;
+  }
+  .xmas-bulb,
+  .xmas-ornament-svg {
+    animation: none;
+  }
+  .lux-ink-hero__title--instant,
+  .lux-hero-holiday-pill {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

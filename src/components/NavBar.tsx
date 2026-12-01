@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react'
 import { Search, Menu, X } from 'lucide-react'
 import { DonLogo } from '@/components/DonLogo'
 import { useStoreInteractive } from '@/components/StoreInteractiveProvider'
+import { HolidayLightsGarland } from '@/components/HolidayAmbience'
 
 export function NavBar() {
   const pathname = usePathname()
@@ -76,6 +77,12 @@ export function NavBar() {
             className={`lux-nav-link ${pathname.startsWith('/catalogo') || pathname.startsWith('/producto') ? 'lux-nav-link--active' : ''}`}
           >
             Catálogo
+          </Link>
+          <Link
+            href="/catalogo?descuentos=1"
+            className="lux-nav-link lux-nav-link--xmas"
+          >
+            ✦ Descuentos
           </Link>
           <Link
             href="/nosotros"
@@ -188,6 +195,9 @@ export function NavBar() {
             <Link href="/catalogo" className="lux-mobile-drawer__link">
               Catálogo
             </Link>
+            <Link href="/catalogo?descuentos=1" className="lux-mobile-drawer__sublink lux-mobile-drawer__sublink--xmas">
+              ✦ Descuentos Fin de Año (hasta 29% OFF)
+            </Link>
             <Link href="/catalogo/bajos" className="lux-mobile-drawer__sublink">
               — Bajos Sire Marcus Miller
             </Link>
@@ -209,6 +219,8 @@ export function NavBar() {
           </nav>
         </div>
       )}
+      {/* Subtle festive warm garland lights beneath navbar */}
+      <HolidayLightsGarland />
     </header>
   )
 }

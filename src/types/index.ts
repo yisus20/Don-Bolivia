@@ -59,6 +59,14 @@ export interface Product {
   description_long?: string
   price?: number
   price_bs?: number
+  original_price?: number
+  original_price_bs?: number
+  discount_percent?: number
+  savings_usd?: number
+  promo_units?: number
+  on_sale?: boolean
+  sale_label?: string
+  sale_group?: string
   currency: Currency
   availability: AvailabilityStatus
   status: ProductStatus

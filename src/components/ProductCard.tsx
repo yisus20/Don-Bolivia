@@ -53,9 +53,12 @@ export function ProductCard({ product, showWhatsApp = false }: ProductCardProps)
     e.preventDefault()
     e.stopPropagation()
     const brandName = product.brand?.name || 'Don Bolivia'
-    const priceStr = product.price
-      ? ` ($${product.price.toLocaleString('es-BO', { minimumFractionDigits: 2 })} USD / Bs ${(product.price_bs ?? product.price * 12.05).toLocaleString('es-BO', { minimumFractionDigits: 2 })})`
-      : ''
+    const priceStr =
+      product.on_sale && product.original_price && product.price
+        ? ` (Oferta Fin de Año: Antes $${product.original_price.toLocaleString('es-BO')} → Ahora $${product.price.toLocaleString('es-BO')} USD, -${product.discount_percent}% OFF)`
+        : product.price
+          ? ` ($${product.price.toLocaleString('es-BO', { minimumFractionDigits: 2 })} USD / Bs ${(product.price_bs ?? product.price * 12.05).toLocaleString('es-BO', { minimumFractionDigits: 2 })})`
+          : ''
     openWhatsApp(
       `Hola Don Bolivia! Estoy interesado en el ${product.name} de ${brandName}${priceStr}. ¿Tienen existencias disponibles?`
     )
@@ -97,9 +100,18 @@ export function ProductCard({ product, showWhatsApp = false }: ProductCardProps)
             </span>
           </div>
         )}
-        {product.featured && (
+        {product.on_sale && product.discount_percent ? (
+          <div className="lux-sale-badges">
+            <span className="lux-sale-badge-pct">-{product.discount_percent}% OFF</span>
+            {product.promo_units ? (
+              <span className="lux-sale-badge-units">
+                {product.promo_units === 1 ? 'Última 1 ud.' : `${product.promo_units} uds.`}
+              </span>
+            ) : null}
+          </div>
+        ) : product.featured ? (
           <span className="lux-catalog-card__badge">Selección</span>
-        )}
+        ) : null}
       </Link>
 
       <div className="lux-catalog-card__body">
@@ -124,8 +136,24 @@ export function ProductCard({ product, showWhatsApp = false }: ProductCardProps)
           <div className="lux-catalog-card__price">
             {product.price ? (
               <div className="lux-catalog-card__price-stack">
+                {product.on_sale && product.original_price ? (
+                  <div className="lux-catalog-card__old-price-row">
+                    <span className="lux-sale-price-old">
+                      Antes ${product.original_price.toLocaleString('es-BO')} USD
+                    </span>
+                    {product.savings_usd ? (
+                      <span className="lux-catalog-card__savings">
+                        Ahorras ${product.savings_usd.toLocaleString('es-BO')}
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
                 <div>
-                  <span className="lux-catalog-card__price-num">
+                  <span
+                    className={`lux-catalog-card__price-num ${
+                      product.on_sale ? 'lux-catalog-card__price-num--sale' : ''
+                    }`}
+                  >
                     ${product.price.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                   <span className="lux-catalog-card__price-cur">USD</span>

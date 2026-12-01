@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useMemo, useEffect } from 'react'
-import { Search, X, ArrowUpRight, SlidersHorizontal, ChevronDown } from 'lucide-react'
+import { Search, X, ArrowUpRight, SlidersHorizontal, ChevronDown, Sparkles } from 'lucide-react'
 import { ProductCard } from '@/components/ProductCard'
 import { STATIC_CATEGORIES, STATIC_BRANDS } from '@/lib/data'
 import { useCatalogProducts } from '@/lib/admin-storage'
@@ -12,10 +12,17 @@ interface CatalogClientProps {
   initialBrand?: string
 }
 
-type SortOption = 'relevance' | 'name_asc' | 'name_desc' | 'price_asc' | 'price_desc'
+type SortOption =
+  | 'relevance'
+  | 'discount_desc'
+  | 'name_asc'
+  | 'name_desc'
+  | 'price_asc'
+  | 'price_desc'
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
   { value: 'relevance', label: 'Destacados' },
+  { value: 'discount_desc', label: 'Mayor descuento' },
   { value: 'name_asc', label: 'Nombre A – Z' },
   { value: 'name_desc', label: 'Nombre Z – A' },
   { value: 'price_asc', label: 'Menor precio' },
@@ -28,6 +35,7 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState(initialCategory || '')
   const [brand, setBrand] = useState(initialBrand || '')
+  const [onlyDiscounts, setOnlyDiscounts] = useState(false)
   const [sort, setSort] = useState<SortOption>('relevance')
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
 
@@ -37,14 +45,24 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
     const urlCategory = params.get('category')
     const urlBrand = params.get('brand')
     const urlQuery = params.get('q')
+    const urlDiscounts = params.get('descuentos') || params.get('ofertas')
     if (urlCategory && !initialCategory) setCategory(urlCategory)
     if (urlBrand && !initialBrand) setBrand(urlBrand)
     if (urlQuery) setSearch(urlQuery)
+    if (urlDiscounts === '1' || urlDiscounts === 'true') {
+      setOnlyDiscounts(true)
+      setSort('discount_desc')
+    }
   }, [initialCategory, initialBrand])
 
   const publishedProducts = useMemo(
     () => allProducts.filter(p => p.status === 'published'),
     [allProducts]
+  )
+
+  const discountCount = useMemo(
+    () => publishedProducts.filter(p => p.on_sale).length,
+    [publishedProducts]
   )
 
   const availableCategories = useMemo(() => {
@@ -67,6 +85,10 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
     let results = [...publishedProducts]
     const q = search.toLowerCase().trim()
 
+    if (onlyDiscounts) {
+      results = results.filter(p => p.on_sale)
+    }
+
     if (q) {
       results = results.filter(
         p =>
@@ -75,7 +97,8 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
           p.brand?.name.toLowerCase().includes(q) ||
           p.description_short?.toLowerCase().includes(q) ||
           p.category?.name.toLowerCase().includes(q) ||
-          p.subcategory?.toLowerCase().includes(q)
+          p.subcategory?.toLowerCase().includes(q) ||
+          p.sale_label?.toLowerCase().includes(q)
       )
     }
 
@@ -90,6 +113,14 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
     }
 
     switch (sort) {
+      case 'discount_desc':
+        results.sort((a, b) => {
+          const da = a.discount_percent ?? 0
+          const db = b.discount_percent ?? 0
+          if (db !== da) return db - da
+          return (b.savings_usd ?? 0) - (a.savings_usd ?? 0)
+        })
+        break
       case 'name_asc':
         results.sort((a, b) => a.name.localeCompare(b.name, 'es'))
         break
@@ -104,6 +135,8 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
         break
       default:
         results.sort((a, b) => {
+          if (a.on_sale && !b.on_sale) return -1
+          if (!a.on_sale && b.on_sale) return 1
           if (a.featured && !b.featured) return -1
           if (!a.featured && b.featured) return 1
           return a.order - b.order
@@ -111,14 +144,17 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
     }
 
     return results
-  }, [publishedProducts, search, category, brand, sort])
+  }, [publishedProducts, search, category, brand, onlyDiscounts, sort])
 
-  const hasActiveFilters = Boolean(search || category || brand || sort !== 'relevance')
+  const hasActiveFilters = Boolean(
+    search || category || brand || onlyDiscounts || sort !== 'relevance'
+  )
 
   function clearFilters() {
     setSearch('')
     setCategory('')
     setBrand('')
+    setOnlyDiscounts(false)
     setSort('relevance')
   }
 
@@ -160,6 +196,27 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
               )}
             </div>
 
+            {/* Quick Always-Visible "Descuentos" Filter Pill (Desktop & Mobile) */}
+            <button
+              type="button"
+              onClick={() => {
+                setOnlyDiscounts(prev => {
+                  const next = !prev
+                  if (next) setSort('discount_desc')
+                  return next
+                })
+              }}
+              aria-pressed={onlyDiscounts}
+              className={`lux-filter-pill lux-filter-pill--discount ${
+                onlyDiscounts ? 'lux-filter-pill--discount-active' : ''
+              }`}
+              id="filter-discounts-toggle"
+            >
+              <Sparkles size={13} aria-hidden="true" />
+              <span>Descuentos</span>
+              <span className="lux-filter-pill__num">{discountCount}</span>
+            </button>
+
             {/* Mobile-only collapsible filter toggle button */}
             <button
               type="button"
@@ -199,18 +256,35 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
               mobileFiltersOpen ? 'lux-filter-panel__rows--open' : ''
             }`}
           >
-            {/* Row 1: Categorías */}
+            {/* Row 1: Categorías + Descuentos */}
             <div className="lux-filter-group">
-              <span className="lux-filter-group__label">CATEGORÍA</span>
+              <span className="lux-filter-group__label">CATEGORÍA &amp; PROMOCIONES</span>
               <div className="lux-filter-group__chips" role="group" aria-label="Filtrar por categoría">
                 <button
                   type="button"
-                  onClick={() => setCategory('')}
-                  className={`lux-filter-pill ${!category ? 'lux-filter-pill--active' : ''}`}
+                  onClick={() => {
+                    setCategory('')
+                    setOnlyDiscounts(false)
+                  }}
+                  className={`lux-filter-pill ${
+                    !category && !onlyDiscounts ? 'lux-filter-pill--active' : ''
+                  }`}
                   id="filter-category-all"
                 >
                   <span>Todas</span>
                   <span className="lux-filter-pill__num">{publishedProducts.length}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOnlyDiscounts(prev => !prev)}
+                  className={`lux-filter-pill lux-filter-pill--discount ${
+                    onlyDiscounts ? 'lux-filter-pill--discount-active' : ''
+                  }`}
+                  id="filter-category-descuentos"
+                >
+                  <Sparkles size={12} aria-hidden="true" />
+                  <span>Descuentos</span>
+                  <span className="lux-filter-pill__num">{discountCount}</span>
                 </button>
                 {availableCategories.map(cat => (
                   <button
@@ -280,6 +354,22 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
             </div>
           </div>
         </section>
+
+        {/* Active Discounts Banner when filtering by Descuentos */}
+        {onlyDiscounts && (
+          <div className="lux-catalog-promo-banner">
+            <div className="lux-catalog-promo-banner__copy">
+              <span className="lux-catalog-promo-banner__tag">✦ ESPECIAL FIN DE AÑO DON BOLIVIA</span>
+              <h2 className="lux-catalog-promo-banner__title">
+                ¡Descuentazoooo! Hasta 29% OFF en instrumentos Sire
+              </h2>
+              <p className="lux-catalog-promo-banner__desc">
+                Precios promocionales válidos hasta agotar unidades seleccionadas. Consulta
+                disponibilidad inmediata por WhatsApp.
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* Results Grid */}
         {filtered.length > 0 ? (

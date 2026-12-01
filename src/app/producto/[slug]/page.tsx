@@ -204,12 +204,27 @@ export default async function ProductPage({ params }: Props) {
               <div className="lux-product-consult__inner">
                 <div>
                   <span className="lux-curated-card__tag lux-curated-card__tag--light">
-                    DISPONIBILIDAD &amp; COTIZACIÓN
+                    {product.on_sale && product.discount_percent
+                      ? `✦ OFERTA FIN DE AÑO · -${product.discount_percent}% OFF`
+                      : 'DISPONIBILIDAD & COTIZACIÓN'}
                   </span>
                   {product.price ? (
                     <div className="lux-product-consult__price">
+                      {product.on_sale && product.original_price ? (
+                        <div style={{ fontSize: '0.95rem', color: 'rgba(250, 248, 245, 0.65)', textDecoration: 'line-through', marginBottom: '0.15rem' }}>
+                          Antes: ${product.original_price.toLocaleString('es-BO', { minimumFractionDigits: 2 })} USD
+                        </div>
+                      ) : null}
                       ${product.price.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}{' '}
                       <span>{product.currency}</span>
+                      {product.on_sale && product.savings_usd ? (
+                        <div style={{ fontSize: '0.92rem', color: '#F6D98B', fontWeight: 600, marginTop: '0.2rem' }}>
+                          Ahorras ${product.savings_usd.toLocaleString('es-BO')} USD
+                          {product.promo_units
+                            ? ` · ${product.promo_units === 1 ? 'Última unidad en oferta' : `${product.promo_units} unidades en oferta`}`
+                            : ''}
+                        </div>
+                      ) : null}
                       {product.price_bs && (
                         <div style={{ fontSize: '1.05rem', color: 'rgba(250, 248, 245, 0.85)', marginTop: '0.25rem' }}>
                           Bs {product.price_bs.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (TC 12.05)

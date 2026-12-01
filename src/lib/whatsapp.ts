@@ -20,7 +20,12 @@ export function buildWhatsAppLink(product?: Product, siteUrl?: string): string {
   const brandName = product.brand?.name || ''
   const modelStr = product.model ? ` ${product.model}` : ''
 
-  const msg = `Hola, Don Bolivia. Estoy interesado/a en el ${product.category?.name === 'bajos' ? 'bajo' : 'producto'} ${brandName}${modelStr} (${product.name}). Quisiera consultar el precio y la disponibilidad. ${productUrl}`
+  const promoStr =
+    product.on_sale && product.original_price && product.price
+      ? ` con el ¡Descuentazoooo! de Fin de Año (Antes $${product.original_price.toLocaleString('es-BO')} → Ahora $${product.price.toLocaleString('es-BO')} USD, -${product.discount_percent}% OFF)`
+      : ''
+
+  const msg = `Hola, Don Bolivia. Estoy interesado/a en el ${product.category?.name === 'bajos' ? 'bajo' : 'producto'} ${brandName}${modelStr} (${product.name})${promoStr}. Quisiera consultar disponibilidad. ${productUrl}`
 
   return `${base}?text=${encodeURIComponent(msg)}`
 }

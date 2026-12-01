@@ -135,6 +135,14 @@ interface RawProductEntry {
   description_long: string
   price: number
   price_bs: number
+  original_price?: number
+  original_price_bs?: number
+  discount_percent?: number
+  savings_usd?: number
+  promo_units?: number
+  on_sale?: boolean
+  sale_label?: string
+  sale_group?: string
   currency: Currency
   availability: AvailabilityStatus
   status: ProductStatus
@@ -146,6 +154,799 @@ interface RawProductEntry {
 }
 
 const RAW_PRODUCTS: RawProductEntry[] = [
+  {
+    "id": "sire-d5-4c",
+    "name": "Marcus Miller by Sire D5 — 4 cuerdas",
+    "slug": "sire-d5-4c",
+    "brand": "Sire",
+    "category": "bajos",
+    "subcategory": "Bajo eléctrico 4 cuerdas Marcus Miller by Sire",
+    "model": "D5 · 4 cuerdas",
+    "description_short": "¡Oferta Fin de Año (-29%)! Antes $850 USD · Ahora $600 USD (Bs 7,230.00). Ahorras $250 USD · 3 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire D5 — 4 cuerdas en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $850 USD (Bs 10,242.50) — Precio de oferta: $600 USD (Bs 7,230.00), ahorrando $250 USD (29% de descuento). Stock promocional limitado (3 unidades disponibles). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 600.0,
+    "price_bs": 7230.0,
+    "original_price": 850.0,
+    "original_price_bs": 10242.5,
+    "discount_percent": 29,
+    "savings_usd": 250.0,
+    "promo_units": 3,
+    "on_sale": true,
+    "sale_label": "D5 - 4 cuerdas",
+    "sale_group": "offer-01-d5-4c",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "D5 - 4 cuerdas"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$850 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$600 USD (Bs 7,230.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-29% (Ahorras $250 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "3 unidades disponibles"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-d5-4c.webp",
+        "alt_text": "Marcus Miller by Sire D5 — 4 cuerdas - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-29%): Antes $850 USD -> Ahora $600 USD. 3 unidades disponibles."
+  },
+  {
+    "id": "sire-h7-guitar",
+    "name": "Larry Carlton by Sire H7 — Guitarra Semi-Hollow",
+    "slug": "sire-h7-guitar",
+    "brand": "Sire",
+    "category": "guitarras",
+    "subcategory": "Guitarra eléctrica Semi-Hollow Larry Carlton by Sire",
+    "model": "H7",
+    "description_short": "¡Oferta Fin de Año (-26%)! Antes $1,015 USD · Ahora $750 USD (Bs 9,037.50). Ahorras $265 USD · 2 unidades disponibles.",
+    "description_long": "Larry Carlton by Sire H7 — Guitarra Semi-Hollow en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,015 USD (Bs 12,230.75) — Precio de oferta: $750 USD (Bs 9,037.50), ahorrando $265 USD (26% de descuento). Stock promocional limitado (2 unidades disponibles). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 750.0,
+    "price_bs": 9037.5,
+    "original_price": 1015.0,
+    "original_price_bs": 12230.75,
+    "discount_percent": 26,
+    "savings_usd": 265.0,
+    "promo_units": 2,
+    "on_sale": true,
+    "sale_label": "Guitarra H7",
+    "sale_group": "offer-02-h7",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "Guitarra H7"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$1,015 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$750 USD (Bs 9,037.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-26% (Ahorras $265 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "2 unidades disponibles"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-h7-guitar.webp",
+        "alt_text": "Larry Carlton by Sire H7 — Guitarra Semi-Hollow - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-26%): Antes $1,015 USD -> Ahora $750 USD. 2 unidades disponibles."
+  },
+  {
+    "id": "sire-p10dx-5c",
+    "name": "Marcus Miller by Sire P10 DX — 5 cuerdas",
+    "slug": "sire-p10dx-5c",
+    "brand": "Sire",
+    "category": "bajos",
+    "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
+    "model": "P10 DX · 5 cuerdas",
+    "description_short": "¡Oferta Fin de Año (-20%)! Antes $2,150 USD · Ahora $1,700 USD (Bs 20,485.00). Ahorras $450 USD · 2 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire P10 DX — 5 cuerdas en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $2,150 USD (Bs 25,907.50) — Precio de oferta: $1,700 USD (Bs 20,485.00), ahorrando $450 USD (20% de descuento). Stock promocional limitado (2 unidades disponibles). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 1700.0,
+    "price_bs": 20485.0,
+    "original_price": 2150.0,
+    "original_price_bs": 25907.5,
+    "discount_percent": 20,
+    "savings_usd": 450.0,
+    "promo_units": 2,
+    "on_sale": true,
+    "sale_label": "P10 DX - 5 cuerdas",
+    "sale_group": "offer-03-p10dx-5c",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "P10 DX - 5 cuerdas"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$2,150 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$1,700 USD (Bs 20,485.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-20% (Ahorras $450 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "2 unidades disponibles"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-p10dx-5c.webp",
+        "alt_text": "Marcus Miller by Sire P10 DX — 5 cuerdas - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-20%): Antes $2,150 USD -> Ahora $1,700 USD. 2 unidades disponibles."
+  },
+  {
+    "id": "sire-p5-5c",
+    "name": "Marcus Miller by Sire P5 — 5 cuerdas",
+    "slug": "sire-p5-5c",
+    "brand": "Sire",
+    "category": "bajos",
+    "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
+    "model": "P5 · 5 cuerdas",
+    "description_short": "¡Oferta Fin de Año (-27%)! Antes $960 USD · Ahora $700 USD (Bs 8,435.00). Ahorras $260 USD · 4 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire P5 — 5 cuerdas en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $960 USD (Bs 11,568.00) — Precio de oferta: $700 USD (Bs 8,435.00), ahorrando $260 USD (27% de descuento). Stock promocional limitado (4 unidades disponibles). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 700.0,
+    "price_bs": 8435.0,
+    "original_price": 960.0,
+    "original_price_bs": 11568.0,
+    "discount_percent": 27,
+    "savings_usd": 260.0,
+    "promo_units": 4,
+    "on_sale": true,
+    "sale_label": "P5 - 5 cuerdas",
+    "sale_group": "offer-04-p5-5c",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "P5 - 5 cuerdas"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$960 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$700 USD (Bs 8,435.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-27% (Ahorras $260 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "4 unidades disponibles"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-p5-5c.webp",
+        "alt_text": "Marcus Miller by Sire P5 — 5 cuerdas - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-27%): Antes $960 USD -> Ahora $700 USD. 4 unidades disponibles."
+  },
+  {
+    "id": "sire-v10dx-4c",
+    "name": "Marcus Miller by Sire V10 DX — 4 cuerdas",
+    "slug": "sire-v10dx-4c",
+    "brand": "Sire",
+    "category": "bajos",
+    "subcategory": "Bajo eléctrico 4 cuerdas Marcus Miller by Sire",
+    "model": "V10 DX · 4 cuerdas",
+    "description_short": "¡Oferta Fin de Año (-23%)! Antes $1,950 USD · Ahora $1,500 USD (Bs 18,075.00). Ahorras $450 USD · 2 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire V10 DX — 4 cuerdas en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,950 USD (Bs 23,497.50) — Precio de oferta: $1,500 USD (Bs 18,075.00), ahorrando $450 USD (23% de descuento). Stock promocional limitado (2 unidades disponibles). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 1500.0,
+    "price_bs": 18075.0,
+    "original_price": 1950.0,
+    "original_price_bs": 23497.5,
+    "discount_percent": 23,
+    "savings_usd": 450.0,
+    "promo_units": 2,
+    "on_sale": true,
+    "sale_label": "V10 DX - 4 cuerdas",
+    "sale_group": "offer-05-v10dx-4c",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "V10 DX - 4 cuerdas"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$1,950 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$1,500 USD (Bs 18,075.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-23% (Ahorras $450 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "2 unidades disponibles"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-v10dx-4c.webp",
+        "alt_text": "Marcus Miller by Sire V10 DX — 4 cuerdas - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-23%): Antes $1,950 USD -> Ahora $1,500 USD. 2 unidades disponibles."
+  },
+  {
+    "id": "sire-v10dx-5c",
+    "name": "Marcus Miller by Sire V10 DX — 5 cuerdas",
+    "slug": "sire-v10dx-5c",
+    "brand": "Sire",
+    "category": "bajos",
+    "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
+    "model": "V10 DX · 5 cuerdas",
+    "description_short": "¡Oferta Fin de Año (-20%)! Antes $2,150 USD · Ahora $1,700 USD (Bs 20,485.00). Ahorras $450 USD · 2 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire V10 DX — 5 cuerdas en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $2,150 USD (Bs 25,907.50) — Precio de oferta: $1,700 USD (Bs 20,485.00), ahorrando $450 USD (20% de descuento). Stock promocional limitado (2 unidades disponibles). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 1700.0,
+    "price_bs": 20485.0,
+    "original_price": 2150.0,
+    "original_price_bs": 25907.5,
+    "discount_percent": 20,
+    "savings_usd": 450.0,
+    "promo_units": 2,
+    "on_sale": true,
+    "sale_label": "V10 DX - 5 cuerdas",
+    "sale_group": "offer-06-v10dx-5c",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "V10 DX - 5 cuerdas"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$2,150 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$1,700 USD (Bs 20,485.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-20% (Ahorras $450 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "2 unidades disponibles"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-v10dx-5c.webp",
+        "alt_text": "Marcus Miller by Sire V10 DX — 5 cuerdas - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-20%): Antes $2,150 USD -> Ahora $1,700 USD. 2 unidades disponibles."
+  },
+  {
+    "id": "sire-m2-4c",
+    "name": "Marcus Miller by Sire M2 — 4 cuerdas",
+    "slug": "sire-m2-4c",
+    "brand": "Sire",
+    "category": "bajos",
+    "subcategory": "Bajo eléctrico 4 cuerdas Marcus Miller by Sire",
+    "model": "M2 · 4 cuerdas",
+    "description_short": "¡Oferta Fin de Año (-15%)! Antes $745 USD · Ahora $630 USD (Bs 7,591.50). Ahorras $115 USD · 4 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire M2 — 4 cuerdas en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $745 USD (Bs 8,977.25) — Precio de oferta: $630 USD (Bs 7,591.50), ahorrando $115 USD (15% de descuento). Stock promocional limitado (4 unidades disponibles). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 630.0,
+    "price_bs": 7591.5,
+    "original_price": 745.0,
+    "original_price_bs": 8977.25,
+    "discount_percent": 15,
+    "savings_usd": 115.0,
+    "promo_units": 4,
+    "on_sale": true,
+    "sale_label": "M2 - 4 cuerdas",
+    "sale_group": "offer-07-m2-4c",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "M2 - 4 cuerdas"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$745 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$630 USD (Bs 7,591.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-15% (Ahorras $115 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "4 unidades disponibles"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-m2-4c.webp",
+        "alt_text": "Marcus Miller by Sire M2 — 4 cuerdas - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-15%): Antes $745 USD -> Ahora $630 USD. 4 unidades disponibles."
+  },
+  {
+    "id": "sire-s7-vintage-guitar",
+    "name": "Larry Carlton by Sire S7 Vintage — Guitarra Eléctrica",
+    "slug": "sire-s7-vintage-guitar",
+    "brand": "Sire",
+    "category": "guitarras",
+    "subcategory": "Guitarra eléctrica Larry Carlton by Sire",
+    "model": "S7 Vintage",
+    "description_short": "¡Oferta Fin de Año (-12%)! Antes $955 USD · Ahora $840 USD (Bs 10,122.00). Ahorras $115 USD · 1 unidad disponible.",
+    "description_long": "Larry Carlton by Sire S7 Vintage — Guitarra Eléctrica en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $955 USD (Bs 11,507.75) — Precio de oferta: $840 USD (Bs 10,122.00), ahorrando $115 USD (12% de descuento). Stock promocional limitado (1 unidad disponible). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 840.0,
+    "price_bs": 10122.0,
+    "original_price": 955.0,
+    "original_price_bs": 11507.75,
+    "discount_percent": 12,
+    "savings_usd": 115.0,
+    "promo_units": 1,
+    "on_sale": true,
+    "sale_label": "Guitarra S7 Vintage",
+    "sale_group": "offer-13-s7-vintage",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "Guitarra S7 Vintage"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$955 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$840 USD (Bs 10,122.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-12% (Ahorras $115 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "1 unidad disponible"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-s7-vintage-guitar.webp",
+        "alt_text": "Larry Carlton by Sire S7 Vintage — Guitarra Eléctrica - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-12%): Antes $955 USD -> Ahora $840 USD. 1 unidad disponible."
+  },
+  {
+    "id": "sire-t7-fm-guitar",
+    "name": "Larry Carlton by Sire T7 FM — Guitarra Eléctrica",
+    "slug": "sire-t7-fm-guitar",
+    "brand": "Sire",
+    "category": "guitarras",
+    "subcategory": "Guitarra eléctrica Larry Carlton by Sire",
+    "model": "T7 FM",
+    "description_short": "¡Oferta Fin de Año (-15%)! Antes $1,015 USD · Ahora $860 USD (Bs 10,363.00). Ahorras $155 USD · 1 unidad disponible.",
+    "description_long": "Larry Carlton by Sire T7 FM — Guitarra Eléctrica en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,015 USD (Bs 12,230.75) — Precio de oferta: $860 USD (Bs 10,363.00), ahorrando $155 USD (15% de descuento). Stock promocional limitado (1 unidad disponible). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 860.0,
+    "price_bs": 10363.0,
+    "original_price": 1015.0,
+    "original_price_bs": 12230.75,
+    "discount_percent": 15,
+    "savings_usd": 155.0,
+    "promo_units": 1,
+    "on_sale": true,
+    "sale_label": "Guitarra T7 FM",
+    "sale_group": "offer-14-t7-fm",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "Guitarra T7 FM"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$1,015 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$860 USD (Bs 10,363.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-15% (Ahorras $155 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "1 unidad disponible"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-t7-fm-guitar.webp",
+        "alt_text": "Larry Carlton by Sire T7 FM — Guitarra Eléctrica - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-15%): Antes $1,015 USD -> Ahora $860 USD. 1 unidad disponible."
+  },
+  {
+    "id": "sire-v3p-4c",
+    "name": "Marcus Miller by Sire V3P — 4 cuerdas",
+    "slug": "sire-v3p-4c",
+    "brand": "Sire",
+    "category": "bajos",
+    "subcategory": "Bajo eléctrico pasivo 4 cuerdas Marcus Miller by Sire",
+    "model": "V3P · 4 cuerdas",
+    "description_short": "¡Oferta Fin de Año (-10%)! Antes $705 USD · Ahora $630 USD (Bs 7,591.50). Ahorras $75 USD · 1 unidad disponible.",
+    "description_long": "Marcus Miller by Sire V3P — 4 cuerdas en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $705 USD (Bs 8,495.25) — Precio de oferta: $630 USD (Bs 7,591.50), ahorrando $75 USD (10% de descuento). Stock promocional limitado (1 unidad disponible). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 630.0,
+    "price_bs": 7591.5,
+    "original_price": 705.0,
+    "original_price_bs": 8495.25,
+    "discount_percent": 10,
+    "savings_usd": 75.0,
+    "promo_units": 1,
+    "on_sale": true,
+    "sale_label": "V3P - 4 cuerdas",
+    "sale_group": "offer-17-v3p-4c",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "V3P - 4 cuerdas"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$705 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$630 USD (Bs 7,591.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-10% (Ahorras $75 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "1 unidad disponible"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-v3p-4c.webp",
+        "alt_text": "Marcus Miller by Sire V3P — 4 cuerdas - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-10%): Antes $705 USD -> Ahora $630 USD. 1 unidad disponible."
+  },
+  {
+    "id": "sire-v3p-5c",
+    "name": "Marcus Miller by Sire V3P — 5 cuerdas",
+    "slug": "sire-v3p-5c",
+    "brand": "Sire",
+    "category": "bajos",
+    "subcategory": "Bajo eléctrico pasivo 5 cuerdas Marcus Miller by Sire",
+    "model": "V3P · 5 cuerdas",
+    "description_short": "¡Oferta Fin de Año (-10%)! Antes $785 USD · Ahora $700 USD (Bs 8,435.00). Ahorras $85 USD · 1 unidad disponible.",
+    "description_long": "Marcus Miller by Sire V3P — 5 cuerdas en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $785 USD (Bs 9,459.25) — Precio de oferta: $700 USD (Bs 8,435.00), ahorrando $85 USD (10% de descuento). Stock promocional limitado (1 unidad disponible). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 700.0,
+    "price_bs": 8435.0,
+    "original_price": 785.0,
+    "original_price_bs": 9459.25,
+    "discount_percent": 10,
+    "savings_usd": 85.0,
+    "promo_units": 1,
+    "on_sale": true,
+    "sale_label": "V3P - 5 cuerdas",
+    "sale_group": "offer-18-v3p-5c",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "V3P - 5 cuerdas"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$785 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$700 USD (Bs 8,435.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-10% (Ahorras $85 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "1 unidad disponible"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-v3p-5c.webp",
+        "alt_text": "Marcus Miller by Sire V3P — 5 cuerdas - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-10%): Antes $785 USD -> Ahora $700 USD. 1 unidad disponible."
+  },
+  {
+    "id": "sire-v5-4c",
+    "name": "Marcus Miller by Sire V5 — 4 cuerdas",
+    "slug": "sire-v5-4c",
+    "brand": "Sire",
+    "category": "bajos",
+    "subcategory": "Bajo eléctrico 4 cuerdas Marcus Miller by Sire",
+    "model": "V5 · 4 cuerdas",
+    "description_short": "¡Oferta Fin de Año (-11%)! Antes $850 USD · Ahora $750 USD (Bs 9,037.50). Ahorras $100 USD · 1 unidad disponible.",
+    "description_long": "Marcus Miller by Sire V5 — 4 cuerdas en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $850 USD (Bs 10,242.50) — Precio de oferta: $750 USD (Bs 9,037.50), ahorrando $100 USD (11% de descuento). Stock promocional limitado (1 unidad disponible). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 750.0,
+    "price_bs": 9037.5,
+    "original_price": 850.0,
+    "original_price_bs": 10242.5,
+    "discount_percent": 11,
+    "savings_usd": 100.0,
+    "promo_units": 1,
+    "on_sale": true,
+    "sale_label": "V5 - 4 cuerdas",
+    "sale_group": "offer-20-v5-4c",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "V5 - 4 cuerdas"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$850 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$750 USD (Bs 9,037.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $100 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "1 unidad disponible"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-v5-4c.webp",
+        "alt_text": "Marcus Miller by Sire V5 — 4 cuerdas - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-11%): Antes $850 USD -> Ahora $750 USD. 1 unidad disponible."
+  },
+  {
+    "id": "sire-v5r-4c",
+    "name": "Marcus Miller by Sire V5R — 4 cuerdas",
+    "slug": "sire-v5r-4c",
+    "brand": "Sire",
+    "category": "bajos",
+    "subcategory": "Bajo eléctrico 4 cuerdas Marcus Miller by Sire",
+    "model": "V5R · 4 cuerdas",
+    "description_short": "¡Oferta Fin de Año (-11%)! Antes $850 USD · Ahora $750 USD (Bs 9,037.50). Ahorras $100 USD · 1 unidad disponible.",
+    "description_long": "Marcus Miller by Sire V5R — 4 cuerdas en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $850 USD (Bs 10,242.50) — Precio de oferta: $750 USD (Bs 9,037.50), ahorrando $100 USD (11% de descuento). Stock promocional limitado (1 unidad disponible). Calibrado en nuestro showroom de Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 750.0,
+    "price_bs": 9037.5,
+    "original_price": 850.0,
+    "original_price_bs": 10242.5,
+    "discount_percent": 11,
+    "savings_usd": 100.0,
+    "promo_units": 1,
+    "on_sale": true,
+    "sale_label": "V5R - 4 cuerdas",
+    "sale_group": "offer-21-v5r-4c",
+    "currency": "USD",
+    "availability": "available",
+    "status": "published",
+    "featured": true,
+    "specs": [
+      {
+        "key": "Marca",
+        "value": "Sire"
+      },
+      {
+        "key": "Modelo",
+        "value": "V5R - 4 cuerdas"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$850 USD"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$750 USD (Bs 9,037.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $100 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "1 unidad disponible"
+      }
+    ],
+    "images": [
+      {
+        "url": "/catalog-images/sire/sire-v5r-4c.webp",
+        "alt_text": "Marcus Miller by Sire V5R — 4 cuerdas - Oferta Fin de Año Don Bolivia",
+        "is_primary": true,
+        "order": 0
+      }
+    ],
+    "source": "fin_de_ano_2026_pdf",
+    "notes": "Oferta Fin de Año (-11%): Antes $850 USD -> Ahora $750 USD. 1 unidad disponible."
+  },
   {
     "id": "sire-v7-alder-5-2nd-gen-bk",
     "name": "Marcus Miller by Sire V7 ALDER-5 (2nd Gen) — BK",
@@ -198,7 +999,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v7-alder-5-2nd-gen-bk.png",
+        "url": "/catalog-images/sire/sire-v7-alder-5-2nd-gen-bk.webp",
         "alt_text": "Marcus Miller by Sire V7 ALDER-5 (2nd Gen) — BK - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -259,7 +1060,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v7-alder-5-2nd-gen-ts.png",
+        "url": "/catalog-images/sire/sire-v7-alder-5-2nd-gen-ts.webp",
         "alt_text": "Marcus Miller by Sire V7 ALDER-5 (2nd Gen) — TS - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -320,7 +1121,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v7-alder-5-2nd-gen-awh.png",
+        "url": "/catalog-images/sire/sire-v7-alder-5-2nd-gen-awh.webp",
         "alt_text": "Marcus Miller by Sire V7 ALDER-5 (2nd Gen) — AWH - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -381,7 +1182,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v7-alder-5-2nd-gen-lpb.png",
+        "url": "/catalog-images/sire/sire-v7-alder-5-2nd-gen-lpb.webp",
         "alt_text": "Marcus Miller by Sire V7 ALDER-5 (2nd Gen) — LPB - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -442,7 +1243,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v7-vintage-alder-5-2nd-gen-bk.png",
+        "url": "/catalog-images/sire/sire-v7-vintage-alder-5-2nd-gen-bk.webp",
         "alt_text": "Marcus Miller by Sire V7 VINTAGE ALDER-5 (2nd Gen) — BK - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -503,7 +1304,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v7-vintage-alder-5-2nd-gen-ts.png",
+        "url": "/catalog-images/sire/sire-v7-vintage-alder-5-2nd-gen-ts.webp",
         "alt_text": "Marcus Miller by Sire V7 VINTAGE ALDER-5 (2nd Gen) — TS - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -564,7 +1365,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v7-vintage-swamp-ash-5-2nd-gen-nt.png",
+        "url": "/catalog-images/sire/sire-v7-vintage-swamp-ash-5-2nd-gen-nt.webp",
         "alt_text": "Marcus Miller by Sire V7 VINTAGE SWAMP ASH-5 (2nd Gen) — NT - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -625,7 +1426,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v7-vintage-swamp-ash-5-2nd-gen-wb.png",
+        "url": "/catalog-images/sire/sire-v7-vintage-swamp-ash-5-2nd-gen-wb.webp",
         "alt_text": "Marcus Miller by Sire V7 VINTAGE SWAMP ASH-5 (2nd Gen) — WB - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -642,10 +1443,10 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "V8-5 · NT",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Natural (NT). Precio base con gigbag: $1,661.00 USD (Bs 20,015.05) · Sin gigbag: $1,591.00 USD (Bs 19,171.55).",
-    "description_long": "Marcus Miller by Sire V8-5 — NT disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Natural (NT). Precio base con gigbag: $1,661.00 USD (Bs 20,015.05) · Sin gigbag: $1,591.00 USD (Bs 19,171.55).",
-    "price": 1661.0,
-    "price_bs": 20015.05,
+    "description_short": "¡Oferta Fin de Año (-11%)! Antes $1,450 USD · Ahora $1,290 USD (Bs 15,544.50). Ahorras $160 USD · 1 unidad disponible.",
+    "description_long": "Marcus Miller by Sire V8-5 — NT en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,450 USD (Bs 17,472.50) — Precio de oferta: $1,290 USD (Bs 15,544.50), ahorrando $160 USD (11% de descuento). Stock promocional limitado (1 unidad disponible).",
+    "price": 1290.0,
+    "price_bs": 15544.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
@@ -682,18 +1483,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 19,171.55"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$1,290 USD (Antes $1,450 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $160 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "1 unidad disponible"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v8-5-nt.png",
+        "url": "/catalog-images/sire/sire-v8-5-nt.webp",
         "alt_text": "Marcus Miller by Sire V8-5 — NT - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,661.00 USD / Bs 20,015.05). Opción sin gigbag: $1,591.00 USD (Bs 19,171.55). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-11%): Antes $1,450 USD -> Ahora $1,290 USD. 1 unidad disponible.",
+    "original_price": 1450.0,
+    "original_price_bs": 17472.5,
+    "discount_percent": 11,
+    "savings_usd": 160.0,
+    "promo_units": 1,
+    "on_sale": true,
+    "sale_label": "V8 - 5 cuerdas",
+    "sale_group": "offer-22-v8-5c"
   },
   {
     "id": "sire-v8-5-ts",
@@ -703,10 +1524,10 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "V8-5 · TS",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Tobacco Sunburst (TS). Precio base con gigbag: $1,661.00 USD (Bs 20,015.05) · Sin gigbag: $1,591.00 USD (Bs 19,171.55).",
-    "description_long": "Marcus Miller by Sire V8-5 — TS disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Tobacco Sunburst (TS). Precio base con gigbag: $1,661.00 USD (Bs 20,015.05) · Sin gigbag: $1,591.00 USD (Bs 19,171.55).",
-    "price": 1661.0,
-    "price_bs": 20015.05,
+    "description_short": "¡Oferta Fin de Año (-11%)! Antes $1,450 USD · Ahora $1,290 USD (Bs 15,544.50). Ahorras $160 USD · 1 unidad disponible.",
+    "description_long": "Marcus Miller by Sire V8-5 — TS en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,450 USD (Bs 17,472.50) — Precio de oferta: $1,290 USD (Bs 15,544.50), ahorrando $160 USD (11% de descuento). Stock promocional limitado (1 unidad disponible).",
+    "price": 1290.0,
+    "price_bs": 15544.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
@@ -743,18 +1564,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 19,171.55"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$1,290 USD (Antes $1,450 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $160 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "1 unidad disponible"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v8-5-ts.png",
+        "url": "/catalog-images/sire/sire-v8-5-ts.webp",
         "alt_text": "Marcus Miller by Sire V8-5 — TS - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,661.00 USD / Bs 20,015.05). Opción sin gigbag: $1,591.00 USD (Bs 19,171.55). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-11%): Antes $1,450 USD -> Ahora $1,290 USD. 1 unidad disponible.",
+    "original_price": 1450.0,
+    "original_price_bs": 17472.5,
+    "discount_percent": 11,
+    "savings_usd": 160.0,
+    "promo_units": 1,
+    "on_sale": true,
+    "sale_label": "V8 - 5 cuerdas",
+    "sale_group": "offer-22-v8-5c"
   },
   {
     "id": "sire-v5-24-5-ts",
@@ -764,14 +1605,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "V5 24-5 · TS",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Tobacco Sunburst (TS). Precio base con gigbag: $1,301.00 USD (Bs 15,677.05) · Sin gigbag: $1,231.00 USD (Bs 14,833.55).",
-    "description_long": "Marcus Miller by Sire V5 24-5 — TS disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Tobacco Sunburst (TS). Precio base con gigbag: $1,301.00 USD (Bs 15,677.05) · Sin gigbag: $1,231.00 USD (Bs 14,833.55).",
-    "price": 1301.0,
-    "price_bs": 15677.05,
+    "description_short": "¡Oferta Fin de Año (-16%)! Antes $1,130 USD · Ahora $940 USD (Bs 11,327.00). Ahorras $190 USD · 3 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire V5 24-5 — TS en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,130 USD (Bs 13,616.50) — Precio de oferta: $940 USD (Bs 11,327.00), ahorrando $190 USD (16% de descuento). Stock promocional limitado (3 unidades disponibles).",
+    "price": 940.0,
+    "price_bs": 11327.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -804,18 +1645,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 14,833.55"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$940 USD (Antes $1,130 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-16% (Ahorras $190 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "3 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v5-24-5-ts.png",
+        "url": "/catalog-images/sire/sire-v5-24-5-ts.webp",
         "alt_text": "Marcus Miller by Sire V5 24-5 — TS - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,301.00 USD / Bs 15,677.05). Opción sin gigbag: $1,231.00 USD (Bs 14,833.55). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-16%): Antes $1,130 USD -> Ahora $940 USD. 3 unidades disponibles.",
+    "original_price": 1130.0,
+    "original_price_bs": 13616.5,
+    "discount_percent": 16,
+    "savings_usd": 190.0,
+    "promo_units": 3,
+    "on_sale": true,
+    "sale_label": "V5 24 - 5 cuerdas",
+    "sale_group": "offer-19-v5-24-5c"
   },
   {
     "id": "sire-v5-24-5-mlg",
@@ -825,14 +1686,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "V5 24-5 · MLG",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Mild Green (MLG). Precio base con gigbag: $1,301.00 USD (Bs 15,677.05) · Sin gigbag: $1,231.00 USD (Bs 14,833.55).",
-    "description_long": "Marcus Miller by Sire V5 24-5 — MLG disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Mild Green (MLG). Precio base con gigbag: $1,301.00 USD (Bs 15,677.05) · Sin gigbag: $1,231.00 USD (Bs 14,833.55).",
-    "price": 1301.0,
-    "price_bs": 15677.05,
+    "description_short": "¡Oferta Fin de Año (-16%)! Antes $1,130 USD · Ahora $940 USD (Bs 11,327.00). Ahorras $190 USD · 3 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire V5 24-5 — MLG en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,130 USD (Bs 13,616.50) — Precio de oferta: $940 USD (Bs 11,327.00), ahorrando $190 USD (16% de descuento). Stock promocional limitado (3 unidades disponibles).",
+    "price": 940.0,
+    "price_bs": 11327.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -865,18 +1726,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 14,833.55"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$940 USD (Antes $1,130 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-16% (Ahorras $190 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "3 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v5-24-5-mlg.png",
+        "url": "/catalog-images/sire/sire-v5-24-5-mlg.webp",
         "alt_text": "Marcus Miller by Sire V5 24-5 — MLG - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,301.00 USD / Bs 15,677.05). Opción sin gigbag: $1,231.00 USD (Bs 14,833.55). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-16%): Antes $1,130 USD -> Ahora $940 USD. 3 unidades disponibles.",
+    "original_price": 1130.0,
+    "original_price_bs": 13616.5,
+    "discount_percent": 16,
+    "savings_usd": 190.0,
+    "promo_units": 3,
+    "on_sale": true,
+    "sale_label": "V5 24 - 5 cuerdas",
+    "sale_group": "offer-19-v5-24-5c"
   },
   {
     "id": "sire-v3-4-2nd-gen-org",
@@ -886,14 +1767,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 4 cuerdas Marcus Miller by Sire",
     "model": "V3-4 (2nd Gen) · ORG",
-    "description_short": "Bajo eléctrico 4 cuerdas Marcus Miller by Sire en acabado Orange (ORG). Precio base con gigbag: $1,037.00 USD (Bs 12,495.85) · Sin gigbag: $967.00 USD (Bs 11,652.35).",
-    "description_long": "Marcus Miller by Sire V3-4 (2nd Gen) — ORG disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 4 cuerdas Marcus Miller by Sire en acabado Orange (ORG). Precio base con gigbag: $1,037.00 USD (Bs 12,495.85) · Sin gigbag: $967.00 USD (Bs 11,652.35).",
-    "price": 1037.0,
-    "price_bs": 12495.85,
+    "description_short": "¡Oferta Fin de Año (-13%)! Antes $910 USD · Ahora $790 USD (Bs 9,519.50). Ahorras $120 USD · 4 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire V3-4 (2nd Gen) — ORG en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $910 USD (Bs 10,965.50) — Precio de oferta: $790 USD (Bs 9,519.50), ahorrando $120 USD (13% de descuento). Stock promocional limitado (4 unidades disponibles).",
+    "price": 790.0,
+    "price_bs": 9519.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -926,18 +1807,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 11,652.35"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$790 USD (Antes $910 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-13% (Ahorras $120 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "4 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v3-4-2nd-gen-org.png",
+        "url": "/catalog-images/sire/sire-v3-4-2nd-gen-org.webp",
         "alt_text": "Marcus Miller by Sire V3-4 (2nd Gen) — ORG - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,037.00 USD / Bs 12,495.85). Opción sin gigbag: $967.00 USD (Bs 11,652.35). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-13%): Antes $910 USD -> Ahora $790 USD. 4 unidades disponibles.",
+    "original_price": 910.0,
+    "original_price_bs": 10965.5,
+    "discount_percent": 13,
+    "savings_usd": 120.0,
+    "promo_units": 4,
+    "on_sale": true,
+    "sale_label": "V3 - 4 cuerdas",
+    "sale_group": "offer-15-v3-4c"
   },
   {
     "id": "sire-v3-4-2nd-gen-snb",
@@ -947,14 +1848,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 4 cuerdas Marcus Miller by Sire",
     "model": "V3-4 (2nd Gen) · SNB",
-    "description_short": "Bajo eléctrico 4 cuerdas Marcus Miller by Sire en acabado Sonic Blue (SNB). Precio base con gigbag: $1,037.00 USD (Bs 12,495.85) · Sin gigbag: $967.00 USD (Bs 11,652.35).",
-    "description_long": "Marcus Miller by Sire V3-4 (2nd Gen) — SNB disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 4 cuerdas Marcus Miller by Sire en acabado Sonic Blue (SNB). Precio base con gigbag: $1,037.00 USD (Bs 12,495.85) · Sin gigbag: $967.00 USD (Bs 11,652.35).",
-    "price": 1037.0,
-    "price_bs": 12495.85,
+    "description_short": "¡Oferta Fin de Año (-13%)! Antes $910 USD · Ahora $790 USD (Bs 9,519.50). Ahorras $120 USD · 4 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire V3-4 (2nd Gen) — SNB en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $910 USD (Bs 10,965.50) — Precio de oferta: $790 USD (Bs 9,519.50), ahorrando $120 USD (13% de descuento). Stock promocional limitado (4 unidades disponibles).",
+    "price": 790.0,
+    "price_bs": 9519.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -987,18 +1888,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 11,652.35"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$790 USD (Antes $910 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-13% (Ahorras $120 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "4 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v3-4-2nd-gen-snb.png",
+        "url": "/catalog-images/sire/sire-v3-4-2nd-gen-snb.webp",
         "alt_text": "Marcus Miller by Sire V3-4 (2nd Gen) — SNB - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,037.00 USD / Bs 12,495.85). Opción sin gigbag: $967.00 USD (Bs 11,652.35). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-13%): Antes $910 USD -> Ahora $790 USD. 4 unidades disponibles.",
+    "original_price": 910.0,
+    "original_price_bs": 10965.5,
+    "discount_percent": 13,
+    "savings_usd": 120.0,
+    "promo_units": 4,
+    "on_sale": true,
+    "sale_label": "V3 - 4 cuerdas",
+    "sale_group": "offer-15-v3-4c"
   },
   {
     "id": "sire-v3-5-2nd-gen-ts",
@@ -1008,14 +1929,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "V3-5 (2nd Gen) · TS",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Tobacco Sunburst (TS). Precio base con gigbag: $1,133.00 USD (Bs 13,652.65) · Sin gigbag: $1,063.00 USD (Bs 12,809.15).",
-    "description_long": "Marcus Miller by Sire V3-5 (2nd Gen) — TS disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Tobacco Sunburst (TS). Precio base con gigbag: $1,133.00 USD (Bs 13,652.65) · Sin gigbag: $1,063.00 USD (Bs 12,809.15).",
-    "price": 1133.0,
-    "price_bs": 13652.65,
+    "description_short": "¡Oferta Fin de Año (-11%)! Antes $990 USD · Ahora $880 USD (Bs 10,604.00). Ahorras $110 USD · 5 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire V3-5 (2nd Gen) — TS en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $990 USD (Bs 11,929.50) — Precio de oferta: $880 USD (Bs 10,604.00), ahorrando $110 USD (11% de descuento). Stock promocional limitado (5 unidades disponibles).",
+    "price": 880.0,
+    "price_bs": 10604.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -1048,18 +1969,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 12,809.15"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$880 USD (Antes $990 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $110 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "5 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v3-5-2nd-gen-ts.png",
+        "url": "/catalog-images/sire/sire-v3-5-2nd-gen-ts.webp",
         "alt_text": "Marcus Miller by Sire V3-5 (2nd Gen) — TS - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,133.00 USD / Bs 13,652.65). Opción sin gigbag: $1,063.00 USD (Bs 12,809.15). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-11%): Antes $990 USD -> Ahora $880 USD. 5 unidades disponibles.",
+    "original_price": 990.0,
+    "original_price_bs": 11929.5,
+    "discount_percent": 11,
+    "savings_usd": 110.0,
+    "promo_units": 5,
+    "on_sale": true,
+    "sale_label": "V3 - 5 cuerdas",
+    "sale_group": "offer-16-v3-5c"
   },
   {
     "id": "sire-v3-5-2nd-gen-awh",
@@ -1069,14 +2010,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "V3-5 (2nd Gen) · AWH",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Antique White (AWH). Precio base con gigbag: $1,133.00 USD (Bs 13,652.65) · Sin gigbag: $1,063.00 USD (Bs 12,809.15).",
-    "description_long": "Marcus Miller by Sire V3-5 (2nd Gen) — AWH disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Antique White (AWH). Precio base con gigbag: $1,133.00 USD (Bs 13,652.65) · Sin gigbag: $1,063.00 USD (Bs 12,809.15).",
-    "price": 1133.0,
-    "price_bs": 13652.65,
+    "description_short": "¡Oferta Fin de Año (-11%)! Antes $990 USD · Ahora $880 USD (Bs 10,604.00). Ahorras $110 USD · 5 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire V3-5 (2nd Gen) — AWH en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $990 USD (Bs 11,929.50) — Precio de oferta: $880 USD (Bs 10,604.00), ahorrando $110 USD (11% de descuento). Stock promocional limitado (5 unidades disponibles).",
+    "price": 880.0,
+    "price_bs": 10604.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -1109,18 +2050,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 12,809.15"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$880 USD (Antes $990 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $110 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "5 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v3-5-2nd-gen-awh.png",
+        "url": "/catalog-images/sire/sire-v3-5-2nd-gen-awh.webp",
         "alt_text": "Marcus Miller by Sire V3-5 (2nd Gen) — AWH - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,133.00 USD / Bs 13,652.65). Opción sin gigbag: $1,063.00 USD (Bs 12,809.15). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-11%): Antes $990 USD -> Ahora $880 USD. 5 unidades disponibles.",
+    "original_price": 990.0,
+    "original_price_bs": 11929.5,
+    "discount_percent": 11,
+    "savings_usd": 110.0,
+    "promo_units": 5,
+    "on_sale": true,
+    "sale_label": "V3 - 5 cuerdas",
+    "sale_group": "offer-16-v3-5c"
   },
   {
     "id": "sire-v3-5-2nd-gen-ma",
@@ -1130,14 +2091,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "V3-5 (2nd Gen) · MA",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Mahogany (MA). Precio base con gigbag: $1,133.00 USD (Bs 13,652.65) · Sin gigbag: $1,063.00 USD (Bs 12,809.15).",
-    "description_long": "Marcus Miller by Sire V3-5 (2nd Gen) — MA disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Mahogany (MA). Precio base con gigbag: $1,133.00 USD (Bs 13,652.65) · Sin gigbag: $1,063.00 USD (Bs 12,809.15).",
-    "price": 1133.0,
-    "price_bs": 13652.65,
+    "description_short": "¡Oferta Fin de Año (-11%)! Antes $990 USD · Ahora $880 USD (Bs 10,604.00). Ahorras $110 USD · 5 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire V3-5 (2nd Gen) — MA en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $990 USD (Bs 11,929.50) — Precio de oferta: $880 USD (Bs 10,604.00), ahorrando $110 USD (11% de descuento). Stock promocional limitado (5 unidades disponibles).",
+    "price": 880.0,
+    "price_bs": 10604.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -1170,18 +2131,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 12,809.15"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$880 USD (Antes $990 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $110 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "5 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v3-5-2nd-gen-ma.png",
+        "url": "/catalog-images/sire/sire-v3-5-2nd-gen-ma.webp",
         "alt_text": "Marcus Miller by Sire V3-5 (2nd Gen) — MA - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,133.00 USD / Bs 13,652.65). Opción sin gigbag: $1,063.00 USD (Bs 12,809.15). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-11%): Antes $990 USD -> Ahora $880 USD. 5 unidades disponibles.",
+    "original_price": 990.0,
+    "original_price_bs": 11929.5,
+    "discount_percent": 11,
+    "savings_usd": 110.0,
+    "promo_units": 5,
+    "on_sale": true,
+    "sale_label": "V3 - 5 cuerdas",
+    "sale_group": "offer-16-v3-5c"
   },
   {
     "id": "sire-v3-5-2nd-gen-snb",
@@ -1191,14 +2172,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "V3-5 (2nd Gen) · SNB",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Sonic Blue (SNB). Precio base con gigbag: $1,133.00 USD (Bs 13,652.65) · Sin gigbag: $1,063.00 USD (Bs 12,809.15).",
-    "description_long": "Marcus Miller by Sire V3-5 (2nd Gen) — SNB disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Sonic Blue (SNB). Precio base con gigbag: $1,133.00 USD (Bs 13,652.65) · Sin gigbag: $1,063.00 USD (Bs 12,809.15).",
-    "price": 1133.0,
-    "price_bs": 13652.65,
+    "description_short": "¡Oferta Fin de Año (-11%)! Antes $990 USD · Ahora $880 USD (Bs 10,604.00). Ahorras $110 USD · 5 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire V3-5 (2nd Gen) — SNB en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $990 USD (Bs 11,929.50) — Precio de oferta: $880 USD (Bs 10,604.00), ahorrando $110 USD (11% de descuento). Stock promocional limitado (5 unidades disponibles).",
+    "price": 880.0,
+    "price_bs": 10604.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -1231,18 +2212,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 12,809.15"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$880 USD (Antes $990 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $110 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "5 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-v3-5-2nd-gen-snb.png",
+        "url": "/catalog-images/sire/sire-v3-5-2nd-gen-snb.webp",
         "alt_text": "Marcus Miller by Sire V3-5 (2nd Gen) — SNB - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,133.00 USD / Bs 13,652.65). Opción sin gigbag: $1,063.00 USD (Bs 12,809.15). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-11%): Antes $990 USD -> Ahora $880 USD. 5 unidades disponibles.",
+    "original_price": 990.0,
+    "original_price_bs": 11929.5,
+    "discount_percent": 11,
+    "savings_usd": 110.0,
+    "promo_units": 5,
+    "on_sale": true,
+    "sale_label": "V3 - 5 cuerdas",
+    "sale_group": "offer-16-v3-5c"
   },
   {
     "id": "sire-p7-alder-5-2nd-gen-ts",
@@ -1252,14 +2253,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "P7 ALDER-5 (2nd Gen) · TS",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Tobacco Sunburst (TS). Precio base con gigbag: $1,373.00 USD (Bs 16,544.65) · Sin gigbag: $1,303.00 USD (Bs 15,701.15).",
-    "description_long": "Marcus Miller by Sire P7 ALDER-5 (2nd Gen) — TS disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Tobacco Sunburst (TS). Precio base con gigbag: $1,373.00 USD (Bs 16,544.65) · Sin gigbag: $1,303.00 USD (Bs 15,701.15).",
-    "price": 1373.0,
-    "price_bs": 16544.65,
+    "description_short": "¡Oferta Fin de Año (-11%)! Antes $1,190 USD · Ahora $1,050 USD (Bs 12,652.50). Ahorras $140 USD · 2 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire P7 ALDER-5 (2nd Gen) — TS en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,190 USD (Bs 14,339.50) — Precio de oferta: $1,050 USD (Bs 12,652.50), ahorrando $140 USD (11% de descuento). Stock promocional limitado (2 unidades disponibles).",
+    "price": 1050.0,
+    "price_bs": 12652.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -1292,18 +2293,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 15,701.15"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$1,050 USD (Antes $1,190 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $140 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "2 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-p7-alder-5-2nd-gen-ts.png",
+        "url": "/catalog-images/sire/sire-p7-alder-5-2nd-gen-ts.webp",
         "alt_text": "Marcus Miller by Sire P7 ALDER-5 (2nd Gen) — TS - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,373.00 USD / Bs 16,544.65). Opción sin gigbag: $1,303.00 USD (Bs 15,701.15). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-11%): Antes $1,190 USD -> Ahora $1,050 USD. 2 unidades disponibles.",
+    "original_price": 1190.0,
+    "original_price_bs": 14339.5,
+    "discount_percent": 11,
+    "savings_usd": 140.0,
+    "promo_units": 2,
+    "on_sale": true,
+    "sale_label": "P7 Alder - 5 cuerdas",
+    "sale_group": "offer-09-p7-alder-5c"
   },
   {
     "id": "sire-p8-5-nt",
@@ -1313,10 +2334,10 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "P8-5 · NT",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Natural (NT). Precio base con gigbag: $1,673.00 USD (Bs 20,159.65) · Sin gigbag: $1,603.00 USD (Bs 19,316.15).",
-    "description_long": "Marcus Miller by Sire P8-5 — NT disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Natural (NT). Precio base con gigbag: $1,673.00 USD (Bs 20,159.65) · Sin gigbag: $1,603.00 USD (Bs 19,316.15).",
-    "price": 1673.0,
-    "price_bs": 20159.65,
+    "description_short": "¡Oferta Fin de Año (-10%)! Antes $1,440 USD · Ahora $1,290 USD (Bs 15,544.50). Ahorras $150 USD · 2 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire P8-5 — NT en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,440 USD (Bs 17,352.00) — Precio de oferta: $1,290 USD (Bs 15,544.50), ahorrando $150 USD (10% de descuento). Stock promocional limitado (2 unidades disponibles).",
+    "price": 1290.0,
+    "price_bs": 15544.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
@@ -1353,18 +2374,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 19,316.15"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$1,290 USD (Antes $1,440 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-10% (Ahorras $150 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "2 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-p8-5-nt.png",
+        "url": "/catalog-images/sire/sire-p8-5-nt.webp",
         "alt_text": "Marcus Miller by Sire P8-5 — NT - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,673.00 USD / Bs 20,159.65). Opción sin gigbag: $1,603.00 USD (Bs 19,316.15). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-10%): Antes $1,440 USD -> Ahora $1,290 USD. 2 unidades disponibles.",
+    "original_price": 1440.0,
+    "original_price_bs": 17352.0,
+    "discount_percent": 10,
+    "savings_usd": 150.0,
+    "promo_units": 2,
+    "on_sale": true,
+    "sale_label": "P8 - 5 cuerdas",
+    "sale_group": "offer-10-p8-5c"
   },
   {
     "id": "sire-p8-5-ts",
@@ -1374,10 +2415,10 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "P8-5 · TS",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Tobacco Sunburst (TS). Precio base con gigbag: $1,673.00 USD (Bs 20,159.65) · Sin gigbag: $1,603.00 USD (Bs 19,316.15).",
-    "description_long": "Marcus Miller by Sire P8-5 — TS disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Tobacco Sunburst (TS). Precio base con gigbag: $1,673.00 USD (Bs 20,159.65) · Sin gigbag: $1,603.00 USD (Bs 19,316.15).",
-    "price": 1673.0,
-    "price_bs": 20159.65,
+    "description_short": "¡Oferta Fin de Año (-10%)! Antes $1,440 USD · Ahora $1,290 USD (Bs 15,544.50). Ahorras $150 USD · 2 unidades disponibles.",
+    "description_long": "Marcus Miller by Sire P8-5 — TS en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,440 USD (Bs 17,352.00) — Precio de oferta: $1,290 USD (Bs 15,544.50), ahorrando $150 USD (10% de descuento). Stock promocional limitado (2 unidades disponibles).",
+    "price": 1290.0,
+    "price_bs": 15544.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
@@ -1414,18 +2455,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 19,316.15"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$1,290 USD (Antes $1,440 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-10% (Ahorras $150 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "2 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-p8-5-ts.png",
+        "url": "/catalog-images/sire/sire-p8-5-ts.webp",
         "alt_text": "Marcus Miller by Sire P8-5 — TS - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,673.00 USD / Bs 20,159.65). Opción sin gigbag: $1,603.00 USD (Bs 19,316.15). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-10%): Antes $1,440 USD -> Ahora $1,290 USD. 2 unidades disponibles.",
+    "original_price": 1440.0,
+    "original_price_bs": 17352.0,
+    "discount_percent": 10,
+    "savings_usd": 150.0,
+    "promo_units": 2,
+    "on_sale": true,
+    "sale_label": "P8 - 5 cuerdas",
+    "sale_group": "offer-10-p8-5c"
   },
   {
     "id": "sire-m7-alder-5-2nd-gen-brs",
@@ -1479,7 +2540,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-m7-alder-5-2nd-gen-brs.png",
+        "url": "/catalog-images/sire/sire-m7-alder-5-2nd-gen-brs.webp",
         "alt_text": "Marcus Miller by Sire M7 ALDER-5 (2nd Gen) — BRS - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -1540,7 +2601,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-m7-alder-5-2nd-gen-tbl.png",
+        "url": "/catalog-images/sire/sire-m7-alder-5-2nd-gen-tbl.webp",
         "alt_text": "Marcus Miller by Sire M7 ALDER-5 (2nd Gen) — TBL - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -1601,7 +2662,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-m7-swamp-ash-5-2nd-gen-nt.png",
+        "url": "/catalog-images/sire/sire-m7-swamp-ash-5-2nd-gen-nt.webp",
         "alt_text": "Marcus Miller by Sire M7 SWAMP ASH-5 (2nd Gen) — NT - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -1662,7 +2723,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-m7-swamp-ash-5-2nd-gen-tbk.png",
+        "url": "/catalog-images/sire/sire-m7-swamp-ash-5-2nd-gen-tbk.webp",
         "alt_text": "Marcus Miller by Sire M7 SWAMP ASH-5 (2nd Gen) — TBK - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -1723,7 +2784,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-m7-6-tbl.png",
+        "url": "/catalog-images/sire/sire-m7-6-tbl.webp",
         "alt_text": "Marcus Miller by Sire M7-6 — TBL - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -1784,7 +2845,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-m7-6-tbk.png",
+        "url": "/catalog-images/sire/sire-m7-6-tbk.webp",
         "alt_text": "Marcus Miller by Sire M7-6 — TBK - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -1845,7 +2906,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-m5-swamp-ash-5-nt.png",
+        "url": "/catalog-images/sire/sire-m5-swamp-ash-5-nt.webp",
         "alt_text": "Marcus Miller by Sire M5 SWAMP ASH-5 — NT - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -1906,7 +2967,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-m5-swamp-ash-5-tbl.png",
+        "url": "/catalog-images/sire/sire-m5-swamp-ash-5-tbl.webp",
         "alt_text": "Marcus Miller by Sire M5 SWAMP ASH-5 — TBL - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -1923,14 +2984,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "bajos",
     "subcategory": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire",
     "model": "M2-5 (2nd Gen) · TBK",
-    "description_short": "Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Transparent Black (TBK). Precio base con gigbag: $1,073.00 USD (Bs 12,929.65) · Sin gigbag: $1,003.00 USD (Bs 12,086.15).",
-    "description_long": "Marcus Miller by Sire M2-5 (2nd Gen) — TBK disponible en el catálogo oficial de Don Bolivia. Bajo eléctrico 5 cuerdas Marcus Miller by Sire en acabado Transparent Black (TBK). Precio base con gigbag: $1,073.00 USD (Bs 12,929.65) · Sin gigbag: $1,003.00 USD (Bs 12,086.15).",
-    "price": 1073.0,
-    "price_bs": 12929.65,
+    "description_short": "¡Oferta Fin de Año (-10%)! Antes $940 USD · Ahora $840 USD (Bs 10,122.00). Ahorras $100 USD · 1 unidad disponible.",
+    "description_long": "Marcus Miller by Sire M2-5 (2nd Gen) — TBK en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $940 USD (Bs 11,327.00) — Precio de oferta: $840 USD (Bs 10,122.00), ahorrando $100 USD (10% de descuento). Stock promocional limitado (1 unidad disponible).",
+    "price": 840.0,
+    "price_bs": 10122.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -1963,18 +3024,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 12,086.15"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$840 USD (Antes $940 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-10% (Ahorras $100 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "1 unidad disponible"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-m2-5-2nd-gen-tbk.png",
+        "url": "/catalog-images/sire/sire-m2-5-2nd-gen-tbk.webp",
         "alt_text": "Marcus Miller by Sire M2-5 (2nd Gen) — TBK - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,073.00 USD / Bs 12,929.65). Opción sin gigbag: $1,003.00 USD (Bs 12,086.15). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-10%): Antes $940 USD -> Ahora $840 USD. 1 unidad disponible.",
+    "original_price": 940.0,
+    "original_price_bs": 11327.0,
+    "discount_percent": 10,
+    "savings_usd": 100.0,
+    "promo_units": 1,
+    "on_sale": true,
+    "sale_label": "M2 - 5 cuerdas",
+    "sale_group": "offer-08-m2-5c"
   },
   {
     "id": "sire-s7-fm-tbk",
@@ -1984,14 +3065,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra eléctrica Larry Carlton by Sire",
     "model": "S7 FM · TBK",
-    "description_short": "Guitarra eléctrica Larry Carlton by Sire en acabado Transparent Black (TBK). Precio base con gigbag: $1,307.00 USD (Bs 15,749.35) · Sin gigbag: $1,237.00 USD (Bs 14,905.85).",
-    "description_long": "Larry Carlton by Sire S7 FM — TBK disponible en el catálogo oficial de Don Bolivia. Guitarra eléctrica Larry Carlton by Sire en acabado Transparent Black (TBK). Precio base con gigbag: $1,307.00 USD (Bs 15,749.35) · Sin gigbag: $1,237.00 USD (Bs 14,905.85).",
-    "price": 1307.0,
-    "price_bs": 15749.35,
+    "description_short": "¡Oferta Fin de Año (-12%)! Antes $1,135 USD · Ahora $990 USD (Bs 11,929.50). Ahorras $145 USD · 1 unidad disponible.",
+    "description_long": "Larry Carlton by Sire S7 FM — TBK en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $1,135 USD (Bs 13,676.75) — Precio de oferta: $990 USD (Bs 11,929.50), ahorrando $145 USD (12% de descuento). Stock promocional limitado (1 unidad disponible).",
+    "price": 990.0,
+    "price_bs": 11929.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -2024,18 +3105,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 14,905.85"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$990 USD (Antes $1,135 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-12% (Ahorras $145 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "1 unidad disponible"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-s7-fm-tbk.png",
+        "url": "/catalog-images/sire/sire-s7-fm-tbk.webp",
         "alt_text": "Larry Carlton by Sire S7 FM — TBK - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($1,307.00 USD / Bs 15,749.35). Opción sin gigbag: $1,237.00 USD (Bs 14,905.85). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-12%): Antes $1,135 USD -> Ahora $990 USD. 1 unidad disponible.",
+    "original_price": 1135.0,
+    "original_price_bs": 13676.75,
+    "discount_percent": 12,
+    "savings_usd": 145.0,
+    "promo_units": 1,
+    "on_sale": true,
+    "sale_label": "Guitarra S7 FM",
+    "sale_group": "offer-12-s7-fm"
   },
   {
     "id": "sire-s3-sss-drd",
@@ -2045,14 +3146,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra eléctrica Larry Carlton by Sire",
     "model": "S3 SSS · DRD",
-    "description_short": "Guitarra eléctrica Larry Carlton by Sire en acabado Dakota Red (DRD). Precio base con gigbag: $941.00 USD (Bs 11,339.05) · Sin gigbag: $871.00 USD (Bs 10,495.55).",
-    "description_long": "Larry Carlton by Sire S3 SSS — DRD disponible en el catálogo oficial de Don Bolivia. Guitarra eléctrica Larry Carlton by Sire en acabado Dakota Red (DRD). Precio base con gigbag: $941.00 USD (Bs 11,339.05) · Sin gigbag: $871.00 USD (Bs 10,495.55).",
-    "price": 941.0,
-    "price_bs": 11339.05,
+    "description_short": "¡Oferta Fin de Año (-16%)! Antes $830 USD · Ahora $690 USD (Bs 8,314.50). Ahorras $140 USD · 3 unidades disponibles.",
+    "description_long": "Larry Carlton by Sire S3 SSS — DRD en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $830 USD (Bs 10,001.50) — Precio de oferta: $690 USD (Bs 8,314.50), ahorrando $140 USD (16% de descuento). Stock promocional limitado (3 unidades disponibles).",
+    "price": 690.0,
+    "price_bs": 8314.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -2085,18 +3186,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 10,495.55"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$690 USD (Antes $830 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-16% (Ahorras $140 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "3 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-s3-sss-drd.png",
+        "url": "/catalog-images/sire/sire-s3-sss-drd.webp",
         "alt_text": "Larry Carlton by Sire S3 SSS — DRD - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($941.00 USD / Bs 11,339.05). Opción sin gigbag: $871.00 USD (Bs 10,495.55). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-16%): Antes $830 USD -> Ahora $690 USD. 3 unidades disponibles.",
+    "original_price": 830.0,
+    "original_price_bs": 10001.5,
+    "discount_percent": 16,
+    "savings_usd": 140.0,
+    "promo_units": 3,
+    "on_sale": true,
+    "sale_label": "Guitarra S3 SSS",
+    "sale_group": "offer-11-s3-sss"
   },
   {
     "id": "sire-s3-sss-mlg",
@@ -2106,14 +3227,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra eléctrica Larry Carlton by Sire",
     "model": "S3 SSS · MLG",
-    "description_short": "Guitarra eléctrica Larry Carlton by Sire en acabado Mild Green (MLG). Precio base con gigbag: $941.00 USD (Bs 11,339.05) · Sin gigbag: $871.00 USD (Bs 10,495.55).",
-    "description_long": "Larry Carlton by Sire S3 SSS — MLG disponible en el catálogo oficial de Don Bolivia. Guitarra eléctrica Larry Carlton by Sire en acabado Mild Green (MLG). Precio base con gigbag: $941.00 USD (Bs 11,339.05) · Sin gigbag: $871.00 USD (Bs 10,495.55).",
-    "price": 941.0,
-    "price_bs": 11339.05,
+    "description_short": "¡Oferta Fin de Año (-16%)! Antes $830 USD · Ahora $690 USD (Bs 8,314.50). Ahorras $140 USD · 3 unidades disponibles.",
+    "description_long": "Larry Carlton by Sire S3 SSS — MLG en promoción especial ¡Descuentazoooo! de Fin de Año en Don Bolivia. Precio regular: $830 USD (Bs 10,001.50) — Precio de oferta: $690 USD (Bs 8,314.50), ahorrando $140 USD (16% de descuento). Stock promocional limitado (3 unidades disponibles).",
+    "price": 690.0,
+    "price_bs": 8314.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -2146,18 +3267,38 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio sin gigbag Bs",
         "value": "Bs 10,495.55"
+      },
+      {
+        "key": "Precio Oferta Fin de Año",
+        "value": "$690 USD (Antes $830 USD)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-16% (Ahorras $140 USD)"
+      },
+      {
+        "key": "Stock Promocional",
+        "value": "3 unidades disponibles"
       }
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-s3-sss-mlg.png",
+        "url": "/catalog-images/sire/sire-s3-sss-mlg.webp",
         "alt_text": "Larry Carlton by Sire S3 SSS — MLG - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
       }
     ],
     "source": "google_sheets_sire_2026",
-    "notes": "Incluye gigbag en precio base ($941.00 USD / Bs 11,339.05). Opción sin gigbag: $871.00 USD (Bs 10,495.55). Existencias por confirmar antes de ofrecer."
+    "notes": "Oferta Fin de Año (-16%): Antes $830 USD -> Ahora $690 USD. 3 unidades disponibles.",
+    "original_price": 830.0,
+    "original_price_bs": 10001.5,
+    "discount_percent": 16,
+    "savings_usd": 140.0,
+    "promo_units": 3,
+    "on_sale": true,
+    "sale_label": "Guitarra S3 SSS",
+    "sale_group": "offer-11-s3-sss"
   },
   {
     "id": "sire-sire-strap-brn",
@@ -2203,7 +3344,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-sire-strap-brn.png",
+        "url": "/catalog-images/sire/sire-sire-strap-brn.webp",
         "alt_text": "Sire Strap — BRN - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2256,7 +3397,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/sire/sire-sire-strap-blk.png",
+        "url": "/catalog-images/sire/sire-sire-strap-blk.webp",
         "alt_text": "Sire Strap — BLK - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2305,7 +3446,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec6866.png",
+        "url": "/catalog-images/donner/donner-ec6866.webp",
         "alt_text": "Donner HUSH-I PRO Guitar Natural Spruce - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2354,7 +3495,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec6868.png",
+        "url": "/catalog-images/donner/donner-ec6868.webp",
         "alt_text": "Donner HUSH-I PRO Guitar White - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2403,7 +3544,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec7029.png",
+        "url": "/catalog-images/donner/donner-ec7029.webp",
         "alt_text": "Donner HUSH-X PRO Guitar White - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2452,7 +3593,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec7030.png",
+        "url": "/catalog-images/donner/donner-ec7030.webp",
         "alt_text": "Donner HUSH-X PRO Guitar Black - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2501,7 +3642,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec7251.png",
+        "url": "/catalog-images/donner/donner-ec7251.webp",
         "alt_text": "Donner HUSH-C SUNBURST Classical Guitar - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2550,7 +3691,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec7252.png",
+        "url": "/catalog-images/donner/donner-ec7252.webp",
         "alt_text": "Donner HUSH-C BLACK Nylon String Classical Guitar - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2599,7 +3740,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec6961.png",
+        "url": "/catalog-images/donner/donner-ec6961.webp",
         "alt_text": "Donner DST-80 Matton Black Electric Guitar with Amplifier,Strap,String,Tuner,Cable,Capo and Pick - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2648,7 +3789,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec6960.png",
+        "url": "/catalog-images/donner/donner-ec6960.webp",
         "alt_text": "Donner DST-80 Surf Green Electric Guitar with Amplifier,Strap,String,Tuner,Cable,Capo and Pick - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2697,7 +3838,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec1790.png",
+        "url": "/catalog-images/donner/donner-ec1790.webp",
         "alt_text": "Donner Arena Multi-FX Pedal Amp-Modeller - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2746,7 +3887,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec6928.png",
+        "url": "/catalog-images/donner/donner-ec6928.webp",
         "alt_text": "Donner Ultra Dual Series Multi Effects Acoustic Preamp Loop - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2795,7 +3936,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec7031.png",
+        "url": "/catalog-images/donner/donner-ec7031.webp",
         "alt_text": "Donner PocketX Guitar/Bass AMP Modeler Multi Effects Processor - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2844,7 +3985,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec6681.png",
+        "url": "/catalog-images/donner/donner-ec6681.webp",
         "alt_text": "Donner DDP-60 Semi-weighted Upright Digital Piano - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2893,7 +4034,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec7220.png",
+        "url": "/catalog-images/donner/donner-ec7220.webp",
         "alt_text": "Donner DHP-100 PRO Digital Piano Brown - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2942,7 +4083,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec6773.png",
+        "url": "/catalog-images/donner/donner-ec6773.webp",
         "alt_text": "DONNER DDP-80 PRO Digital piano - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -2991,7 +4132,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec6724.png",
+        "url": "/catalog-images/donner/donner-ec6724.webp",
         "alt_text": "DONNER DEK-620 61 KEYS ELECTRONIC PIANO Bundle - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3040,7 +4181,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec3360.png",
+        "url": "/catalog-images/donner/donner-ec3360.webp",
         "alt_text": "Donner DMK-25 PRO MIDI Keyboard - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3089,7 +4230,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec3413.png",
+        "url": "/catalog-images/donner/donner-ec3413.webp",
         "alt_text": "Donner DED-80 Electric Drum Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3138,7 +4279,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec6782.png",
+        "url": "/catalog-images/donner/donner-ec6782.webp",
         "alt_text": "Donner DED-200Max Electronic Drum Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3187,7 +4328,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec7247.png",
+        "url": "/catalog-images/donner/donner-ec7247.webp",
         "alt_text": "Donner Groove Drum SET - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3236,7 +4377,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec1137.png",
+        "url": "/catalog-images/donner/donner-ec1137.webp",
         "alt_text": "Donner Drum Sticks 5A Classic Maple Wood 3 Pair with Carrying Bag - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3285,7 +4426,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec1301.png",
+        "url": "/catalog-images/donner/donner-ec1301.webp",
         "alt_text": "Donner EM1 Personal In-Ear Headphone Amplifier - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3334,7 +4475,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec7200.png",
+        "url": "/catalog-images/donner/donner-ec7200.webp",
         "alt_text": "Donner EM1 Personal In-Ear Headphone Amplifier(Black) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3383,7 +4524,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/donner/donner-ec1302.png",
+        "url": "/catalog-images/donner/donner-ec1302.webp",
         "alt_text": "Donner EM2 Personal In-Ear Headphone Amplifier - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3432,7 +4573,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ge110n.png",
+        "url": "/catalog-images/magma/magma-ge110n.webp",
         "alt_text": "Set Cuerdas Guit Electrica Magma - Extra Light Nickel Plated Steel Guit Electrica Set .009\" - .042\" - (GE110N) - 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3481,7 +4622,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ge130n.png",
+        "url": "/catalog-images/magma/magma-ge130n.webp",
         "alt_text": "Set Cuerdas Guit Electrica Magma - Custom Light Nickel Plated Steel Guit Electrica Set .009\" - .046\" - (GE130N) - 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3530,7 +4671,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ge140n.png",
+        "url": "/catalog-images/magma/magma-ge140n.webp",
         "alt_text": "Set Cuerdas Guit Electrica Magma - Light Nickel Plated Steel Guit Electrica Set .010\" - .046\" - (GE140N) - 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3579,7 +4720,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ge155n.png",
+        "url": "/catalog-images/magma/magma-ge155n.webp",
         "alt_text": "Set Cuerdas Guit Electrica Magma - Heavy Bottom Nickel Plated Steel Guit Electrica Set .010\" - .052\" - (GE155N) - 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3628,7 +4769,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ge160n.png",
+        "url": "/catalog-images/magma/magma-ge160n.webp",
         "alt_text": "Set Cuerdas Guit Electrica Magma - Medium Nickel Plated Steel Guit Electrica Set .011\" - .050\" - (GE160N) - 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3677,7 +4818,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be150n.png",
+        "url": "/catalog-images/magma/magma-be150n.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Light - Nickel Plated Steel Round Wound - Escala Larga 34\" Set, .040 - .100 (BE150N) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3726,7 +4867,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be170n.png",
+        "url": "/catalog-images/magma/magma-be170n.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Medium - Nickel Plated Steel Round Wound - Escala Larga 34\" Set, .045 - .105 (BE170N) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3775,7 +4916,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be155n.png",
+        "url": "/catalog-images/magma/magma-be155n.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Light - Nickel Plated Steel Round Wound - Escala Larga 34\" 5 Cuerdas Set, .040 - .125 (BE155N) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3824,7 +4965,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be175n.png",
+        "url": "/catalog-images/magma/magma-be175n.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Medium - Nickel Plated Steel Round Wound - Escala Larga 34\" 5 Cuerdas Set, .045 - .130 (BE175N) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3873,7 +5014,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be156n.png",
+        "url": "/catalog-images/magma/magma-be156n.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Light - Nickel Plated Steel Round Wound - Escala Larga 34\" 6 Cuerdas Set, .030 - .125 (BE156N) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3922,7 +5063,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be176n.png",
+        "url": "/catalog-images/magma/magma-be176n.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Medium - Nickel Plated Steel Round Wound - Escala Larga 34\" 6 Cuerdas Set, .030 - .130 (BE176N) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -3971,7 +5112,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be160suf.png",
+        "url": "/catalog-images/magma/magma-be160suf.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Medium Light - Steel Ultra Flat Strings - Escala Larga 34\" 4 Cuerdas Set, .045 - .100 (BE160SUF) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4020,7 +5161,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be165suf.png",
+        "url": "/catalog-images/magma/magma-be165suf.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Medium Light - Steel Ultra Flat Strings - Escala Larga 34\" 5 Cuerdas Set, .045 - .125 (BE165SUF) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4069,7 +5210,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be400nb.png",
+        "url": "/catalog-images/magma/magma-be400nb.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Light - Flat Black Nylon Tapewound Strings - Escala Larga 34\" 4 Cuerdas Set, .050 - .105 (BE400NB) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4118,7 +5259,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be140nsf.png",
+        "url": "/catalog-images/magma/magma-be140nsf.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Extra Light+ - Nickel Super Flex - Escala Larga 34\" Set, .040 - .095 (BE140NSF) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4167,7 +5308,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be145nsf.png",
+        "url": "/catalog-images/magma/magma-be145nsf.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Extra Light+ - Nickel Super Flex - Escala Larga 34\" 5 Cuerdas Set, .040 - .120 (BE145NSF) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4216,7 +5357,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be146nsf.png",
+        "url": "/catalog-images/magma/magma-be146nsf.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Extra Light+ - Nickel Super Flex - Escala Larga 34\" 6 Cuerdas Set, .028 - .120 (BE146NSF) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4265,7 +5406,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be170nsf.png",
+        "url": "/catalog-images/magma/magma-be170nsf.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Medium - Nickel Super Flex - Escala Larga 34\" Set, .045 - .105 (BE170NSF) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4314,7 +5455,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be175nsf.png",
+        "url": "/catalog-images/magma/magma-be175nsf.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Medium - Nickel Super Flex - Escala Larga 34\" 5 Cuerdas Set, .045 - .130 (BE175NSF) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4363,7 +5504,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-be176nsf.png",
+        "url": "/catalog-images/magma/magma-be176nsf.webp",
         "alt_text": "Set Cuerdas Bajo Electrico Magma Medium - Nickel Super Flex - Escala Larga 34\" 6 Cuerdas Set, .030 - .130 (BE176NSF) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4412,7 +5553,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ba150g.png",
+        "url": "/catalog-images/magma/magma-ba150g.webp",
         "alt_text": "Encordado Bajo Acustico Magma - Light Cuerdas Gold Alloy - Escala Larga 34\" Set .040 - .100 (BA150G) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4461,7 +5602,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ba160g.png",
+        "url": "/catalog-images/magma/magma-ba160g.webp",
         "alt_text": "Encordado Bajo Acustico Magma - Medium Light Cuerdas Gold Alloy - Escala Larga 34\" Set .045 - .100 (BA160G) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4510,7 +5651,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ga120b80.png",
+        "url": "/catalog-images/magma/magma-ga120b80.webp",
         "alt_text": "Set Cuerdas Guit Acustica Magma - Light Cuerdas Guit Acustica Bronce 80/20 Set .010\" - .048\" - 1 Set (GA120B80) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4559,7 +5700,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ga130b80.png",
+        "url": "/catalog-images/magma/magma-ga130b80.webp",
         "alt_text": "Set Cuerdas Guit Acustica Magma - Light+ Cuerdas Guit Acustica Bronce 80/20 Set .011\" - .052\" - 1 Set (GA130B80) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4608,7 +5749,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ga120pb.png",
+        "url": "/catalog-images/magma/magma-ga120pb.webp",
         "alt_text": "Set Cuerdas Guit Acustica Magma - Light Cuerdas Guit Acustica Phosphor Bronze Set .010\" - .048\" - 1 Set (GA120PB) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4657,7 +5798,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ga130pb.png",
+        "url": "/catalog-images/magma/magma-ga130pb.webp",
         "alt_text": "Set Cuerdas Guit Acustica Magma - Light+ Cuerdas Guit Acustica Phosphor Bronze Set .011\" - .052\" - 1 Set (GA130PB) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4706,7 +5847,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ga120sp.png",
+        "url": "/catalog-images/magma/magma-ga120sp.webp",
         "alt_text": "Set Cuerdas Guit Acustica Magma - Light Cuerdas Guit Acustica Silver Plated Copper Gypsy Jazz Set .010\" - .048\" - 1 Set (GA120SP) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4755,7 +5896,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-ga130sp.png",
+        "url": "/catalog-images/magma/magma-ga130sp.webp",
         "alt_text": "Set Cuerdas Guit Acustica Magma - Light+ Cuerdas Guit Acustica Silver Plated Copper Gypsy Jazz Set .011\" - .052\" - 1 Set (GA130SP) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4804,7 +5945,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-gc110d.png",
+        "url": "/catalog-images/magma/magma-gc110d.webp",
         "alt_text": "Encordado Magma Guitarra Clásica - Nylon Cristal Especial/Aleación de Bronce Tensión Media (GC110D) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4853,7 +5994,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-gc120d.png",
+        "url": "/catalog-images/magma/magma-gc120d.webp",
         "alt_text": "Encordado Magma Guitarra Clásica - Nylon Cristal Especial/Aleación de Bronce Tensión Alta (GC120D) 1 Set - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4902,7 +6043,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07mp01.png",
+        "url": "/catalog-images/magma/magma-07mp01.webp",
         "alt_text": "Correa lisa Magma de polipropileno negro (07MP01.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -4951,7 +6092,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07mp02.png",
+        "url": "/catalog-images/magma/magma-07mp02.webp",
         "alt_text": "Correa lisa Magma de polipropileno roja (07MP02.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5000,7 +6141,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07mp03.png",
+        "url": "/catalog-images/magma/magma-07mp03.webp",
         "alt_text": "Correa lisa Magma de polipropileno azul (07MP03.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5049,7 +6190,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07mp04.png",
+        "url": "/catalog-images/magma/magma-07mp04.webp",
         "alt_text": "Correa lisa Magma de polipropileno verde (07MP04.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5098,7 +6239,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07ms01.png",
+        "url": "/catalog-images/magma/magma-07ms01.webp",
         "alt_text": "Correa Magma polyester Rock (07MS01.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5147,7 +6288,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07ms01c.png",
+        "url": "/catalog-images/magma/magma-07ms01c.webp",
         "alt_text": "Correa Magma polyester Comic (07MS01C.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5196,7 +6337,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07ms01rt.png",
+        "url": "/catalog-images/magma/magma-07ms01rt.webp",
         "alt_text": "Correa Magma polyester Retro (07MS01RT.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5245,7 +6386,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07ms01s.png",
+        "url": "/catalog-images/magma/magma-07ms01s.webp",
         "alt_text": "Correa Magma polyester Ska (07MS01S.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5294,7 +6435,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07ms01jh.png",
+        "url": "/catalog-images/magma/magma-07ms01jh.webp",
         "alt_text": "Correa Magma polyester Jimi Hendrix Woodstock (07MS01JH.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5343,7 +6484,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07ms01bw.png",
+        "url": "/catalog-images/magma/magma-07ms01bw.webp",
         "alt_text": "Correa Magma polyester Blue Woodstoc (07MS01BW.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5392,7 +6533,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07ms01rw.png",
+        "url": "/catalog-images/magma/magma-07ms01rw.webp",
         "alt_text": "Correa Magma polyester Red Woodstoc (07MS01RW.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5441,7 +6582,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07mc01f.png",
+        "url": "/catalog-images/magma/magma-07mc01f.webp",
         "alt_text": "Correa Magma lisa cuero negro 5 cm Fina (07MC01F.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5490,7 +6631,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07mb02f.png",
+        "url": "/catalog-images/magma/magma-07mb02f.webp",
         "alt_text": "Correa Magma lisa cuero marron 5 cm Fina (07MB02F.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5539,7 +6680,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07mb02.png",
+        "url": "/catalog-images/magma/magma-07mb02.webp",
         "alt_text": "Correa Magma lisa cuero marron (07MB02.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5588,7 +6729,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07mb01.png",
+        "url": "/catalog-images/magma/magma-07mb01.webp",
         "alt_text": "Correa Magma lisa cuero negro (07MB01.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5637,7 +6778,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07mb01b.png",
+        "url": "/catalog-images/magma/magma-07mb01b.webp",
         "alt_text": "Correa Magma lisa cuero negro para Bajo (07MB01B.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5686,7 +6827,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07mb02b.png",
+        "url": "/catalog-images/magma/magma-07mb02b.webp",
         "alt_text": "Correa Magma lisa cuero marron para Bajo (07MB02B.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5735,7 +6876,7 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     ],
     "images": [
       {
-        "url": "/catalog-images/magma/magma-07scs01.png",
+        "url": "/catalog-images/magma/magma-07scs01.webp",
         "alt_text": "Correa Magma de seguridad negra con cliplock (07SCS01.) - Don Bolivia Oficial",
         "is_primary": true,
         "order": 0
@@ -5778,6 +6919,14 @@ function buildProducts(): Product[] {
       description_long: raw.description_long,
       price: raw.price,
       price_bs: raw.price_bs,
+      original_price: raw.original_price,
+      original_price_bs: raw.original_price_bs,
+      discount_percent: raw.discount_percent,
+      savings_usd: raw.savings_usd,
+      promo_units: raw.promo_units,
+      on_sale: raw.on_sale,
+      sale_label: raw.sale_label,
+      sale_group: raw.sale_group,
       currency: raw.currency,
       availability: raw.availability,
       status: raw.status,

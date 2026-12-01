@@ -1,13 +1,49 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import type { Product } from '@/types'
+import type { Product, ProductImage } from '@/types'
 import { STATIC_PRODUCTS, STATIC_BRANDS, STATIC_CATEGORIES, EXCHANGE_RATE_BS } from '@/lib/data'
 
 export const ADMIN_IMAGE_STORAGE_KEY = 'don_bolivia_product_images_v1'
+export const ADMIN_GALLERY_STORAGE_KEY = 'don_bolivia_product_galleries_v1'
 export const ADMIN_CUSTOM_PRODUCTS_KEY = 'don_bolivia_custom_products_v1'
 export const ADMIN_PRODUCT_EDITS_KEY = 'don_bolivia_product_edits_v1'
 export const ADMIN_DELETED_IDS_KEY = 'don_bolivia_deleted_products_v1'
+
+function buildProductImages(productId: string, productName: string, urls: string[]): ProductImage[] {
+  const clean = urls.map(u => u.trim()).filter(Boolean)
+  const now = new Date().toISOString()
+  return clean.map((url, idx) => ({
+    id: `${productId}-custom-img-${idx}`,
+    product_id: productId,
+    url,
+    alt_text: idx === 0 ? productName : `${productName} — vista ${idx + 1}`,
+    order: idx,
+    is_primary: idx === 0,
+    created_at: now,
+  }))
+}
+
+export function getStoredProductGallery(productId: string): string[] | undefined {
+  if (typeof window === 'undefined') return undefined
+  try {
+    const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
+    if (rawGalleries) {
+      const map = JSON.parse(rawGalleries) as Record<string, string[]>
+      if (Object.prototype.hasOwnProperty.call(map, productId)) {
+        return Array.isArray(map[productId]) ? map[productId].filter(Boolean) : []
+      }
+    }
+    const rawSingle = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
+    if (rawSingle) {
+      const map = JSON.parse(rawSingle) as Record<string, string>
+      if (map[productId]) return [map[productId]]
+    }
+    return undefined
+  } catch {
+    return undefined
+  }
+}
 
 export function getMergedCatalogProducts(): Product[] {
   if (typeof window === 'undefined') return STATIC_PRODUCTS
@@ -15,6 +51,9 @@ export function getMergedCatalogProducts(): Product[] {
   try {
     const rawImages = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
     const imagesMap: Record<string, string> = rawImages ? JSON.parse(rawImages) : {}
+
+    const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
+    const galleriesMap: Record<string, string[]> = rawGalleries ? JSON.parse(rawGalleries) : {}
 
     const rawEdits = window.localStorage.getItem(ADMIN_PRODUCT_EDITS_KEY)
     const editsMap: Record<string, Partial<Product>> = rawEdits ? JSON.parse(rawEdits) : {}
@@ -25,9 +64,23 @@ export function getMergedCatalogProducts(): Product[] {
     const rawDeleted = window.localStorage.getItem(ADMIN_DELETED_IDS_KEY)
     const deletedIds = new Set<string>(rawDeleted ? JSON.parse(rawDeleted) : [])
 
+    const applyImages = (base: Product, merged: Product): Product => {
+      if (Object.prototype.hasOwnProperty.call(galleriesMap, base.id)) {
+        const urls = (galleriesMap[base.id] || []).filter(Boolean)
+        merged.images = buildProductImages(base.id, merged.name, urls)
+        merged.primary_image_url = urls[0]
+        return merged
+      }
+      const single = imagesMap[base.id]
+      if (single) {
+        merged.images = buildProductImages(base.id, merged.name, [single])
+        merged.primary_image_url = single
+      }
+      return merged
+    }
+
     const baseMerged = STATIC_PRODUCTS.filter(p => !deletedIds.has(p.id)).map(p => {
       const edit = editsMap[p.id] || {}
-      const customImg = imagesMap[p.id]
       const merged: Product = {
         ...p,
         ...edit,
@@ -35,50 +88,22 @@ export function getMergedCatalogProducts(): Product[] {
         category:
           STATIC_CATEGORIES.find(c => c.id === (edit.category_id || p.category_id)) || p.category,
       }
-      if (customImg) {
-        merged.primary_image_url = customImg
-        merged.images = [
-          {
-            id: `${p.id}-custom-img`,
-            product_id: p.id,
-            url: customImg,
-            alt_text: merged.name,
-            order: 0,
-            is_primary: true,
-            created_at: new Date().toISOString(),
-          },
-        ]
-      }
-      return merged
+      return applyImages(p, merged)
     })
 
     const customMerged = customList
       .filter(p => !deletedIds.has(p.id))
       .map(p => {
         const edit = editsMap[p.id] || {}
-        const customImg = imagesMap[p.id] || p.primary_image_url
         const brand = STATIC_BRANDS.find(b => b.id === (edit.brand_id || p.brand_id))
         const category = STATIC_CATEGORIES.find(c => c.id === (edit.category_id || p.category_id))
-        return {
+        const merged: Product = {
           ...p,
           ...edit,
           brand,
           category,
-          primary_image_url: customImg,
-          images: customImg
-            ? [
-                {
-                  id: `${p.id}-custom-img`,
-                  product_id: p.id,
-                  url: customImg,
-                  alt_text: edit.name || p.name,
-                  order: 0,
-                  is_primary: true,
-                  created_at: new Date().toISOString(),
-                },
-              ]
-            : [],
         }
+        return applyImages(p, merged)
       })
 
     return [...customMerged, ...baseMerged]
@@ -87,50 +112,92 @@ export function getMergedCatalogProducts(): Product[] {
   }
 }
 
+export function getMergedProductById(productId: string, fallback: Product): Product {
+  if (typeof window === 'undefined') return fallback
+  const merged = getMergedCatalogProducts().find(p => p.id === productId)
+  return merged || fallback
+}
+
 export function notifyCatalogUpdated() {
   if (typeof window === 'undefined') return
   window.dispatchEvent(new Event('don-bolivia-images-updated'))
   window.dispatchEvent(new Event('don-bolivia-catalog-updated'))
 }
 
-export function saveNewCustomProduct(newProduct: Product, imageUrl?: string) {
+export function saveNewCustomProduct(newProduct: Product, imageUrls?: string | string[]) {
   if (typeof window === 'undefined') return
+  const urls = Array.isArray(imageUrls)
+    ? imageUrls.map(u => u.trim()).filter(Boolean)
+    : imageUrls?.trim()
+      ? [imageUrls.trim()]
+      : []
+
+  const productToSave: Product = {
+    ...newProduct,
+    primary_image_url: urls[0] || newProduct.primary_image_url,
+    images: urls.length > 0 ? buildProductImages(newProduct.id, newProduct.name, urls) : newProduct.images || [],
+  }
+
   const rawCustom = window.localStorage.getItem(ADMIN_CUSTOM_PRODUCTS_KEY)
   const customList: Product[] = rawCustom ? JSON.parse(rawCustom) : []
-  customList.unshift(newProduct)
+  customList.unshift(productToSave)
   window.localStorage.setItem(ADMIN_CUSTOM_PRODUCTS_KEY, JSON.stringify(customList))
 
-  if (imageUrl) {
+  if (urls.length > 0) {
+    const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
+    const galleriesMap: Record<string, string[]> = rawGalleries ? JSON.parse(rawGalleries) : {}
+    galleriesMap[newProduct.id] = urls
+    window.localStorage.setItem(ADMIN_GALLERY_STORAGE_KEY, JSON.stringify(galleriesMap))
+
     const rawImages = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
     const imagesMap: Record<string, string> = rawImages ? JSON.parse(rawImages) : {}
-    imagesMap[newProduct.id] = imageUrl
+    imagesMap[newProduct.id] = urls[0]
     window.localStorage.setItem(ADMIN_IMAGE_STORAGE_KEY, JSON.stringify(imagesMap))
   }
 
   notifyCatalogUpdated()
 }
 
-export function saveProductEdit(productId: string, updates: Partial<Product>, imageUrl?: string) {
+export function saveProductEdit(
+  productId: string,
+  updates: Partial<Product>,
+  imageUrls?: string | string[]
+) {
   if (typeof window === 'undefined') return
   const rawEdits = window.localStorage.getItem(ADMIN_PRODUCT_EDITS_KEY)
   const editsMap: Record<string, Partial<Product>> = rawEdits ? JSON.parse(rawEdits) : {}
 
-  if (updates.price !== undefined && updates.price_bs === undefined) {
-    updates.price_bs = Number((updates.price * EXCHANGE_RATE_BS).toFixed(2))
+  const normalizedUpdates: Partial<Product> = { ...updates }
+  if (normalizedUpdates.price !== undefined && normalizedUpdates.price_bs === undefined) {
+    normalizedUpdates.price_bs = Number((normalizedUpdates.price * EXCHANGE_RATE_BS).toFixed(2))
+  }
+  if (normalizedUpdates.original_price !== undefined && normalizedUpdates.original_price_bs === undefined) {
+    normalizedUpdates.original_price_bs = Number((normalizedUpdates.original_price * EXCHANGE_RATE_BS).toFixed(2))
   }
 
   editsMap[productId] = {
     ...(editsMap[productId] || {}),
-    ...updates,
+    ...normalizedUpdates,
     updated_at: new Date().toISOString(),
   }
   window.localStorage.setItem(ADMIN_PRODUCT_EDITS_KEY, JSON.stringify(editsMap))
 
-  if (imageUrl !== undefined) {
+  if (imageUrls !== undefined) {
+    const urls = Array.isArray(imageUrls)
+      ? imageUrls.map(u => u.trim()).filter(Boolean)
+      : imageUrls.trim()
+        ? [imageUrls.trim()]
+        : []
+
+    const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
+    const galleriesMap: Record<string, string[]> = rawGalleries ? JSON.parse(rawGalleries) : {}
+    galleriesMap[productId] = urls
+    window.localStorage.setItem(ADMIN_GALLERY_STORAGE_KEY, JSON.stringify(galleriesMap))
+
     const rawImages = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
     const imagesMap: Record<string, string> = rawImages ? JSON.parse(rawImages) : {}
-    if (imageUrl.trim()) {
-      imagesMap[productId] = imageUrl.trim()
+    if (urls[0]) {
+      imagesMap[productId] = urls[0]
     } else {
       delete imagesMap[productId]
     }
@@ -138,6 +205,43 @@ export function saveProductEdit(productId: string, updates: Partial<Product>, im
   }
 
   notifyCatalogUpdated()
+}
+
+export function compressImageFileToWebp(file: File, maxDim = 800, quality = 0.8): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onerror = () => reject(new Error('No se pudo leer el archivo'))
+    reader.onload = () => {
+      const img = new window.Image()
+      img.onerror = () => reject(new Error('Archivo de imagen inválido'))
+      img.onload = () => {
+        let w = img.width
+        let h = img.height
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w)
+            w = maxDim
+          } else {
+            w = Math.round((w * maxDim) / h)
+            h = maxDim
+          }
+        }
+        const canvas = document.createElement('canvas')
+        canvas.width = w
+        canvas.height = h
+        const ctx = canvas.getContext('2d')
+        if (!ctx) {
+          reject(new Error('No se pudo inicializar canvas'))
+          return
+        }
+        ctx.clearRect(0, 0, w, h)
+        ctx.drawImage(img, 0, 0, w, h)
+        resolve(canvas.toDataURL('image/webp', quality))
+      }
+      img.src = reader.result as string
+    }
+    reader.readAsDataURL(file)
+  })
 }
 
 export function useCatalogProducts() {

@@ -7231,3 +7231,198 @@ h1, h2, h3, h4 {
     transform: none;
   }
 }
+
+
+/* ============================================================
+   MULTI-PHOTO SWIPABLE PRODUCT GALLERY & CARD CAROUSEL
+   ============================================================ */
+
+.lux-gallery-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.lux-gallery-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.lux-gallery-carousel-track--dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.lux-gallery-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: center;
+}
+
+.lux-gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 24, 24, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  color: #181818;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  touch-action: manipulation;
+  box-shadow: 0 8px 20px -8px rgba(24, 24, 24, 0.25);
+  transition: transform 180ms var(--xmas-ease-out), background-color 180ms ease, color 180ms ease;
+}
+
+.lux-gallery-nav--prev {
+  left: 0.75rem;
+}
+
+.lux-gallery-nav--next {
+  right: 0.75rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lux-gallery-nav:hover {
+    background: #8E1B16;
+    color: #FFFFFF;
+    border-color: #8E1B16;
+    transform: translateY(-50%) scale(1.06);
+  }
+}
+
+.lux-gallery-counter {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.85rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(24, 24, 24, 0.76);
+  color: #FAF8F5;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Catalog card multi-photo swipable track */
+.lux-card-single-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.lux-card-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+
+.lux-card-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.lux-card-carousel-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: center;
+  display: block;
+}
+
+.lux-card-carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 24, 24, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+  color: #181818;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  touch-action: manipulation;
+  opacity: 0.92;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+
+.lux-card-carousel-nav--prev {
+  left: 0.45rem;
+}
+
+.lux-card-carousel-nav--next {
+  right: 0.45rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lux-card-carousel-nav {
+    opacity: 0;
+  }
+  .lux-catalog-card__box:hover .lux-card-carousel-nav {
+    opacity: 1;
+  }
+  .lux-card-carousel-nav:hover {
+    background: #8E1B16;
+    color: #FFFFFF;
+    border-color: #8E1B16;
+  }
+}
+
+.lux-card-carousel-dots {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(24, 24, 24, 0.55);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.lux-card-carousel-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.lux-card-carousel-dot--active {
+  background: #FFFFFF;
+  transform: scale(1.3);
+}

@@ -1,53 +1,77 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Product } from '@/types'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useStoreInteractive } from '@/components/StoreInteractiveProvider'
+import { getStoredProductGallery, ADMIN_IMAGE_STORAGE_KEY } from '@/lib/admin-storage'
 
 interface ProductCardProps {
   product: Product
   showWhatsApp?: boolean
 }
 
-export const ADMIN_IMAGE_STORAGE_KEY = 'don_bolivia_product_images_v1'
+export { ADMIN_IMAGE_STORAGE_KEY }
 
 export function getStoredProductImage(productId: string): string | undefined {
-  if (typeof window === 'undefined') return undefined
-  try {
-    const raw = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
-    if (!raw) return undefined
-    const map = JSON.parse(raw) as Record<string, string>
-    return map[productId]
-  } catch {
-    return undefined
-  }
+  const gallery = getStoredProductGallery(productId)
+  return gallery?.[0]
 }
 
 export function ProductCard({ product, showWhatsApp = false }: ProductCardProps) {
   const { openWhatsApp } = useStoreInteractive()
-  const [customImage, setCustomImage] = useState<string | undefined>(undefined)
+  const [storedGallery, setStoredGallery] = useState<string[] | undefined>(undefined)
+  const [slideIdx, setSlideIdx] = useState(0)
+  const trackRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const sync = () => {
-      setCustomImage(getStoredProductImage(product.id))
+      setStoredGallery(getStoredProductGallery(product.id))
     }
     sync()
     window.addEventListener('storage', sync)
     window.addEventListener('don-bolivia-images-updated', sync)
+    window.addEventListener('don-bolivia-catalog-updated', sync)
     return () => {
       window.removeEventListener('storage', sync)
       window.removeEventListener('don-bolivia-images-updated', sync)
+      window.removeEventListener('don-bolivia-catalog-updated', sync)
     }
   }, [product.id])
 
-  const imageUrl = customImage || product.primary_image_url || product.images?.[0]?.url
-  const hasImage = Boolean(imageUrl)
+  const imageUrls =
+    storedGallery !== undefined
+      ? storedGallery
+      : product.images && product.images.length > 0
+        ? product.images.map(img => img.url).filter(Boolean)
+        : product.primary_image_url
+          ? [product.primary_image_url]
+          : []
 
-  // Alternate clean monochrome (Black / White) studio cards when no image is set
+  const hasImage = imageUrls.length > 0
+  const hasMultiple = imageUrls.length > 1
   const isDarkPlaceholder = product.order % 2 === 0
+
+  const goToCardSlide = (e: React.MouseEvent, nextIdx: number) => {
+    e.preventDefault()
+    e.stopPropagation()
+    const el = trackRef.current
+    if (!el || imageUrls.length === 0) return
+    const wrapped = ((nextIdx % imageUrls.length) + imageUrls.length) % imageUrls.length
+    setSlideIdx(wrapped)
+    el.scrollTo({ left: wrapped * el.clientWidth, behavior: 'smooth' })
+  }
+
+  const handleCardTrackScroll = () => {
+    const el = trackRef.current
+    if (!el || el.clientWidth === 0) return
+    const idx = Math.round(el.scrollLeft / el.clientWidth)
+    if (idx !== slideIdx && idx >= 0 && idx < imageUrls.length) {
+      setSlideIdx(idx)
+    }
+  }
 
   const handleWhatsAppClick = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -55,7 +79,7 @@ export function ProductCard({ product, showWhatsApp = false }: ProductCardProps)
     const brandName = product.brand?.name || 'Don Bolivia'
     const priceStr =
       product.on_sale && product.original_price && product.price
-        ? ` (Oferta Fin de Año: Antes $${product.original_price.toLocaleString('es-BO')} → Ahora $${product.price.toLocaleString('es-BO')} USD, -${product.discount_percent}% OFF)`
+        ? ` (Oferta: Antes $${product.original_price.toLocaleString('es-BO')} → Ahora $${product.price.toLocaleString('es-BO')} USD, -${product.discount_percent}% OFF)`
         : product.price
           ? ` ($${product.price.toLocaleString('es-BO', { minimumFractionDigits: 2 })} USD / Bs ${(product.price_bs ?? product.price * 12.05).toLocaleString('es-BO', { minimumFractionDigits: 2 })})`
           : ''
@@ -66,8 +90,7 @@ export function ProductCard({ product, showWhatsApp = false }: ProductCardProps)
 
   return (
     <article className="lux-catalog-card" aria-label={`Producto: ${product.name}`}>
-      <Link
-        href={`/producto/${product.slug}`}
+      <div
         className={`lux-catalog-card__box ${
           !hasImage
             ? isDarkPlaceholder
@@ -75,31 +98,93 @@ export function ProductCard({ product, showWhatsApp = false }: ProductCardProps)
               : 'lux-catalog-card__box--mono-light'
             : ''
         }`}
-        tabIndex={-1}
-        aria-hidden="true"
       >
-        {hasImage && imageUrl ? (
-          <Image
-            src={imageUrl}
-            alt={product.images?.[0]?.alt_text || product.name}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="lux-catalog-card__img"
-            loading="lazy"
-          />
+        {hasMultiple ? (
+          <>
+            <div
+              ref={trackRef}
+              className="lux-card-carousel-track"
+              onScroll={handleCardTrackScroll}
+            >
+              {imageUrls.map((url, idx) => (
+                <Link
+                  key={`${url.slice(0, 24)}-${idx}`}
+                  href={`/producto/${product.slug}`}
+                  className="lux-card-carousel-slide"
+                  aria-label={`${product.name} — foto ${idx + 1} de ${imageUrls.length}`}
+                >
+                  <Image
+                    src={url}
+                    alt={`${product.name} — vista ${idx + 1}`}
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    className="lux-catalog-card__img"
+                    loading="lazy"
+                  />
+                </Link>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={e => goToCardSlide(e, slideIdx - 1)}
+              className="lux-card-carousel-nav lux-card-carousel-nav--prev"
+              aria-label="Foto anterior"
+            >
+              <ChevronLeft size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={e => goToCardSlide(e, slideIdx + 1)}
+              className="lux-card-carousel-nav lux-card-carousel-nav--next"
+              aria-label="Foto siguiente"
+            >
+              <ChevronRight size={15} />
+            </button>
+
+            <div className="lux-card-carousel-dots" aria-hidden="true">
+              {imageUrls.map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`lux-card-carousel-dot ${
+                    idx === slideIdx ? 'lux-card-carousel-dot--active' : ''
+                  }`}
+                />
+              ))}
+            </div>
+          </>
         ) : (
-          <div className="lux-mono-placeholder">
-            <span className="lux-mono-placeholder__brand">
-              {product.brand?.name || 'DON BOLIVIA'}
-            </span>
-            <span className="lux-mono-placeholder__model">
-              {product.model || product.name}
-            </span>
-            <span className="lux-mono-placeholder__cat">
-              {product.category?.name || 'Instrumento'}
-            </span>
-          </div>
+          <Link
+            href={`/producto/${product.slug}`}
+            className="lux-card-single-link"
+            tabIndex={-1}
+            aria-hidden="true"
+          >
+            {hasImage && imageUrls[0] ? (
+              <Image
+                src={imageUrls[0]}
+                alt={product.images?.[0]?.alt_text || product.name}
+                fill
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className="lux-catalog-card__img"
+                loading="lazy"
+              />
+            ) : (
+              <div className="lux-mono-placeholder">
+                <span className="lux-mono-placeholder__brand">
+                  {product.brand?.name || 'DON BOLIVIA'}
+                </span>
+                <span className="lux-mono-placeholder__model">
+                  {product.model || product.name}
+                </span>
+                <span className="lux-mono-placeholder__cat">
+                  {product.category?.name || 'Instrumento'}
+                </span>
+              </div>
+            )}
+          </Link>
         )}
+
         {product.on_sale && product.discount_percent ? (
           <div className="lux-sale-badges">
             <span className="lux-sale-badge-pct">-{product.discount_percent}% OFF</span>
@@ -112,7 +197,7 @@ export function ProductCard({ product, showWhatsApp = false }: ProductCardProps)
         ) : product.featured ? (
           <span className="lux-catalog-card__badge">Selección</span>
         ) : null}
-      </Link>
+      </div>
 
       <div className="lux-catalog-card__body">
         <div className="lux-catalog-card__top">

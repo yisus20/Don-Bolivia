@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { ProductGallery } from '@/components/ProductGallery'
 import { ProductCard } from '@/components/ProductCard'
+import { ProductDetailPriceBox } from '@/components/ProductDetailPriceBox'
 import { STATIC_PRODUCTS, getProductBySlug, getRelatedProducts } from '@/lib/data'
-import { buildWhatsAppLink } from '@/lib/whatsapp'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -57,7 +57,6 @@ export default async function ProductPage({ params }: Props) {
 
   const related = getRelatedProducts(product, 4)
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://don-bolivia.com'
-  const waLink = buildWhatsAppLink(product, siteUrl)
   const productUrl = `https://don-bolivia.com/producto/${product.slug}/`
   const imageUrl = product.primary_image_url
     ? `https://don-bolivia.com${product.primary_image_url}`
@@ -198,62 +197,8 @@ export default async function ProductPage({ params }: Props) {
               <p className="lux-product-detail__lead">{product.description_short}</p>
             )}
 
-            {/* Bordeaux Lacquer Consultation Box */}
-            <div className="lux-product-consult bordeaux-lacquer">
-              <div className="db-grain-bordeaux" />
-              <div className="lux-product-consult__inner">
-                <div>
-                  <span className="lux-curated-card__tag lux-curated-card__tag--light">
-                    {product.on_sale && product.discount_percent
-                      ? `✦ OFERTA FIN DE AÑO · -${product.discount_percent}% OFF`
-                      : 'DISPONIBILIDAD & COTIZACIÓN'}
-                  </span>
-                  {product.price ? (
-                    <div className="lux-product-consult__price">
-                      {product.on_sale && product.original_price ? (
-                        <div style={{ fontSize: '0.95rem', color: 'rgba(250, 248, 245, 0.65)', textDecoration: 'line-through', marginBottom: '0.15rem' }}>
-                          Antes: ${product.original_price.toLocaleString('es-BO', { minimumFractionDigits: 2 })} USD
-                        </div>
-                      ) : null}
-                      ${product.price.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}{' '}
-                      <span>{product.currency}</span>
-                      {product.on_sale && product.savings_usd ? (
-                        <div style={{ fontSize: '0.92rem', color: '#F6D98B', fontWeight: 600, marginTop: '0.2rem' }}>
-                          Ahorras ${product.savings_usd.toLocaleString('es-BO')} USD
-                          {product.promo_units
-                            ? ` · ${product.promo_units === 1 ? 'Última unidad en oferta' : `${product.promo_units} unidades en oferta`}`
-                            : ''}
-                        </div>
-                      ) : null}
-                      {product.price_bs && (
-                        <div style={{ fontSize: '1.05rem', color: 'rgba(250, 248, 245, 0.85)', marginTop: '0.25rem' }}>
-                          Bs {product.price_bs.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (TC 12.05)
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="lux-product-consult__price">
-                      Stock bajo consulta directa
-                    </div>
-                  )}
-                  <p className="lux-product-consult__note">
-                    Atención personalizada en Cochabamba y envíos asegurados a La Paz y toda
-                    Bolivia.
-                  </p>
-                </div>
-
-                <a
-                  href={waLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lux-btn-cream-sm"
-                  id="product-whatsapp-cta"
-                >
-                  <span>Consultar este modelo por WhatsApp</span>
-                  <ArrowUpRight size={16} />
-                </a>
-              </div>
-            </div>
+            {/* Bordeaux Lacquer Consultation Box (Live synced with Admin edits) */}
+            <ProductDetailPriceBox initialProduct={product} siteUrl={siteUrl} />
 
             {product.description_long && (
               <div className="lux-product-detail__section">

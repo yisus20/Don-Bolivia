@@ -4,9 +4,9 @@ import React, { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { AdminSidebar } from '@/components/AdminSidebar'
 import { STATIC_CATEGORIES, STATIC_BRANDS, EXCHANGE_RATE_BS } from '@/lib/data'
-import { saveNewCustomProduct } from '@/lib/admin-storage'
+import { saveNewCustomProduct, compressImageFileToWebp } from '@/lib/admin-storage'
 import type { Product, ProductSpec, AvailabilityStatus, ProductStatus } from '@/types'
-import { Upload, Plus, Trash2, Image as ImageIcon } from 'lucide-react'
+import { Upload, Plus, Trash2, Image as ImageIcon, ChevronLeft, ChevronRight } from 'lucide-react'
 
 function slugify(text: string): string {
   return text
@@ -31,10 +31,16 @@ export default function NuevoProductoPage() {
   const [descriptionLong, setDescriptionLong] = useState('')
   const [priceUsd, setPriceUsd] = useState('')
   const [priceBs, setPriceBs] = useState('')
+  const [onSale, setOnSale] = useState(false)
+  const [originalUsd, setOriginalUsd] = useState('')
+  const [discountPct, setDiscountPct] = useState('')
+  const [promoUnits, setPromoUnits] = useState('')
   const [availability, setAvailability] = useState<AvailabilityStatus>('available')
   const [status, setStatus] = useState<ProductStatus>('published')
   const [featured, setFeatured] = useState(false)
-  const [imageUrl, setImageUrl] = useState('')
+  const [gallery, setGallery] = useState<string[]>([])
+  const [urlInput, setUrlInput] = useState('')
+  const [uploadingPhotos, setUploadingPhotos] = useState(false)
   const [notes, setNotes] = useState('')
   const [specs, setSpecs] = useState<ProductSpec[]>([
     { key: 'Marca', value: '' },
@@ -47,44 +53,71 @@ export default function NuevoProductoPage() {
     const num = parseFloat(val)
     if (!Number.isNaN(num) && num >= 0) {
       setPriceBs((num * EXCHANGE_RATE_BS).toFixed(2))
+      if (onSale) {
+        const orig = parseFloat(originalUsd)
+        if (!Number.isNaN(orig) && orig > num) {
+          setDiscountPct(String(Math.round(((orig - num) / orig) * 100)))
+        }
+      }
     } else {
       setPriceBs('')
     }
   }
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      const img = new window.Image()
-      img.onload = () => {
-        const maxDim = 900
-        let w = img.width
-        let h = img.height
-        if (w > maxDim || h > maxDim) {
-          if (w > h) {
-            h = Math.round((h * maxDim) / w)
-            w = maxDim
-          } else {
-            w = Math.round((w * maxDim) / h)
-            h = maxDim
-          }
-        }
-        const canvas = document.createElement('canvas')
-        canvas.width = w
-        canvas.height = h
-        const ctx = canvas.getContext('2d')
-        if (ctx) {
-          ctx.fillStyle = '#FFFFFF'
-          ctx.fillRect(0, 0, w, h)
-          ctx.drawImage(img, 0, 0, w, h)
-          setImageUrl(canvas.toDataURL('image/webp', 0.84))
-        }
-      }
-      img.src = reader.result as string
+  const handleOriginalUsdChange = (val: string) => {
+    setOriginalUsd(val)
+    const orig = parseFloat(val)
+    const pct = parseFloat(discountPct)
+    if (!Number.isNaN(orig) && orig > 0 && !Number.isNaN(pct) && pct > 0 && pct < 100) {
+      const discounted = Number((orig * (1 - pct / 100)).toFixed(2))
+      setPriceUsd(String(discounted))
+      setPriceBs((discounted * EXCHANGE_RATE_BS).toFixed(2))
     }
-    reader.readAsDataURL(file)
+  }
+
+  const handleDiscountPctChange = (val: string) => {
+    setDiscountPct(val)
+    const pct = parseFloat(val)
+    const orig = parseFloat(originalUsd)
+    if (!Number.isNaN(pct) && pct >= 0 && pct < 100 && !Number.isNaN(orig) && orig > 0) {
+      const discounted = Number((orig * (1 - pct / 100)).toFixed(2))
+      setPriceUsd(String(discounted))
+      setPriceBs((discounted * EXCHANGE_RATE_BS).toFixed(2))
+    }
+  }
+
+  const handleFilesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || [])
+    if (files.length === 0) return
+    setUploadingPhotos(true)
+    try {
+      const compressed: string[] = []
+      for (const file of files) {
+        compressed.push(await compressImageFileToWebp(file, 800, 0.8))
+      }
+      setGallery(prev => [...prev, ...compressed])
+    } finally {
+      setUploadingPhotos(false)
+      e.target.value = ''
+    }
+  }
+
+  const handleAddUrl = () => {
+    const u = urlInput.trim()
+    if (!u) return
+    setGallery(prev => [...prev, u])
+    setUrlInput('')
+  }
+
+  const movePhoto = (idx: number, dir: -1 | 1) => {
+    setGallery(prev => {
+      const next = idx + dir
+      if (next < 0 || next >= prev.length) return prev
+      const copy = [...prev]
+      const [item] = copy.splice(idx, 1)
+      copy.splice(next, 0, item)
+      return copy
+    })
   }
 
   const handleSpecChange = (idx: number, field: 'key' | 'value', val: string) => {
@@ -109,8 +142,14 @@ export default function NuevoProductoPage() {
     const category = STATIC_CATEGORIES.find(c => c.id === categoryId)
     const parsedUsd = priceUsd ? parseFloat(priceUsd) : undefined
     const parsedBs = priceBs ? parseFloat(priceBs) : parsedUsd ? Number((parsedUsd * EXCHANGE_RATE_BS).toFixed(2)) : undefined
-
+    const parsedOrig = originalUsd ? parseFloat(originalUsd) : undefined
+    const parsedUnits = promoUnits ? parseInt(promoUnits, 10) : undefined
+    const finalGallery = urlInput.trim() ? [...gallery, urlInput.trim()] : gallery
     const validSpecs = specs.filter(s => s.key.trim() && s.value.trim())
+
+    const hasValidSale = Boolean(onSale && parsedUsd !== undefined && parsedOrig && parsedOrig > parsedUsd)
+    const savings = hasValidSale && parsedOrig && parsedUsd !== undefined ? Number((parsedOrig - parsedUsd).toFixed(2)) : undefined
+    const finalPct = hasValidSale && parsedOrig && savings ? Math.round((savings / parsedOrig) * 100) : undefined
 
     const newProduct: Product = {
       id,
@@ -128,32 +167,36 @@ export default function NuevoProductoPage() {
       description_long: descriptionLong.trim() || descriptionShort.trim() || undefined,
       price: parsedUsd,
       price_bs: parsedBs,
+      original_price: hasValidSale ? parsedOrig : undefined,
+      original_price_bs: hasValidSale && parsedOrig ? Number((parsedOrig * EXCHANGE_RATE_BS).toFixed(2)) : undefined,
+      discount_percent: finalPct,
+      savings_usd: savings,
+      promo_units: hasValidSale && parsedUnits && parsedUnits > 0 ? parsedUnits : undefined,
+      on_sale: hasValidSale,
+      sale_label: hasValidSale ? model.trim() || name.trim() : undefined,
+      sale_group: hasValidSale ? `custom-offer-${id}` : undefined,
       currency: 'USD',
       availability,
       status,
       featured,
       order: 1,
       specs: validSpecs,
-      images: imageUrl.trim()
-        ? [
-            {
-              id: `${id}-img-0`,
-              product_id: id,
-              url: imageUrl.trim(),
-              alt_text: name.trim(),
-              order: 0,
-              is_primary: true,
-              created_at: new Date().toISOString(),
-            },
-          ]
-        : [],
-      primary_image_url: imageUrl.trim() || undefined,
+      images: finalGallery.map((url, idx) => ({
+        id: `${id}-img-${idx}`,
+        product_id: id,
+        url,
+        alt_text: idx === 0 ? name.trim() : `${name.trim()} — vista ${idx + 1}`,
+        order: idx,
+        is_primary: idx === 0,
+        created_at: new Date().toISOString(),
+      })),
+      primary_image_url: finalGallery[0] || undefined,
       notes: notes.trim() || undefined,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     }
 
-    saveNewCustomProduct(newProduct, imageUrl.trim() || undefined)
+    saveNewCustomProduct(newProduct, finalGallery)
     router.push('/admin/productos')
   }
 
@@ -325,7 +368,7 @@ export default function NuevoProductoPage() {
             </div>
           </div>
 
-          {/* Precios y Disponibilidad */}
+          {/* Precios, Descuento y Disponibilidad */}
           <div className="admin-card">
             <h2
               style={{
@@ -337,19 +380,77 @@ export default function NuevoProductoPage() {
                 borderBottom: '1px solid #E8E8E5',
               }}
             >
-              Precios y estado (TC {EXCHANGE_RATE_BS} Bs/USD)
+              Precios, descuento y estado (TC {EXCHANGE_RATE_BS} Bs/USD)
             </h2>
+
+            <label
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                cursor: 'pointer',
+                fontWeight: 700,
+                color: '#8E1B16',
+                marginBottom: '1rem',
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={onSale}
+                onChange={e => {
+                  setOnSale(e.target.checked)
+                  if (e.target.checked && priceUsd && !originalUsd) setOriginalUsd(priceUsd)
+                }}
+              />
+              <span>✦ Activar descuento / oferta especial en este producto</span>
+            </label>
+
             <div className="admin-form-grid">
+              {onSale && (
+                <>
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="product-orig-usd">
+                      Precio Antes (USD)
+                    </label>
+                    <input
+                      id="product-orig-usd"
+                      type="number"
+                      step="0.01"
+                      className="form-input"
+                      placeholder="850"
+                      value={originalUsd}
+                      onChange={e => handleOriginalUsdChange(e.target.value)}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="product-discount-pct">
+                      Descuento (%)
+                    </label>
+                    <input
+                      id="product-discount-pct"
+                      type="number"
+                      min="1"
+                      max="95"
+                      step="1"
+                      className="form-input"
+                      placeholder="20"
+                      value={discountPct}
+                      onChange={e => handleDiscountPctChange(e.target.value)}
+                    />
+                  </div>
+                </>
+              )}
+
               <div className="form-group">
                 <label className="form-label" htmlFor="product-price-usd">
-                  Precio en USD ($)
+                  {onSale ? 'Precio Oferta / Ahora (USD $)' : 'Precio en USD ($)'}
                 </label>
                 <input
                   id="product-price-usd"
                   type="number"
                   step="0.01"
                   className="form-input"
-                  placeholder="1355.00"
+                  placeholder="600.00"
                   value={priceUsd}
                   onChange={e => handlePriceUsdChange(e.target.value)}
                 />
@@ -364,11 +465,29 @@ export default function NuevoProductoPage() {
                   type="number"
                   step="0.01"
                   className="form-input"
-                  placeholder="16327.75"
+                  placeholder="7230.00"
                   value={priceBs}
                   onChange={e => setPriceBs(e.target.value)}
                 />
               </div>
+
+              {onSale && (
+                <div className="form-group">
+                  <label className="form-label" htmlFor="product-promo-units">
+                    Unidades en oferta (opcional)
+                  </label>
+                  <input
+                    id="product-promo-units"
+                    type="number"
+                    min="1"
+                    step="1"
+                    className="form-input"
+                    placeholder="Ej: 3"
+                    value={promoUnits}
+                    onChange={e => setPromoUnits(e.target.value)}
+                  />
+                </div>
+              )}
 
               <div className="form-group">
                 <label className="form-label" htmlFor="product-availability">
@@ -410,98 +529,146 @@ export default function NuevoProductoPage() {
                     onChange={e => setFeatured(e.target.checked)}
                   />
                   <span className="form-label" style={{ margin: 0 }}>
-                    Marcar como producto destacado (aparece en el carrusel de Inicio)
+                    Marcar como producto destacado
                   </span>
                 </label>
               </div>
             </div>
           </div>
 
-          {/* Imagen del producto (opcional: si se deja vacío queda en Blanco/Negro) */}
+          {/* Galería múltiple de fotos */}
           <div className="admin-card">
             <h2
               style={{
                 fontSize: '1rem',
                 fontWeight: 700,
                 color: '#222223',
-                marginBottom: '0.5rem',
+                marginBottom: '0.35rem',
               }}
             >
-              Imagen del producto (Opcional)
+              Galería de fotos ({gallery.length}) — Colores y ángulos
             </h2>
             <p style={{ fontSize: '0.8125rem', color: '#6B6B68', marginBottom: '1rem' }}>
-              Si lo dejas vacío, el producto se mostrará con la tarjeta minimalista en Blanco/Negro hasta que subas su foto.
+              Puedes subir varias fotos (por ejemplo, distintos colores). Cuando el producto tiene más de una foto se muestra como un carrusel deslizable.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: '1.25rem', alignItems: 'center' }}>
+            {gallery.length > 0 ? (
               <div
                 style={{
-                  width: '160px',
-                  height: '160px',
-                  borderRadius: '14px',
-                  background: imageUrl ? '#FFFFFF' : '#141414',
-                  color: '#FAF8F5',
-                  border: '1px solid #E8E8E5',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  overflow: 'hidden',
-                  padding: '0.75rem',
-                  textAlign: 'center',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
+                  gap: '0.75rem',
+                  marginBottom: '1rem',
                 }}
               >
-                {imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={imageUrl}
-                    alt="Vista previa"
-                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                  />
-                ) : (
-                  <>
-                    <ImageIcon size={24} style={{ opacity: 0.55, marginBottom: '0.35rem' }} />
-                    <span style={{ fontSize: '0.7rem', opacity: 0.8 }}>Blanco / Negro</span>
-                  </>
-                )}
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileUpload}
-                  style={{ display: 'none' }}
-                />
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="btn-admin btn-admin-secondary"
+                {gallery.map((url, idx) => (
+                  <div
+                    key={`${url.slice(0, 20)}-${idx}`}
+                    style={{
+                      border: idx === 0 ? '2px solid #8E1B16' : '1px solid #E8E8E5',
+                      borderRadius: '12px',
+                      padding: '0.4rem',
+                      background: '#FFFFFF',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.35rem',
+                    }}
                   >
-                    <Upload size={15} /> Subir imagen desde tu computadora
-                  </button>
-                  {imageUrl && (
-                    <button
-                      type="button"
-                      onClick={() => setImageUrl('')}
-                      className="btn-admin btn-admin-secondary"
-                      style={{ color: '#8E1B16' }}
+                    <div
+                      style={{
+                        height: '95px',
+                        borderRadius: '8px',
+                        background: '#F4F3EF',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        overflow: 'hidden',
+                      }}
                     >
-                      Quitar imagen
-                    </button>
-                  )}
-                </div>
-
-                <input
-                  type="text"
-                  className="form-input"
-                  placeholder="O pega una URL / ruta de imagen (ej: /catalog-images/...)"
-                  value={imageUrl}
-                  onChange={e => setImageUrl(e.target.value)}
-                />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={url} alt={`Foto ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span style={{ fontSize: '10px', fontWeight: 700, color: idx === 0 ? '#8E1B16' : '#6B6B68' }}>
+                        {idx === 0 ? '★ Principal' : `#${idx + 1}`}
+                      </span>
+                      <div style={{ display: 'flex', gap: '3px' }}>
+                        {idx > 0 && (
+                          <button type="button" onClick={() => movePhoto(idx, -1)} style={{ border: 'none', background: '#EFECE6', borderRadius: '4px', padding: '2px', cursor: 'pointer' }}>
+                            <ChevronLeft size={12} />
+                          </button>
+                        )}
+                        {idx < gallery.length - 1 && (
+                          <button type="button" onClick={() => movePhoto(idx, 1)} style={{ border: 'none', background: '#EFECE6', borderRadius: '4px', padding: '2px', cursor: 'pointer' }}>
+                            <ChevronRight size={12} />
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setGallery(prev => prev.filter((_, i) => i !== idx))}
+                          style={{ border: 'none', background: 'rgba(142,27,22,0.1)', color: '#8E1B16', borderRadius: '4px', padding: '2px', cursor: 'pointer' }}
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
+            ) : (
+              <div
+                style={{
+                  padding: '1.25rem',
+                  borderRadius: '12px',
+                  background: '#141414',
+                  color: '#FAF8F5',
+                  textAlign: 'center',
+                  marginBottom: '1rem',
+                  fontSize: '0.8rem',
+                }}
+              >
+                <ImageIcon size={24} style={{ margin: '0 auto 0.35rem', opacity: 0.55 }} />
+                <div>Sin fotos todavía — selecciona una o varias imágenes abajo</div>
+              </div>
+            )}
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handleFilesUpload}
+              style={{ display: 'none' }}
+            />
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploadingPhotos}
+                className="btn-admin btn-admin-secondary"
+              >
+                <Upload size={15} />{' '}
+                {uploadingPhotos ? 'Procesando...' : 'Subir una o varias fotos desde tu computadora'}
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <input
+                type="text"
+                className="form-input"
+                placeholder="O pega una URL / ruta de imagen (ej: /catalog-images/...) y pulsa Añadir"
+                value={urlInput}
+                onChange={e => setUrlInput(e.target.value)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault()
+                    handleAddUrl()
+                  }
+                }}
+              />
+              <button type="button" onClick={handleAddUrl} className="btn-admin btn-admin-secondary">
+                <Plus size={14} /> Añadir
+              </button>
             </div>
           </div>
 

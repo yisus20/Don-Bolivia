@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Product } from '@/types'
-import { getStoredProductGallery } from '@/lib/admin-storage'
+import { getStoredProductGallery, hydrateCatalogFromServer } from '@/lib/admin-storage'
 
 interface ProductGalleryProps {
   product: Product
@@ -22,6 +22,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
       setStoredGallery(getStoredProductGallery(product.id))
     }
     sync()
+    hydrateCatalogFromServer().then(sync)
     window.addEventListener('storage', sync)
     window.addEventListener('don-bolivia-images-updated', sync)
     window.addEventListener('don-bolivia-catalog-updated', sync)

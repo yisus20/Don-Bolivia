@@ -8,6 +8,9 @@ import {
   useCatalogProducts,
   saveProductEdit,
   compressImageFileToWebp,
+  uploadProductImageToServer,
+  getAdminKey,
+  setAdminKey,
   ADMIN_GALLERY_STORAGE_KEY,
 } from '@/lib/admin-storage'
 import type { Product } from '@/types'
@@ -29,7 +32,7 @@ import {
 } from 'lucide-react'
 
 export default function AdminProductosPage() {
-  const { products, refresh } = useCatalogProducts()
+  const { products, refresh, serverConnected } = useCatalogProducts()
   const [search, setSearch] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('')
   const [brandFilter, setBrandFilter] = useState('')
@@ -53,12 +56,18 @@ export default function AdminProductosPage() {
   const [editGallery, setEditGallery] = useState<string[]>([])
   const [newImageUrl, setNewImageUrl] = useState('')
   const [uploadingPhotos, setUploadingPhotos] = useState(false)
+  const [saving, setSaving] = useState(false)
+
+  // Admin key for live server persistence
+  const [adminKeyInput, setAdminKeyInput] = useState('')
+  const [showKeyEditor, setShowKeyEditor] = useState(false)
 
   const [savedNotice, setSavedNotice] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
+    setAdminKeyInput(getAdminKey())
     const params = new URLSearchParams(window.location.search)
     if (params.get('descuentos') === '1' || params.get('ofertas') === '1') {
       setDiscountFilter('on_sale')
@@ -198,18 +207,27 @@ export default function AdminProductosPage() {
     }
   }
 
-  // Multi-file upload handler
+  // Multi-file upload handler (compresses to WebP and uploads to /api/upload.php when on hosting)
   const handleFilesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || [])
     if (files.length === 0) return
     setUploadingPhotos(true)
     try {
-      const compressed: string[] = []
+      const uploadedUrls: string[] = []
+      const slug = editingProduct?.slug || editingProduct?.id || 'producto'
       for (const file of files) {
-        const webpDataUrl = await compressImageFileToWebp(file, 800, 0.8)
-        compressed.push(webpDataUrl)
+        const webpDataUrl = await compressImageFileToWebp(file, 960, 0.82)
+        const up = await uploadProductImageToServer(webpDataUrl, slug)
+        if (!up.ok || !up.url) {
+          setSavedNotice(up.error || 'No se pudo subir la imagen al servidor.')
+          window.setTimeout(() => setSavedNotice(null), 5000)
+          break
+        }
+        uploadedUrls.push(up.url)
       }
-      setEditGallery(prev => [...prev, ...compressed])
+      if (uploadedUrls.length > 0) {
+        setEditGallery(prev => [...prev, ...uploadedUrls])
+      }
     } catch {
       setSavedNotice('Error al procesar una de las imágenes. Intenta con JPG, PNG o WebP.')
       window.setTimeout(() => setSavedNotice(null), 3500)
@@ -251,84 +269,91 @@ export default function AdminProductosPage() {
     setEditGallery(prev => prev.filter((_, i) => i !== index))
   }
 
-  const handleSaveProductChanges = (e: React.FormEvent) => {
+  const handleSaveProductChanges = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!editingProduct) return
+    if (!editingProduct || saving) return
+    setSaving(true)
 
-    const parsedUsd = editPriceUsd ? parseFloat(editPriceUsd) : undefined
-    const parsedBs = editPriceBs
-      ? parseFloat(editPriceBs)
-      : parsedUsd
-        ? Number((parsedUsd * EXCHANGE_RATE_BS).toFixed(2))
-        : undefined
+    try {
+      const parsedUsd = editPriceUsd ? parseFloat(editPriceUsd) : undefined
+      const parsedBs = editPriceBs
+        ? parseFloat(editPriceBs)
+        : parsedUsd
+          ? Number((parsedUsd * EXCHANGE_RATE_BS).toFixed(2))
+          : undefined
 
-    const parsedOriginalUsd = editOriginalUsd ? parseFloat(editOriginalUsd) : undefined
-    const parsedUnits = editPromoUnits ? parseInt(editPromoUnits, 10) : undefined
+      const parsedOriginalUsd = editOriginalUsd ? parseFloat(editOriginalUsd) : undefined
+      const parsedUnits = editPromoUnits ? parseInt(editPromoUnits, 10) : undefined
 
-    let discountPayload: Partial<Product>
-    if (editOnSale && parsedUsd !== undefined && parsedOriginalUsd && parsedOriginalUsd > parsedUsd) {
-      const savings = Number((parsedOriginalUsd - parsedUsd).toFixed(2))
-      const pct =
-        editDiscountPct && !Number.isNaN(parseFloat(editDiscountPct))
-          ? Math.round(parseFloat(editDiscountPct))
-          : Math.round((savings / parsedOriginalUsd) * 100)
+      let discountPayload: Partial<Product>
+      if (editOnSale && parsedUsd !== undefined && parsedOriginalUsd && parsedOriginalUsd > parsedUsd) {
+        const savings = Number((parsedOriginalUsd - parsedUsd).toFixed(2))
+        const pct =
+          editDiscountPct && !Number.isNaN(parseFloat(editDiscountPct))
+            ? Math.round(parseFloat(editDiscountPct))
+            : Math.round((savings / parsedOriginalUsd) * 100)
 
-      discountPayload = {
-        on_sale: true,
-        original_price: parsedOriginalUsd,
-        original_price_bs: Number((parsedOriginalUsd * EXCHANGE_RATE_BS).toFixed(2)),
-        discount_percent: Math.max(1, pct),
-        savings_usd: savings,
-        promo_units: parsedUnits && parsedUnits > 0 ? parsedUnits : undefined,
-        sale_label: editingProduct.sale_label || editModel.trim() || editName.trim(),
-        sale_group: editingProduct.sale_group || `custom-offer-${editingProduct.id}`,
+        discountPayload = {
+          on_sale: true,
+          original_price: parsedOriginalUsd,
+          original_price_bs: Number((parsedOriginalUsd * EXCHANGE_RATE_BS).toFixed(2)),
+          discount_percent: Math.max(1, pct),
+          savings_usd: savings,
+          promo_units: parsedUnits && parsedUnits > 0 ? parsedUnits : undefined,
+          sale_label: editingProduct.sale_label || editModel.trim() || editName.trim(),
+          sale_group: editingProduct.sale_group || `custom-offer-${editingProduct.id}`,
+        }
+      } else {
+        discountPayload = {
+          on_sale: false,
+          original_price: undefined,
+          original_price_bs: undefined,
+          discount_percent: undefined,
+          savings_usd: undefined,
+          promo_units: undefined,
+        }
       }
-    } else {
-      discountPayload = {
-        on_sale: false,
-        original_price: undefined,
-        original_price_bs: undefined,
-        discount_percent: undefined,
-        savings_usd: undefined,
-        promo_units: undefined,
+
+      // Include any typed URL that wasn't clicked "+ Añadir" yet
+      const finalGallery = newImageUrl.trim()
+        ? [...editGallery, newImageUrl.trim()]
+        : editGallery
+
+      const result = await saveProductEdit(
+        editingProduct.id,
+        {
+          name: editName.trim() || editingProduct.name,
+          model: editModel.trim() || undefined,
+          price: parsedUsd,
+          price_bs: parsedBs,
+          featured: editFeatured,
+          ...discountPayload,
+        },
+        finalGallery
+      )
+      if (!result.ok) {
+        setSavedNotice(result.error || 'No se pudieron guardar los cambios.')
+        window.setTimeout(() => setSavedNotice(null), 5000)
+        return
       }
+      refresh()
+      setSavedNotice(
+        `${result.syncedToServer ? 'Publicado en el servidor' : 'Guardado (modo local)'}: ${
+          editName.trim() || editingProduct.name
+        } (${finalGallery.length} ${finalGallery.length === 1 ? 'foto' : 'fotos'}${
+          discountPayload.on_sale ? ` · -${discountPayload.discount_percent}% OFF` : ''
+        })`
+      )
+      window.setTimeout(() => setSavedNotice(null), 4000)
+      setEditingProduct(null)
+    } finally {
+      setSaving(false)
     }
-
-    // Include any typed URL that wasn't clicked "+ Añadir" yet
-    const finalGallery = newImageUrl.trim()
-      ? [...editGallery, newImageUrl.trim()]
-      : editGallery
-
-    const result = saveProductEdit(
-      editingProduct.id,
-      {
-        name: editName.trim() || editingProduct.name,
-        model: editModel.trim() || undefined,
-        price: parsedUsd,
-        price_bs: parsedBs,
-        featured: editFeatured,
-        ...discountPayload,
-      },
-      finalGallery
-    )
-    if (!result.ok) {
-      setSavedNotice(result.error || 'No se pudieron guardar los cambios.')
-      window.setTimeout(() => setSavedNotice(null), 5000)
-      return
-    }
-    refresh()
-    setSavedNotice(
-      `Guardado: ${editName.trim() || editingProduct.name} (${finalGallery.length} ${
-        finalGallery.length === 1 ? 'foto' : 'fotos'
-      }${discountPayload.on_sale ? ` · -${discountPayload.discount_percent}% OFF` : ''})`
-    )
-    window.setTimeout(() => setSavedNotice(null), 3500)
-    setEditingProduct(null)
   }
 
-  const handleQuickRemoveDiscount = (product: Product) => {
+  const handleQuickRemoveDiscount = async (product: Product) => {
     const restoredUsd = product.original_price ?? product.price
-    saveProductEdit(product.id, {
+    const result = await saveProductEdit(product.id, {
       on_sale: false,
       price: restoredUsd,
       price_bs: restoredUsd ? Number((restoredUsd * EXCHANGE_RATE_BS).toFixed(2)) : undefined,
@@ -338,9 +363,16 @@ export default function AdminProductosPage() {
       savings_usd: undefined,
       promo_units: undefined,
     })
+    if (!result.ok) {
+      setSavedNotice(result.error || 'No se pudo desactivar el descuento.')
+      window.setTimeout(() => setSavedNotice(null), 4500)
+      return
+    }
     refresh()
-    setSavedNotice(`Descuento desactivado en ${product.name}`)
-    window.setTimeout(() => setSavedNotice(null), 3000)
+    setSavedNotice(
+      `Descuento desactivado en ${product.name}${result.syncedToServer ? ' (publicado en el servidor)' : ''}`
+    )
+    window.setTimeout(() => setSavedNotice(null), 3500)
   }
 
   const handleExportGalleriesJson = () => {
@@ -390,6 +422,77 @@ export default function AdminProductosPage() {
             <a href="/catalogo?descuentos=1" target="_blank" rel="noopener noreferrer" className="btn-admin btn-admin-secondary">
               <Eye size={16} /> Ver descuentos en sitio
             </a>
+          </div>
+        </div>
+
+        {/* Server sync & admin key status bar */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '0.6rem',
+            padding: '0.6rem 0.9rem',
+            marginBottom: '1rem',
+            borderRadius: '8px',
+            background: serverConnected ? '#F0FDF4' : '#FFFBEB',
+            border: `1px solid ${serverConnected ? '#BBF7D0' : '#FDE68A'}`,
+            fontSize: '0.8125rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <span
+              style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                background: serverConnected ? '#16A34A' : '#D97706',
+                display: 'inline-block',
+              }}
+            />
+            <span style={{ color: '#181818', fontWeight: 500 }}>
+              {serverConnected === true
+                ? 'Conectado a tu hosting — las fotos y descuentos que guardes se publican para todos los visitantes.'
+                : serverConnected === false
+                  ? 'Modo local (sin PHP activo) — los cambios se guardan en este navegador.'
+                  : 'Conectando con el servidor del hosting...'}
+            </span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+            {showKeyEditor ? (
+              <>
+                <input
+                  type="password"
+                  value={adminKeyInput}
+                  onChange={e => setAdminKeyInput(e.target.value)}
+                  placeholder="Clave de administrador"
+                  className="form-input"
+                  style={{ width: '170px', padding: '0.28rem 0.55rem', fontSize: '0.78rem' }}
+                />
+                <button
+                  type="button"
+                  className="btn-admin btn-admin-primary btn-admin-sm"
+                  onClick={() => {
+                    setAdminKey(adminKeyInput)
+                    setShowKeyEditor(false)
+                    setSavedNotice('Clave de administrador actualizada.')
+                    window.setTimeout(() => setSavedNotice(null), 2500)
+                  }}
+                >
+                  Guardar clave
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="btn-admin btn-admin-secondary btn-admin-sm"
+                onClick={() => setShowKeyEditor(true)}
+                style={{ fontSize: '0.75rem' }}
+              >
+                Clave admin
+              </button>
+            )}
           </div>
         </div>
 
@@ -1134,8 +1237,12 @@ export default function AdminProductosPage() {
                   >
                     Cancelar
                   </button>
-                  <button type="submit" className="btn-admin btn-admin-primary">
-                    Guardar cambios
+                  <button
+                    type="submit"
+                    className="btn-admin btn-admin-primary"
+                    disabled={saving || uploadingPhotos}
+                  >
+                    {saving ? 'Guardando en servidor...' : 'Guardar cambios'}
                   </button>
                 </div>
               </form>

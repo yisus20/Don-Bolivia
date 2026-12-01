@@ -16,3 +16,15 @@ agent/
 skills-lock.json
 *.pdf
 
+# Live server runtime data & uploaded product images (preserved across git pulls)
+api/data/*.json
+api/config.local.php
+public/api/data/*.json
+public/api/config.local.php
+uploads/productos/*.webp
+uploads/productos/*.jpg
+uploads/productos/*.jpeg
+uploads/productos/*.png
+uploads/productos/*.gif
+
+

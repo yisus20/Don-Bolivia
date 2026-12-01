@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import type { Product } from '@/types'
-import { getMergedProductById } from '@/lib/admin-storage'
+import { getMergedProductById, hydrateCatalogFromServer } from '@/lib/admin-storage'
 import { buildWhatsAppLink } from '@/lib/whatsapp'
 
 interface ProductDetailPriceBoxProps {
@@ -19,6 +19,7 @@ export function ProductDetailPriceBox({ initialProduct, siteUrl }: ProductDetail
       setProduct(getMergedProductById(initialProduct.id, initialProduct))
     }
     sync()
+    hydrateCatalogFromServer().then(sync)
     window.addEventListener('storage', sync)
     window.addEventListener('don-bolivia-catalog-updated', sync)
     return () => {

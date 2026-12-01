@@ -4,7 +4,11 @@ import React, { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { AdminSidebar } from '@/components/AdminSidebar'
 import { STATIC_CATEGORIES, STATIC_BRANDS, EXCHANGE_RATE_BS } from '@/lib/data'
-import { saveNewCustomProduct, compressImageFileToWebp } from '@/lib/admin-storage'
+import {
+  saveNewCustomProduct,
+  compressImageFileToWebp,
+  uploadProductImageToServer,
+} from '@/lib/admin-storage'
 import type { Product, ProductSpec, AvailabilityStatus, ProductStatus } from '@/types'
 import { Upload, Plus, Trash2, Image as ImageIcon, ChevronLeft, ChevronRight } from 'lucide-react'
 
@@ -91,11 +95,20 @@ export default function NuevoProductoPage() {
     if (files.length === 0) return
     setUploadingPhotos(true)
     try {
-      const compressed: string[] = []
+      const uploaded: string[] = []
+      const baseSlug = slug.trim() ? slugify(slug) : name.trim() ? slugify(name) : 'nuevo-producto'
       for (const file of files) {
-        compressed.push(await compressImageFileToWebp(file, 800, 0.8))
+        const webpDataUrl = await compressImageFileToWebp(file, 960, 0.82)
+        const up = await uploadProductImageToServer(webpDataUrl, baseSlug)
+        if (!up.ok || !up.url) {
+          alert(up.error || 'No se pudo subir la imagen al servidor.')
+          break
+        }
+        uploaded.push(up.url)
       }
-      setGallery(prev => [...prev, ...compressed])
+      if (uploaded.length > 0) {
+        setGallery(prev => [...prev, ...uploaded])
+      }
     } finally {
       setUploadingPhotos(false)
       e.target.value = ''
@@ -132,7 +145,7 @@ export default function NuevoProductoPage() {
     setSpecs(prev => prev.filter((_, i) => i !== idx))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!name.trim()) return
 
@@ -196,7 +209,11 @@ export default function NuevoProductoPage() {
       updated_at: new Date().toISOString(),
     }
 
-    saveNewCustomProduct(newProduct, finalGallery)
+    const result = await saveNewCustomProduct(newProduct, finalGallery)
+    if (!result.ok) {
+      alert(result.error || 'No se pudo guardar el producto.')
+      return
+    }
     router.push('/admin/productos')
   }
 

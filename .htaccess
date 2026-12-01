@@ -3,8 +3,9 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # Block direct access to source and config files
+  # Block direct access to source, config, and internal API data files
   RewriteRule ^src(/.*)?$ - [F,L]
+  RewriteRule ^api/(config(\.local)?\.php|data(/.*)?)$ - [F,L]
   RewriteRule ^(package(-lock)?\.json|tsconfig\.json|next\.config\.ts|eslint\.config\.mjs)$ - [F,L]
 </IfModule>
 

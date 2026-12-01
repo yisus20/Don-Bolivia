@@ -6,7 +6,11 @@ import Link from 'next/link'
 import type { Product } from '@/types'
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useStoreInteractive } from '@/components/StoreInteractiveProvider'
-import { getStoredProductGallery, ADMIN_IMAGE_STORAGE_KEY } from '@/lib/admin-storage'
+import {
+  getStoredProductGallery,
+  hydrateCatalogFromServer,
+  ADMIN_IMAGE_STORAGE_KEY,
+} from '@/lib/admin-storage'
 
 interface ProductCardProps {
   product: Product
@@ -31,6 +35,7 @@ export function ProductCard({ product, showWhatsApp = false }: ProductCardProps)
       setStoredGallery(getStoredProductGallery(product.id))
     }
     sync()
+    hydrateCatalogFromServer().then(sync)
     window.addEventListener('storage', sync)
     window.addEventListener('don-bolivia-images-updated', sync)
     window.addEventListener('don-bolivia-catalog-updated', sync)

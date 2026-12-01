@@ -9,6 +9,47 @@ export const ADMIN_GALLERY_STORAGE_KEY = 'don_bolivia_product_galleries_v1'
 export const ADMIN_CUSTOM_PRODUCTS_KEY = 'don_bolivia_custom_products_v1'
 export const ADMIN_PRODUCT_EDITS_KEY = 'don_bolivia_product_edits_v1'
 export const ADMIN_DELETED_IDS_KEY = 'don_bolivia_deleted_products_v1'
+export const ADMIN_KEY_STORAGE_KEY = 'don_bolivia_admin_key_v1'
+
+export interface ServerCatalogState {
+  edits: Record<string, Partial<Product>>
+  galleries: Record<string, string[]>
+  customProducts: Product[]
+  deletedIds: string[]
+  updatedAt?: string | null
+}
+
+// Shared in-memory server state (fetched once per page load via /api/catalog.php)
+let serverStateCache: ServerCatalogState | null = null
+let serverAvailableCache: boolean | null = null
+let serverFetchPromise: Promise<boolean> | null = null
+
+export function getAdminKey(): string {
+  if (typeof window === 'undefined') return 'donbolivia2025'
+  try {
+    return window.localStorage.getItem(ADMIN_KEY_STORAGE_KEY)?.trim() || 'donbolivia2025'
+  } catch {
+    return 'donbolivia2025'
+  }
+}
+
+export function setAdminKey(key: string) {
+  if (typeof window === 'undefined') return
+  try {
+    const clean = key.trim()
+    if (clean) {
+      window.localStorage.setItem(ADMIN_KEY_STORAGE_KEY, clean)
+    } else {
+      window.localStorage.removeItem(ADMIN_KEY_STORAGE_KEY)
+    }
+  } catch {
+    // ignore
+  }
+}
+
+export function isServerBackendAvailable(): boolean | null {
+  return serverAvailableCache
+}
 
 function buildProductImages(productId: string, productName: string, urls: string[]): ProductImage[] {
   const clean = urls.map(u => u.trim()).filter(Boolean)
@@ -24,30 +65,10 @@ function buildProductImages(productId: string, productName: string, urls: string
   }))
 }
 
-export function getStoredProductGallery(productId: string): string[] | undefined {
-  if (typeof window === 'undefined') return undefined
-  try {
-    const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
-    if (rawGalleries) {
-      const map = JSON.parse(rawGalleries) as Record<string, string[]>
-      if (Object.prototype.hasOwnProperty.call(map, productId)) {
-        return Array.isArray(map[productId]) ? map[productId].filter(Boolean) : []
-      }
-    }
-    const rawSingle = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
-    if (rawSingle) {
-      const map = JSON.parse(rawSingle) as Record<string, string>
-      if (map[productId]) return [map[productId]]
-    }
-    return undefined
-  } catch {
-    return undefined
+function readLocalState(): ServerCatalogState {
+  if (typeof window === 'undefined') {
+    return { edits: {}, galleries: {}, customProducts: [], deletedIds: [] }
   }
-}
-
-export function getMergedCatalogProducts(): Product[] {
-  if (typeof window === 'undefined') return STATIC_PRODUCTS
-
   try {
     const rawImages = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
     const imagesMap: Record<string, string> = rawImages ? JSON.parse(rawImages) : {}
@@ -55,26 +76,127 @@ export function getMergedCatalogProducts(): Product[] {
     const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
     const galleriesMap: Record<string, string[]> = rawGalleries ? JSON.parse(rawGalleries) : {}
 
+    // Merge any legacy single images into galleriesMap view
+    for (const [id, url] of Object.entries(imagesMap)) {
+      if (url && !Object.prototype.hasOwnProperty.call(galleriesMap, id)) {
+        galleriesMap[id] = [url]
+      }
+    }
+
     const rawEdits = window.localStorage.getItem(ADMIN_PRODUCT_EDITS_KEY)
-    const editsMap: Record<string, Partial<Product>> = rawEdits ? JSON.parse(rawEdits) : {}
+    const edits: Record<string, Partial<Product>> = rawEdits ? JSON.parse(rawEdits) : {}
 
     const rawCustom = window.localStorage.getItem(ADMIN_CUSTOM_PRODUCTS_KEY)
-    const customList: Product[] = rawCustom ? JSON.parse(rawCustom) : []
+    const customProducts: Product[] = rawCustom ? JSON.parse(rawCustom) : []
 
     const rawDeleted = window.localStorage.getItem(ADMIN_DELETED_IDS_KEY)
-    const deletedIds = new Set<string>(rawDeleted ? JSON.parse(rawDeleted) : [])
+    const deletedIds: string[] = rawDeleted ? JSON.parse(rawDeleted) : []
+
+    return { edits, galleries: galleriesMap, customProducts, deletedIds }
+  } catch {
+    return { edits: {}, galleries: {}, customProducts: [], deletedIds: [] }
+  }
+}
+
+function getActiveState(): ServerCatalogState {
+  if (serverAvailableCache === true && serverStateCache) {
+    return serverStateCache
+  }
+  return readLocalState()
+}
+
+export function notifyCatalogUpdated() {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new Event('don-bolivia-images-updated'))
+  window.dispatchEvent(new Event('don-bolivia-catalog-updated'))
+}
+
+export async function hydrateCatalogFromServer(force = false): Promise<boolean> {
+  if (typeof window === 'undefined') return false
+  if (!force && serverAvailableCache !== null) {
+    return serverAvailableCache
+  }
+  if (!force && serverFetchPromise) {
+    return serverFetchPromise
+  }
+
+  serverFetchPromise = (async () => {
+    try {
+      const res = await fetch('/api/catalog.php', {
+        method: 'GET',
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+      })
+      const contentType = res.headers.get('content-type') || ''
+      if (!res.ok || !contentType.includes('application/json')) {
+        serverAvailableCache = false
+        return false
+      }
+      const json = await res.json()
+      if (!json || json.ok !== true || json.server !== true || !json.data) {
+        serverAvailableCache = false
+        return false
+      }
+
+      const data = json.data
+      serverStateCache = {
+        edits: data.edits && typeof data.edits === 'object' && !Array.isArray(data.edits) ? data.edits : {},
+        galleries:
+          data.galleries && typeof data.galleries === 'object' && !Array.isArray(data.galleries)
+            ? data.galleries
+            : {},
+        customProducts: Array.isArray(data.customProducts) ? data.customProducts : [],
+        deletedIds: Array.isArray(data.deletedIds) ? data.deletedIds : [],
+        updatedAt: data.updatedAt || null,
+      }
+      serverAvailableCache = true
+      notifyCatalogUpdated()
+      return true
+    } catch {
+      serverAvailableCache = false
+      return false
+    } finally {
+      serverFetchPromise = null
+    }
+  })()
+
+  return serverFetchPromise
+}
+
+export function getStoredProductGallery(productId: string): string[] | undefined {
+  if (typeof window === 'undefined') return undefined
+  const state = getActiveState()
+  if (Object.prototype.hasOwnProperty.call(state.galleries, productId)) {
+    const arr = state.galleries[productId]
+    return Array.isArray(arr) ? arr.filter(Boolean) : []
+  }
+  return undefined
+}
+
+export function getAdminEditedProductIds(): Set<string> {
+  if (typeof window === 'undefined') return new Set()
+  const state = getActiveState()
+  const ids = new Set<string>()
+  Object.keys(state.galleries || {}).forEach(id => ids.add(id))
+  Object.keys(state.edits || {}).forEach(id => ids.add(id))
+  return ids
+}
+
+export function getMergedCatalogProducts(): Product[] {
+  if (typeof window === 'undefined') return STATIC_PRODUCTS
+
+  try {
+    const state = getActiveState()
+    const galleriesMap = state.galleries || {}
+    const editsMap = state.edits || {}
+    const customList = state.customProducts || []
+    const deletedIds = new Set<string>(state.deletedIds || [])
 
     const applyImages = (base: Product, merged: Product): Product => {
       if (Object.prototype.hasOwnProperty.call(galleriesMap, base.id)) {
         const urls = (galleriesMap[base.id] || []).filter(Boolean)
         merged.images = buildProductImages(base.id, merged.name, urls)
         merged.primary_image_url = urls[0]
-        return merged
-      }
-      const single = imagesMap[base.id]
-      if (single) {
-        merged.images = buildProductImages(base.id, merged.name, [single])
-        merged.primary_image_url = single
       }
       return merged
     }
@@ -118,117 +240,263 @@ export function getMergedProductById(productId: string, fallback: Product): Prod
   return merged || fallback
 }
 
-export function notifyCatalogUpdated() {
-  if (typeof window === 'undefined') return
-  window.dispatchEvent(new Event('don-bolivia-images-updated'))
-  window.dispatchEvent(new Event('don-bolivia-catalog-updated'))
+async function pushStateToServer(
+  nextState: ServerCatalogState
+): Promise<{ ok: boolean; syncedToServer: boolean; error?: string }> {
+  // Ensure we know whether the PHP backend exists
+  if (serverAvailableCache === null) {
+    await hydrateCatalogFromServer()
+  }
+
+  if (serverAvailableCache !== true) {
+    // Local dev mode without PHP — save to localStorage
+    try {
+      window.localStorage.setItem(ADMIN_PRODUCT_EDITS_KEY, JSON.stringify(nextState.edits))
+      window.localStorage.setItem(ADMIN_GALLERY_STORAGE_KEY, JSON.stringify(nextState.galleries))
+      window.localStorage.setItem(ADMIN_CUSTOM_PRODUCTS_KEY, JSON.stringify(nextState.customProducts))
+      window.localStorage.setItem(ADMIN_DELETED_IDS_KEY, JSON.stringify(nextState.deletedIds))
+      notifyCatalogUpdated()
+      return { ok: true, syncedToServer: false }
+    } catch {
+      return {
+        ok: false,
+        syncedToServer: false,
+        error: 'Espacio del navegador lleno en modo local.',
+      }
+    }
+  }
+
+  try {
+    const res = await fetch('/api/catalog.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Admin-Key': getAdminKey(),
+      },
+      body: JSON.stringify(nextState),
+    })
+
+    const contentType = res.headers.get('content-type') || ''
+    const json = contentType.includes('application/json') ? await res.json() : null
+
+    if (res.status === 401) {
+      return {
+        ok: false,
+        syncedToServer: false,
+        error: json?.error || 'Clave de administrador incorrecta. Ingresa tu clave arriba.',
+      }
+    }
+
+    if (!res.ok || !json?.ok) {
+      return {
+        ok: false,
+        syncedToServer: false,
+        error: json?.error || `Error del servidor (${res.status}) al guardar.`,
+      }
+    }
+
+    serverStateCache = {
+      ...nextState,
+      updatedAt: json.updatedAt || new Date().toISOString(),
+    }
+    notifyCatalogUpdated()
+    return { ok: true, syncedToServer: true }
+  } catch {
+    return {
+      ok: false,
+      syncedToServer: false,
+      error: 'No se pudo conectar con el servidor para guardar los cambios.',
+    }
+  }
 }
 
-export function saveNewCustomProduct(
+export async function uploadProductImageToServer(
+  dataUrl: string,
+  slug = 'producto'
+): Promise<{ ok: boolean; url?: string; uploadedToServer?: boolean; error?: string }> {
+  if (typeof window === 'undefined') return { ok: false, error: 'Entorno sin navegador' }
+
+  if (serverAvailableCache === null) {
+    await hydrateCatalogFromServer()
+  }
+
+  // If PHP backend is not running (e.g., localhost next dev), keep the compressed dataUrl locally
+  if (serverAvailableCache !== true) {
+    return { ok: true, url: dataUrl, uploadedToServer: false }
+  }
+
+  try {
+    const res = await fetch('/api/upload.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Admin-Key': getAdminKey(),
+      },
+      body: JSON.stringify({ dataUrl, slug }),
+    })
+
+    const contentType = res.headers.get('content-type') || ''
+    const json = contentType.includes('application/json') ? await res.json() : null
+
+    if (res.status === 401) {
+      return {
+        ok: false,
+        error: json?.error || 'Clave de administrador incorrecta. Ingresa tu clave arriba.',
+      }
+    }
+
+    if (!res.ok || !json?.ok || !json?.url) {
+      return {
+        ok: false,
+        error: json?.error || `No se pudo subir la imagen (${res.status}).`,
+      }
+    }
+
+    return { ok: true, url: json.url, uploadedToServer: true }
+  } catch {
+    return {
+      ok: false,
+      error: 'Error de red al subir la imagen al servidor.',
+    }
+  }
+}
+
+export async function saveNewCustomProduct(
   newProduct: Product,
   imageUrls?: string | string[]
-): { ok: boolean; error?: string } {
+): Promise<{ ok: boolean; syncedToServer?: boolean; error?: string }> {
   if (typeof window === 'undefined') return { ok: false, error: 'Entorno sin navegador' }
-  const urls = Array.isArray(imageUrls)
+
+  if (serverAvailableCache === null) {
+    await hydrateCatalogFromServer()
+  }
+
+  const rawUrls = Array.isArray(imageUrls)
     ? imageUrls.map(u => u.trim()).filter(Boolean)
     : imageUrls?.trim()
       ? [imageUrls.trim()]
       : []
 
-  // Store image URLs in ADMIN_GALLERY_STORAGE_KEY only (avoid duplicating base64 in customList & imagesMap)
+  // Upload any remaining base64 data URLs to the server first
+  const finalUrls: string[] = []
+  for (const u of rawUrls) {
+    if (u.startsWith('data:image/') && serverAvailableCache === true) {
+      const up = await uploadProductImageToServer(u, newProduct.slug || newProduct.id)
+      if (!up.ok || !up.url) {
+        return { ok: false, error: up.error || 'Error subiendo imagen al servidor.' }
+      }
+      finalUrls.push(up.url)
+    } else {
+      finalUrls.push(u)
+    }
+  }
+
+  const current = getActiveState()
   const productToSave: Product = {
     ...newProduct,
-    primary_image_url: urls[0] && !urls[0].startsWith('data:') ? urls[0] : newProduct.primary_image_url,
+    primary_image_url: finalUrls[0] || newProduct.primary_image_url,
     images: [],
   }
 
-  try {
-    const rawCustom = window.localStorage.getItem(ADMIN_CUSTOM_PRODUCTS_KEY)
-    const customList: Product[] = rawCustom ? JSON.parse(rawCustom) : []
-    customList.unshift(productToSave)
-    window.localStorage.setItem(ADMIN_CUSTOM_PRODUCTS_KEY, JSON.stringify(customList))
-
-    if (urls.length > 0) {
-      const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
-      const galleriesMap: Record<string, string[]> = rawGalleries ? JSON.parse(rawGalleries) : {}
-      galleriesMap[newProduct.id] = urls
-      window.localStorage.setItem(ADMIN_GALLERY_STORAGE_KEY, JSON.stringify(galleriesMap))
-    }
-
-    notifyCatalogUpdated()
-    return { ok: true }
-  } catch (err) {
-    console.error('Error saving custom product to localStorage:', err)
-    return {
-      ok: false,
-      error:
-        'Espacio de almacenamiento del navegador lleno. Intenta subir menos fotos o imágenes más livianas.',
-    }
+  const nextState: ServerCatalogState = {
+    edits: { ...current.edits },
+    galleries: {
+      ...current.galleries,
+      ...(finalUrls.length > 0 ? { [newProduct.id]: finalUrls } : {}),
+    },
+    customProducts: [productToSave, ...current.customProducts],
+    deletedIds: [...current.deletedIds],
   }
+
+  return pushStateToServer(nextState)
 }
 
-export function saveProductEdit(
+export async function saveProductEdit(
   productId: string,
   updates: Partial<Product>,
   imageUrls?: string | string[]
-): { ok: boolean; error?: string } {
+): Promise<{ ok: boolean; syncedToServer?: boolean; error?: string }> {
   if (typeof window === 'undefined') return { ok: false, error: 'Entorno sin navegador' }
 
-  try {
-    const rawEdits = window.localStorage.getItem(ADMIN_PRODUCT_EDITS_KEY)
-    const editsMap: Record<string, Partial<Product>> = rawEdits ? JSON.parse(rawEdits) : {}
+  if (serverAvailableCache === null) {
+    await hydrateCatalogFromServer()
+  }
 
-    const normalizedUpdates: Partial<Product> = { ...updates }
-    if (normalizedUpdates.price !== undefined && normalizedUpdates.price_bs === undefined) {
-      normalizedUpdates.price_bs = Number((normalizedUpdates.price * EXCHANGE_RATE_BS).toFixed(2))
-    }
-    if (normalizedUpdates.original_price !== undefined && normalizedUpdates.original_price_bs === undefined) {
-      normalizedUpdates.original_price_bs = Number((normalizedUpdates.original_price * EXCHANGE_RATE_BS).toFixed(2))
-    }
+  const normalizedUpdates: Partial<Product> = { ...updates }
+  if (normalizedUpdates.price !== undefined && normalizedUpdates.price_bs === undefined) {
+    normalizedUpdates.price_bs = Number((normalizedUpdates.price * EXCHANGE_RATE_BS).toFixed(2))
+  }
+  if (
+    normalizedUpdates.original_price !== undefined &&
+    normalizedUpdates.original_price_bs === undefined
+  ) {
+    normalizedUpdates.original_price_bs = Number(
+      (normalizedUpdates.original_price * EXCHANGE_RATE_BS).toFixed(2)
+    )
+  }
 
-    editsMap[productId] = {
-      ...(editsMap[productId] || {}),
-      ...normalizedUpdates,
-      updated_at: new Date().toISOString(),
-    }
-    window.localStorage.setItem(ADMIN_PRODUCT_EDITS_KEY, JSON.stringify(editsMap))
+  const current = getActiveState()
+  const nextGalleries = { ...current.galleries }
 
-    if (imageUrls !== undefined) {
-      const urls = Array.isArray(imageUrls)
-        ? imageUrls.map(u => u.trim()).filter(Boolean)
-        : imageUrls.trim()
-          ? [imageUrls.trim()]
-          : []
+  if (imageUrls !== undefined) {
+    const rawUrls = Array.isArray(imageUrls)
+      ? imageUrls.map(u => u.trim()).filter(Boolean)
+      : imageUrls.trim()
+        ? [imageUrls.trim()]
+        : []
 
-      const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
-      const galleriesMap: Record<string, string[]> = rawGalleries ? JSON.parse(rawGalleries) : {}
-      galleriesMap[productId] = urls
-      window.localStorage.setItem(ADMIN_GALLERY_STORAGE_KEY, JSON.stringify(galleriesMap))
-
-      // Clean up legacy single-image key for this product to avoid duplicating base64 data
-      const rawImages = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
-      if (rawImages) {
-        const imagesMap: Record<string, string> = JSON.parse(rawImages)
-        if (Object.prototype.hasOwnProperty.call(imagesMap, productId)) {
-          delete imagesMap[productId]
-          window.localStorage.setItem(ADMIN_IMAGE_STORAGE_KEY, JSON.stringify(imagesMap))
+    const finalUrls: string[] = []
+    for (const u of rawUrls) {
+      if (u.startsWith('data:image/') && serverAvailableCache === true) {
+        const up = await uploadProductImageToServer(u, productId)
+        if (!up.ok || !up.url) {
+          return { ok: false, error: up.error || 'Error subiendo imagen al servidor.' }
         }
+        finalUrls.push(up.url)
+      } else {
+        finalUrls.push(u)
       }
     }
-
-    notifyCatalogUpdated()
-    return { ok: true }
-  } catch (err) {
-    console.error('Error saving product edit to localStorage:', err)
-    return {
-      ok: false,
-      error:
-        'Espacio de almacenamiento del navegador lleno. Intenta quitar algunas fotos antiguas o usar URLs de imagen.',
-    }
+    nextGalleries[productId] = finalUrls
   }
+
+  const nextState: ServerCatalogState = {
+    edits: {
+      ...current.edits,
+      [productId]: {
+        ...(current.edits[productId] || {}),
+        ...normalizedUpdates,
+        updated_at: new Date().toISOString(),
+      },
+    },
+    galleries: nextGalleries,
+    customProducts: [...current.customProducts],
+    deletedIds: [...current.deletedIds],
+  }
+
+  return pushStateToServer(nextState)
 }
 
-export function compressImageFileToWebp(file: File, maxDim = 680, quality = 0.74): Promise<string> {
+export async function deleteProductById(
+  productId: string
+): Promise<{ ok: boolean; syncedToServer?: boolean; error?: string }> {
+  if (typeof window === 'undefined') return { ok: false, error: 'Entorno sin navegador' }
+  if (serverAvailableCache === null) {
+    await hydrateCatalogFromServer()
+  }
+
+  const current = getActiveState()
+  const nextDeleted = Array.from(new Set([...current.deletedIds, productId]))
+  const nextState: ServerCatalogState = {
+    edits: { ...current.edits },
+    galleries: { ...current.galleries },
+    customProducts: current.customProducts.filter(p => p.id !== productId),
+    deletedIds: nextDeleted,
+  }
+  return pushStateToServer(nextState)
+}
+
+export function compressImageFileToWebp(file: File, maxDim = 960, quality = 0.82): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onerror = () => reject(new Error('No se pudo leer el archivo'))
@@ -265,55 +533,40 @@ export function compressImageFileToWebp(file: File, maxDim = 680, quality = 0.74
   })
 }
 
-export function getAdminEditedProductIds(): Set<string> {
-  if (typeof window === 'undefined') return new Set()
-  const ids = new Set<string>()
-  try {
-    const rawGalleries = window.localStorage.getItem(ADMIN_GALLERY_STORAGE_KEY)
-    if (rawGalleries) {
-      Object.keys(JSON.parse(rawGalleries) || {}).forEach(id => ids.add(id))
-    }
-    const rawImages = window.localStorage.getItem(ADMIN_IMAGE_STORAGE_KEY)
-    if (rawImages) {
-      Object.keys(JSON.parse(rawImages) || {}).forEach(id => ids.add(id))
-    }
-    const rawEdits = window.localStorage.getItem(ADMIN_PRODUCT_EDITS_KEY)
-    if (rawEdits) {
-      Object.keys(JSON.parse(rawEdits) || {}).forEach(id => ids.add(id))
-    }
-  } catch {
-    // ignore parse errors
-  }
-  return ids
-}
-
 export function useCatalogProducts() {
   const [products, setProducts] = useState<Product[]>(STATIC_PRODUCTS)
+  const [serverConnected, setServerConnected] = useState<boolean | null>(serverAvailableCache)
 
   const refresh = useCallback(() => {
     setProducts(getMergedCatalogProducts())
+    setServerConnected(serverAvailableCache)
   }, [])
 
   useEffect(() => {
     refresh()
+    hydrateCatalogFromServer().then(connected => {
+      setServerConnected(connected)
+      setProducts(getMergedCatalogProducts())
+    })
+
     const onVisibility = () => {
-      if (document.visibilityState === 'visible') refresh()
+      if (document.visibilityState === 'visible') {
+        hydrateCatalogFromServer(true).then(() => refresh())
+      }
     }
     window.addEventListener('storage', refresh)
     window.addEventListener('don-bolivia-images-updated', refresh)
     window.addEventListener('don-bolivia-catalog-updated', refresh)
-    window.addEventListener('focus', refresh)
-    window.addEventListener('pageshow', refresh)
+    window.addEventListener('pageshow', onVisibility)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       window.removeEventListener('storage', refresh)
       window.removeEventListener('don-bolivia-images-updated', refresh)
       window.removeEventListener('don-bolivia-catalog-updated', refresh)
-      window.removeEventListener('focus', refresh)
-      window.removeEventListener('pageshow', refresh)
+      window.removeEventListener('pageshow', onVisibility)
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [refresh])
 
-  return { products, refresh }
+  return { products, refresh, serverConnected }
 }

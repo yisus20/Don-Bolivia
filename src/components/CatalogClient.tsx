@@ -361,7 +361,7 @@ export function CatalogClient({ initialCategory, initialBrand }: CatalogClientPr
             <div className="lux-catalog-promo-banner__copy">
               <span className="lux-catalog-promo-banner__tag">✦ ESPECIAL FIN DE AÑO DON BOLIVIA</span>
               <h2 className="lux-catalog-promo-banner__title">
-                ¡Descuentazoooo! Hasta 29% OFF en instrumentos Sire
+                ¡Descuentazoooo! Hasta 29% OFF en instrumentos Sire y Donner
               </h2>
               <p className="lux-catalog-promo-banner__desc">
                 Precios promocionales válidos hasta agotar unidades seleccionadas. Consulta

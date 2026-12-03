@@ -24,7 +24,9 @@ export default function AdminDashboard() {
   ]
 
   const sireCount = products.filter(p => p.brand_id === 'brand-sire').length
+  const sireDiscounted = products.filter(p => p.brand_id === 'brand-sire' && p.on_sale).length
   const donnerCount = products.filter(p => p.brand_id === 'brand-donner').length
+  const donnerDiscounted = products.filter(p => p.brand_id === 'brand-donner' && p.on_sale).length
   const magmaCount = products.filter(p => p.brand_id === 'brand-magma').length
 
   return (
@@ -88,8 +90,8 @@ export default function AdminDashboard() {
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {[
-              { source: 'Sire (Marcus Miller & Larry Carlton)', count: sireCount, note: `Bajos, guitarras y correas · ${discountedCount} en oferta Fin de Año` },
-              { source: 'Donner', count: donnerCount, note: 'Guitarras HUSH y DST-80, pedales Arena/PocketX, pianos DDP/DHP/DEK, baterías DED y monitores EM' },
+              { source: 'Sire (Marcus Miller & Larry Carlton)', count: sireCount, note: `Bajos, guitarras y correas · ${sireDiscounted} en oferta Fin de Año` },
+              { source: 'Donner', count: donnerCount, note: `Guitarras HUSH/DST-80, pianos DDP/DHP/DEK, pedales, baterías y monitores · ${donnerDiscounted} en Especial Diciembre` },
               { source: 'Magma', count: magmaCount, note: 'Sets de cuerdas profesionales y correas de cuero y polipropileno' },
             ].map(s => (
               <div key={s.source} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem', background: '#F4F4F2', borderRadius: '4px', gap: '1rem', flexWrap: 'wrap' }}>

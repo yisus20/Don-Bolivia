@@ -330,7 +330,7 @@ export function HomeInteractive() {
             <Sparkles size={12} aria-hidden="true" />
             <span>
               {isPromoTab
-                ? `ESPECIAL FIN DE AÑO · ${holidayOffers.length} MODELOS SIRE CON DESCUENTO`
+                ? `ESPECIAL FIN DE AÑO · ${holidayOffers.length} MODELOS SIRE & DONNER CON DESCUENTO`
                 : 'EN LA TIENDA · DESLIZA PARA EXPLORAR'}
             </span>
           </span>
@@ -347,9 +347,9 @@ export function HomeInteractive() {
           </h2>
           {isPromoTab && (
             <p className="lux-holiday-subtitle">
-              Ahorra hasta <strong>$450 USD (29% OFF)</strong> en bajos Marcus Miller y guitarras
-              Larry Carlton by Sire. Desliza a izquierda o derecha para ver las{' '}
-              <strong>{holidayOffers.length} ofertas</strong> disponibles.
+              Ahorra hasta <strong>$450 USD (29% OFF)</strong> en bajos Marcus Miller, guitarras
+              Larry Carlton by Sire e instrumentos Donner (hasta el 31/12/2026). Desliza a izquierda
+              o derecha para ver las <strong>{holidayOffers.length} ofertas</strong> disponibles.
             </p>
           )}
           <div className="lux-accent-bar lux-accent-bar--gold" />
@@ -422,7 +422,7 @@ export function HomeInteractive() {
               const isDataImg = Boolean(imgUrl && imgUrl.startsWith('data:'))
               const displayTitle =
                 isPromoTab && product.sale_label
-                  ? `Sire ${product.sale_label}`
+                  ? `${product.brand?.name || 'Don Bolivia'} ${product.sale_label}`
                   : product.name
               const shortTitle =
                 product.model ||

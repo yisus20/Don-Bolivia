@@ -58,7 +58,7 @@ export function HolidayRibbon() {
         <Link href="/catalogo?descuentos=1" className="xmas-ribbon__link">
           <Sparkles size={13} className="xmas-ribbon__icon" aria-hidden="true" />
           <span className="xmas-ribbon__text">
-            <strong>ESPECIAL FIN DE AÑO</strong> · ¡Descuentazoooo de hasta <strong>29% OFF</strong> en bajos y guitarras Sire! Stock limitado
+            <strong>ESPECIAL FIN DE AÑO</strong> · ¡Descuentazoooo de hasta <strong>29% OFF</strong> en instrumentos Sire y Donner! Stock limitado
           </span>
           <span className="xmas-ribbon__cta">Ver ofertas →</span>
         </Link>

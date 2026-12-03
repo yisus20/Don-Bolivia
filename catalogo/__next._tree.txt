@@ -3,4 +3,4 @@
 :HL["https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"catalogo","h":64,"c":"$Q2"}]]
-0:{"b":"W8AylDU2zUqzQIw1KNLKy","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"ropaOB3lyzwtOK5v5Fx0e","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

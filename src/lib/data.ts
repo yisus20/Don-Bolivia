@@ -3414,10 +3414,10 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra Donner",
     "model": "EC6866",
-    "description_short": "Donner HUSH-I PRO Guitar Natural Spruce (SKU: EC6866). Precio de tienda: $528.00 USD (Bs 6,362.40).",
-    "description_long": "Donner HUSH-I PRO Guitar Natural Spruce disponible en Don Bolivia. Donner HUSH-I PRO Guitar Natural Spruce (SKU: EC6866). Precio de tienda: $528.00 USD (Bs 6,362.40).",
-    "price": 528.0,
-    "price_bs": 6362.4,
+    "description_short": "¡Especial Diciembre (-13%)! Antes $528 USD · Ahora $460 USD (Bs 5,543.00). Ahorras $68 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner HUSH-I PRO Guitar Natural Spruce en promoción Especial de Diciembre en Don Bolivia. Precio regular: $528 USD (Bs 6,362.40) — Precio promo: $460 USD (Bs 5,543.00), ahorrando $68 USD (13% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 460.0,
+    "price_bs": 5543.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
@@ -3442,6 +3442,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 6,362.40"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$528 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$460 USD (Bs 5,543.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-13% (Ahorras $68 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3453,7 +3469,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC6866 · Publicado: $528.00 USD (Bs 6,362.40) · Cierre: $480.00 USD (Bs 5,784.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-13%): Antes $528 USD -> Ahora $460 USD. Hasta el 31/12/2026.",
+    "original_price": 528.0,
+    "original_price_bs": 6362.4,
+    "discount_percent": 13,
+    "savings_usd": 68.0,
+    "on_sale": true,
+    "sale_label": "HUSH-I PRO · Natural",
+    "sale_group": "offer-donner-05-hush-i-pro-natural"
   },
   {
     "id": "donner-ec6868",
@@ -3463,14 +3486,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra Donner",
     "model": "EC6868",
-    "description_short": "Donner HUSH-I PRO Guitar White (SKU: EC6868). Precio de tienda: $528.00 USD (Bs 6,362.40).",
-    "description_long": "Donner HUSH-I PRO Guitar White disponible en Don Bolivia. Donner HUSH-I PRO Guitar White (SKU: EC6868). Precio de tienda: $528.00 USD (Bs 6,362.40).",
-    "price": 528.0,
-    "price_bs": 6362.4,
+    "description_short": "¡Especial Diciembre (-13%)! Antes $528 USD · Ahora $460 USD (Bs 5,543.00). Ahorras $68 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner HUSH-I PRO Guitar White en promoción Especial de Diciembre en Don Bolivia. Precio regular: $528 USD (Bs 6,362.40) — Precio promo: $460 USD (Bs 5,543.00), ahorrando $68 USD (13% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 460.0,
+    "price_bs": 5543.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -3491,6 +3514,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 6,362.40"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$528 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$460 USD (Bs 5,543.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-13% (Ahorras $68 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3502,7 +3541,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC6868 · Publicado: $528.00 USD (Bs 6,362.40) · Cierre: $480.00 USD (Bs 5,784.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-13%): Antes $528 USD -> Ahora $460 USD. Hasta el 31/12/2026.",
+    "original_price": 528.0,
+    "original_price_bs": 6362.4,
+    "discount_percent": 13,
+    "savings_usd": 68.0,
+    "on_sale": true,
+    "sale_label": "HUSH-I PRO · Blanca",
+    "sale_group": "offer-donner-06-hush-i-pro-blanca"
   },
   {
     "id": "donner-ec7029",
@@ -3512,10 +3558,10 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra Donner",
     "model": "EC7029",
-    "description_short": "Donner HUSH-X PRO Guitar White (SKU: EC7029). Precio de tienda: $605.00 USD (Bs 7,290.25).",
-    "description_long": "Donner HUSH-X PRO Guitar White disponible en Don Bolivia. Donner HUSH-X PRO Guitar White (SKU: EC7029). Precio de tienda: $605.00 USD (Bs 7,290.25).",
-    "price": 605.0,
-    "price_bs": 7290.25,
+    "description_short": "¡Especial Diciembre (-12%)! Antes $605 USD · Ahora $530 USD (Bs 6,386.50). Ahorras $75 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner HUSH-X PRO Guitar White en promoción Especial de Diciembre en Don Bolivia. Precio regular: $605 USD (Bs 7,290.25) — Precio promo: $530 USD (Bs 6,386.50), ahorrando $75 USD (12% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 530.0,
+    "price_bs": 6386.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
@@ -3540,6 +3586,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 7,290.25"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$605 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$530 USD (Bs 6,386.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-12% (Ahorras $75 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3551,7 +3613,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC7029 · Publicado: $605.00 USD (Bs 7,290.25) · Cierre: $550.00 USD (Bs 6,627.50). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-12%): Antes $605 USD -> Ahora $530 USD. Hasta el 31/12/2026.",
+    "original_price": 605.0,
+    "original_price_bs": 7290.25,
+    "discount_percent": 12,
+    "savings_usd": 75.0,
+    "on_sale": true,
+    "sale_label": "HUSH-X PRO · Blanca",
+    "sale_group": "offer-donner-07-hush-x-pro-blanca"
   },
   {
     "id": "donner-ec7030",
@@ -3561,14 +3630,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra Donner",
     "model": "EC7030",
-    "description_short": "Donner HUSH-X PRO Guitar Black (SKU: EC7030). Precio de tienda: $605.00 USD (Bs 7,290.25).",
-    "description_long": "Donner HUSH-X PRO Guitar Black disponible en Don Bolivia. Donner HUSH-X PRO Guitar Black (SKU: EC7030). Precio de tienda: $605.00 USD (Bs 7,290.25).",
-    "price": 605.0,
-    "price_bs": 7290.25,
+    "description_short": "¡Especial Diciembre (-12%)! Antes $605 USD · Ahora $530 USD (Bs 6,386.50). Ahorras $75 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner HUSH-X PRO Guitar Black en promoción Especial de Diciembre en Don Bolivia. Precio regular: $605 USD (Bs 7,290.25) — Precio promo: $530 USD (Bs 6,386.50), ahorrando $75 USD (12% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 530.0,
+    "price_bs": 6386.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -3589,6 +3658,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 7,290.25"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$605 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$530 USD (Bs 6,386.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-12% (Ahorras $75 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3600,7 +3685,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC7030 · Publicado: $605.00 USD (Bs 7,290.25) · Cierre: $550.00 USD (Bs 6,627.50). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-12%): Antes $605 USD -> Ahora $530 USD. Hasta el 31/12/2026.",
+    "original_price": 605.0,
+    "original_price_bs": 7290.25,
+    "discount_percent": 12,
+    "savings_usd": 75.0,
+    "on_sale": true,
+    "sale_label": "HUSH-X PRO · Negra",
+    "sale_group": "offer-donner-08-hush-x-pro-negra"
   },
   {
     "id": "donner-ec7251",
@@ -3610,14 +3702,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra Donner",
     "model": "EC7251",
-    "description_short": "Donner HUSH-C SUNBURST Classical Guitar (SKU: EC7251). Precio de tienda: $418.00 USD (Bs 5,036.90).",
-    "description_long": "Donner HUSH-C SUNBURST Classical Guitar disponible en Don Bolivia. Donner HUSH-C SUNBURST Classical Guitar (SKU: EC7251). Precio de tienda: $418.00 USD (Bs 5,036.90).",
-    "price": 418.0,
-    "price_bs": 5036.9,
+    "description_short": "¡Especial Diciembre (-9%)! Antes $418 USD · Ahora $380 USD (Bs 4,579.00). Ahorras $38 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner HUSH-C SUNBURST Classical Guitar en promoción Especial de Diciembre en Don Bolivia. Precio regular: $418 USD (Bs 5,036.90) — Precio promo: $380 USD (Bs 4,579.00), ahorrando $38 USD (9% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 380.0,
+    "price_bs": 4579.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -3638,6 +3730,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 5,036.90"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$418 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$380 USD (Bs 4,579.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-9% (Ahorras $38 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3649,7 +3757,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC7251 · Publicado: $418.00 USD (Bs 5,036.90) · Cierre: $380.00 USD (Bs 4,579.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-9%): Antes $418 USD -> Ahora $380 USD. Hasta el 31/12/2026.",
+    "original_price": 418.0,
+    "original_price_bs": 5036.9,
+    "discount_percent": 9,
+    "savings_usd": 38.0,
+    "on_sale": true,
+    "sale_label": "HUSH-C · Sunburst",
+    "sale_group": "offer-donner-03-hush-c-sunburst"
   },
   {
     "id": "donner-ec7252",
@@ -3659,14 +3774,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra Donner",
     "model": "EC7252",
-    "description_short": "Donner HUSH-C BLACK Nylon String Classical Guitar (SKU: EC7252). Precio de tienda: $418.00 USD (Bs 5,036.90).",
-    "description_long": "Donner HUSH-C BLACK Nylon String Classical Guitar disponible en Don Bolivia. Donner HUSH-C BLACK Nylon String Classical Guitar (SKU: EC7252). Precio de tienda: $418.00 USD (Bs 5,036.90).",
-    "price": 418.0,
-    "price_bs": 5036.9,
+    "description_short": "¡Especial Diciembre (-9%)! Antes $418 USD · Ahora $380 USD (Bs 4,579.00). Ahorras $38 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner HUSH-C BLACK Nylon String Classical Guitar en promoción Especial de Diciembre en Don Bolivia. Precio regular: $418 USD (Bs 5,036.90) — Precio promo: $380 USD (Bs 4,579.00), ahorrando $38 USD (9% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 380.0,
+    "price_bs": 4579.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -3687,6 +3802,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 5,036.90"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$418 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$380 USD (Bs 4,579.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-9% (Ahorras $38 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3698,7 +3829,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC7252 · Publicado: $418.00 USD (Bs 5,036.90) · Cierre: $380.00 USD (Bs 4,579.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-9%): Antes $418 USD -> Ahora $380 USD. Hasta el 31/12/2026.",
+    "original_price": 418.0,
+    "original_price_bs": 5036.9,
+    "discount_percent": 9,
+    "savings_usd": 38.0,
+    "on_sale": true,
+    "sale_label": "HUSH-C · Negra",
+    "sale_group": "offer-donner-04-hush-c-negra"
   },
   {
     "id": "donner-ec6961",
@@ -3708,14 +3846,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra Donner",
     "model": "EC6961",
-    "description_short": "Donner DST-80 Matton Black Electric Guitar with Amplifier,Strap,String,Tuner,Cable,Capo and Pick (SKU: EC6961). Precio de tienda: $333.34 USD (Bs 4,016.75).",
-    "description_long": "Donner DST-80 Matton Black Electric Guitar with Amplifier,Strap,String,Tuner,Cable,Capo and Pick disponible en Don Bolivia. Donner DST-80 Matton Black Electric Guitar with Amplifier,Strap,String,Tuner,Cable,Capo and Pick (SKU: EC6961). Precio de tienda: $333.34 USD (Bs 4,016.75).",
-    "price": 333.34,
-    "price_bs": 4016.75,
+    "description_short": "¡Especial Diciembre (-22%)! Antes $385 USD · Ahora $300 USD (Bs 3,615.00). Ahorras $85 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner DST-80 Matton Black Electric Guitar with Amplifier,Strap,String,Tuner,Cable,Capo and Pick en promoción Especial de Diciembre en Don Bolivia. Precio regular: $385 USD (Bs 4,639.25) — Precio promo: $300 USD (Bs 3,615.00), ahorrando $85 USD (22% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 300.0,
+    "price_bs": 3615.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -3736,6 +3874,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 4,016.75"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$385 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$300 USD (Bs 3,615.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-22% (Ahorras $85 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3747,7 +3901,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC6961 · Publicado: $333.34 USD (Bs 4,016.75) · Cierre: $300.00 USD (Bs 3,615.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-22%): Antes $385 USD -> Ahora $300 USD. Hasta el 31/12/2026.",
+    "original_price": 385.0,
+    "original_price_bs": 4639.25,
+    "discount_percent": 22,
+    "savings_usd": 85.0,
+    "on_sale": true,
+    "sale_label": "DST-80 · Kit Negro",
+    "sale_group": "offer-donner-01-dst80-negro"
   },
   {
     "id": "donner-ec6960",
@@ -3757,14 +3918,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "guitarras",
     "subcategory": "Guitarra Donner",
     "model": "EC6960",
-    "description_short": "Donner DST-80 Surf Green Electric Guitar with Amplifier,Strap,String,Tuner,Cable,Capo and Pick (SKU: EC6960). Precio de tienda: $333.34 USD (Bs 4,016.75).",
-    "description_long": "Donner DST-80 Surf Green Electric Guitar with Amplifier,Strap,String,Tuner,Cable,Capo and Pick disponible en Don Bolivia. Donner DST-80 Surf Green Electric Guitar with Amplifier,Strap,String,Tuner,Cable,Capo and Pick (SKU: EC6960). Precio de tienda: $333.34 USD (Bs 4,016.75).",
-    "price": 333.34,
-    "price_bs": 4016.75,
+    "description_short": "¡Especial Diciembre (-22%)! Antes $385 USD · Ahora $300 USD (Bs 3,615.00). Ahorras $85 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner DST-80 Surf Green Electric Guitar with Amplifier,Strap,String,Tuner,Cable,Capo and Pick en promoción Especial de Diciembre en Don Bolivia. Precio regular: $385 USD (Bs 4,639.25) — Precio promo: $300 USD (Bs 3,615.00), ahorrando $85 USD (22% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 300.0,
+    "price_bs": 3615.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -3785,6 +3946,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 4,016.75"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$385 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$300 USD (Bs 3,615.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-22% (Ahorras $85 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3796,7 +3973,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC6960 · Publicado: $333.34 USD (Bs 4,016.75) · Cierre: $300.00 USD (Bs 3,615.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-22%): Antes $385 USD -> Ahora $300 USD. Hasta el 31/12/2026.",
+    "original_price": 385.0,
+    "original_price_bs": 4639.25,
+    "discount_percent": 22,
+    "savings_usd": 85.0,
+    "on_sale": true,
+    "sale_label": "DST-80 · Kit Surf Green",
+    "sale_group": "offer-donner-02-dst80-surf-green"
   },
   {
     "id": "donner-ec1790",
@@ -3806,10 +3990,10 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "pedales-efectos",
     "subcategory": "Procesador / Pedal de efectos Donner",
     "model": "EC1790",
-    "description_short": "Donner Arena Multi-FX Pedal Amp-Modeller (SKU: EC1790). Precio de tienda: $385.00 USD (Bs 4,639.25).",
-    "description_long": "Donner Arena Multi-FX Pedal Amp-Modeller disponible en Don Bolivia. Donner Arena Multi-FX Pedal Amp-Modeller (SKU: EC1790). Precio de tienda: $385.00 USD (Bs 4,639.25).",
-    "price": 385.0,
-    "price_bs": 4639.25,
+    "description_short": "¡Especial Diciembre (-12%)! Antes $385 USD · Ahora $340 USD (Bs 4,097.00). Ahorras $45 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner Arena Multi-FX Pedal Amp-Modeller en promoción Especial de Diciembre en Don Bolivia. Precio regular: $385 USD (Bs 4,639.25) — Precio promo: $340 USD (Bs 4,097.00), ahorrando $45 USD (12% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 340.0,
+    "price_bs": 4097.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
@@ -3834,6 +4018,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 4,639.25"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$385 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$340 USD (Bs 4,097.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-12% (Ahorras $45 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3845,7 +4045,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC1790 · Publicado: $385.00 USD (Bs 4,639.25) · Cierre: $350.00 USD (Bs 4,217.50). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-12%): Antes $385 USD -> Ahora $340 USD. Hasta el 31/12/2026.",
+    "original_price": 385.0,
+    "original_price_bs": 4639.25,
+    "discount_percent": 12,
+    "savings_usd": 45.0,
+    "on_sale": true,
+    "sale_label": "Arena 2000 · Multiefectos",
+    "sale_group": "offer-donner-16-arena-2000"
   },
   {
     "id": "donner-ec6928",
@@ -3855,14 +4062,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "pedales-efectos",
     "subcategory": "Procesador / Pedal de efectos Donner",
     "model": "EC6928",
-    "description_short": "Donner Ultra Dual Series Multi Effects Acoustic Preamp Loop (SKU: EC6928). Precio de tienda: $440.00 USD (Bs 5,302.00).",
-    "description_long": "Donner Ultra Dual Series Multi Effects Acoustic Preamp Loop disponible en Don Bolivia. Donner Ultra Dual Series Multi Effects Acoustic Preamp Loop (SKU: EC6928). Precio de tienda: $440.00 USD (Bs 5,302.00).",
-    "price": 440.0,
-    "price_bs": 5302.0,
+    "description_short": "¡Especial Diciembre (-16%)! Antes $440 USD · Ahora $370 USD (Bs 4,458.50). Ahorras $70 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner Ultra Dual Series Multi Effects Acoustic Preamp Loop en promoción Especial de Diciembre en Don Bolivia. Precio regular: $440 USD (Bs 5,302.00) — Precio promo: $370 USD (Bs 4,458.50), ahorrando $70 USD (16% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 370.0,
+    "price_bs": 4458.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -3883,6 +4090,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 5,302.00"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$440 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$370 USD (Bs 4,458.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-16% (Ahorras $70 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3894,7 +4117,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC6928 · Publicado: $440.00 USD (Bs 5,302.00) · Cierre: $400.00 USD (Bs 4,820.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-16%): Antes $440 USD -> Ahora $370 USD. Hasta el 31/12/2026.",
+    "original_price": 440.0,
+    "original_price_bs": 5302.0,
+    "discount_percent": 16,
+    "savings_usd": 70.0,
+    "on_sale": true,
+    "sale_label": "Ultra Dual · Preamp Acústico",
+    "sale_group": "offer-donner-15-ultra-dual"
   },
   {
     "id": "donner-ec7031",
@@ -3904,14 +4134,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "pedales-efectos",
     "subcategory": "Procesador / Pedal de efectos Donner",
     "model": "EC7031",
-    "description_short": "Donner PocketX Guitar/Bass AMP Modeler Multi Effects Processor (SKU: EC7031). Precio de tienda: $198.00 USD (Bs 2,385.90).",
-    "description_long": "Donner PocketX Guitar/Bass AMP Modeler Multi Effects Processor disponible en Don Bolivia. Donner PocketX Guitar/Bass AMP Modeler Multi Effects Processor (SKU: EC7031). Precio de tienda: $198.00 USD (Bs 2,385.90).",
-    "price": 198.0,
-    "price_bs": 2385.9,
+    "description_short": "¡Especial Diciembre (-14%)! Antes $198 USD · Ahora $170 USD (Bs 2,048.50). Ahorras $28 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner PocketX Guitar/Bass AMP Modeler Multi Effects Processor en promoción Especial de Diciembre en Don Bolivia. Precio regular: $198 USD (Bs 2,385.90) — Precio promo: $170 USD (Bs 2,048.50), ahorrando $28 USD (14% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 170.0,
+    "price_bs": 2048.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -3932,6 +4162,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 2,385.90"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$198 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$170 USD (Bs 2,048.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-14% (Ahorras $28 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3943,7 +4189,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC7031 · Publicado: $198.00 USD (Bs 2,385.90) · Cierre: $180.00 USD (Bs 2,169.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-14%): Antes $198 USD -> Ahora $170 USD. Hasta el 31/12/2026.",
+    "original_price": 198.0,
+    "original_price_bs": 2385.9,
+    "discount_percent": 14,
+    "savings_usd": 28.0,
+    "on_sale": true,
+    "sale_label": "PocketX · Multiefectos",
+    "sale_group": "offer-donner-14-pocketx"
   },
   {
     "id": "donner-ec6681",
@@ -3953,14 +4206,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "otros-instrumentos",
     "subcategory": "Piano digital / Batería electrónica Donner",
     "model": "EC6681",
-    "description_short": "Donner DDP-60 Semi-weighted Upright Digital Piano (SKU: EC6681). Precio de tienda: $550.00 USD (Bs 6,627.50).",
-    "description_long": "Donner DDP-60 Semi-weighted Upright Digital Piano disponible en Don Bolivia. Donner DDP-60 Semi-weighted Upright Digital Piano (SKU: EC6681). Precio de tienda: $550.00 USD (Bs 6,627.50).",
-    "price": 550.0,
-    "price_bs": 6627.5,
+    "description_short": "¡Especial Diciembre (-11%)! Antes $550 USD · Ahora $490 USD (Bs 5,904.50). Ahorras $60 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner DDP-60 Semi-weighted Upright Digital Piano en promoción Especial de Diciembre en Don Bolivia. Precio regular: $550 USD (Bs 6,627.50) — Precio promo: $490 USD (Bs 5,904.50), ahorrando $60 USD (11% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 490.0,
+    "price_bs": 5904.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -3981,6 +4234,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 6,627.50"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$550 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$490 USD (Bs 5,904.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $60 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -3992,7 +4261,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC6681 · Publicado: $550.00 USD (Bs 6,627.50) · Cierre: $500.00 USD (Bs 6,025.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-11%): Antes $550 USD -> Ahora $490 USD. Hasta el 31/12/2026.",
+    "original_price": 550.0,
+    "original_price_bs": 6627.5,
+    "discount_percent": 11,
+    "savings_usd": 60.0,
+    "on_sale": true,
+    "sale_label": "DDP-60 · Piano Digital",
+    "sale_group": "offer-donner-11-ddp60"
   },
   {
     "id": "donner-ec7220",
@@ -4002,14 +4278,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "otros-instrumentos",
     "subcategory": "Piano digital / Batería electrónica Donner",
     "model": "EC7220",
-    "description_short": "Donner DHP-100 PRO Digital Piano Brown (SKU: EC7220). Precio de tienda: $715.00 USD (Bs 8,615.75).",
-    "description_long": "Donner DHP-100 PRO Digital Piano Brown disponible en Don Bolivia. Donner DHP-100 PRO Digital Piano Brown (SKU: EC7220). Precio de tienda: $715.00 USD (Bs 8,615.75).",
-    "price": 715.0,
-    "price_bs": 8615.75,
+    "description_short": "¡Especial Diciembre (-12%)! Antes $715 USD · Ahora $630 USD (Bs 7,591.50). Ahorras $85 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner DHP-100 PRO Digital Piano Brown en promoción Especial de Diciembre en Don Bolivia. Precio regular: $715 USD (Bs 8,615.75) — Precio promo: $630 USD (Bs 7,591.50), ahorrando $85 USD (12% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 630.0,
+    "price_bs": 7591.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -4030,6 +4306,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 8,615.75"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$715 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$630 USD (Bs 7,591.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-12% (Ahorras $85 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4041,7 +4333,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC7220 · Publicado: $715.00 USD (Bs 8,615.75) · Cierre: $650.00 USD (Bs 7,832.50). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-12%): Antes $715 USD -> Ahora $630 USD. Hasta el 31/12/2026.",
+    "original_price": 715.0,
+    "original_price_bs": 8615.75,
+    "discount_percent": 12,
+    "savings_usd": 85.0,
+    "on_sale": true,
+    "sale_label": "DHP-100 PRO · Piano Digital",
+    "sale_group": "offer-donner-12-dhp100-pro"
   },
   {
     "id": "donner-ec6773",
@@ -4051,10 +4350,10 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "otros-instrumentos",
     "subcategory": "Piano digital / Batería electrónica Donner",
     "model": "EC6773",
-    "description_short": "DONNER DDP-80 PRO Digital piano (SKU: EC6773). Precio de tienda: $1,540.00 USD (Bs 18,557.00).",
-    "description_long": "DONNER DDP-80 PRO Digital piano disponible en Don Bolivia. DONNER DDP-80 PRO Digital piano (SKU: EC6773). Precio de tienda: $1,540.00 USD (Bs 18,557.00).",
-    "price": 1540.0,
-    "price_bs": 18557.0,
+    "description_short": "¡Especial Diciembre (-12%)! Antes $1,540 USD · Ahora $1,350 USD (Bs 16,267.50). Ahorras $190 USD · Válido hasta el 31/12/2026.",
+    "description_long": "DONNER DDP-80 PRO Digital piano en promoción Especial de Diciembre en Don Bolivia. Precio regular: $1,540 USD (Bs 18,557.00) — Precio promo: $1,350 USD (Bs 16,267.50), ahorrando $190 USD (12% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 1350.0,
+    "price_bs": 16267.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
@@ -4079,6 +4378,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 18,557.00"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$1,540 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$1,350 USD (Bs 16,267.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-12% (Ahorras $190 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4090,7 +4405,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC6773 · Publicado: $1,540.00 USD (Bs 18,557.00) · Cierre: $1,400.00 USD (Bs 16,870.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-12%): Antes $1,540 USD -> Ahora $1,350 USD. Hasta el 31/12/2026.",
+    "original_price": 1540.0,
+    "original_price_bs": 18557.0,
+    "discount_percent": 12,
+    "savings_usd": 190.0,
+    "on_sale": true,
+    "sale_label": "DDP-80 PRO · Piano Digital",
+    "sale_group": "offer-donner-13-ddp80-pro"
   },
   {
     "id": "donner-ec6724",
@@ -4100,14 +4422,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "otros-instrumentos",
     "subcategory": "Piano digital / Batería electrónica Donner",
     "model": "EC6724",
-    "description_short": "DONNER DEK-620 61 KEYS ELECTRONIC PIANO Bundle (SKU: EC6724). Precio de tienda: $352.00 USD (Bs 4,241.60).",
-    "description_long": "DONNER DEK-620 61 KEYS ELECTRONIC PIANO Bundle disponible en Don Bolivia. DONNER DEK-620 61 KEYS ELECTRONIC PIANO Bundle (SKU: EC6724). Precio de tienda: $352.00 USD (Bs 4,241.60).",
-    "price": 352.0,
-    "price_bs": 4241.6,
+    "description_short": "¡Especial Diciembre (-18%)! Antes $352 USD · Ahora $290 USD (Bs 3,494.50). Ahorras $62 USD · Válido hasta el 31/12/2026.",
+    "description_long": "DONNER DEK-620 61 KEYS ELECTRONIC PIANO Bundle en promoción Especial de Diciembre en Don Bolivia. Precio regular: $352 USD (Bs 4,241.60) — Precio promo: $290 USD (Bs 3,494.50), ahorrando $62 USD (18% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 290.0,
+    "price_bs": 3494.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -4128,6 +4450,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 4,241.60"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$352 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$290 USD (Bs 3,494.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-18% (Ahorras $62 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4139,7 +4477,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC6724 · Publicado: $352.00 USD (Bs 4,241.60) · Cierre: $320.00 USD (Bs 3,856.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-18%): Antes $352 USD -> Ahora $290 USD. Hasta el 31/12/2026.",
+    "original_price": 352.0,
+    "original_price_bs": 4241.6,
+    "discount_percent": 18,
+    "savings_usd": 62.0,
+    "on_sale": true,
+    "sale_label": "DEK-620 · Teclado 61 Teclas",
+    "sale_group": "offer-donner-09-dek620"
   },
   {
     "id": "donner-ec3360",
@@ -4149,14 +4494,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "otros-instrumentos",
     "subcategory": "Piano digital / Batería electrónica Donner",
     "model": "EC3360",
-    "description_short": "Donner DMK-25 PRO MIDI Keyboard (SKU: EC3360). Precio de tienda: $222.23 USD (Bs 2,677.87).",
-    "description_long": "Donner DMK-25 PRO MIDI Keyboard disponible en Don Bolivia. Donner DMK-25 PRO MIDI Keyboard (SKU: EC3360). Precio de tienda: $222.23 USD (Bs 2,677.87).",
-    "price": 222.23,
-    "price_bs": 2677.87,
+    "description_short": "¡Especial Diciembre (-17%)! Antes $242 USD · Ahora $200 USD (Bs 2,410.00). Ahorras $42 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner DMK-25 PRO MIDI Keyboard en promoción Especial de Diciembre en Don Bolivia. Precio regular: $242 USD (Bs 2,916.10) — Precio promo: $200 USD (Bs 2,410.00), ahorrando $42 USD (17% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 200.0,
+    "price_bs": 2410.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -4177,6 +4522,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 2,677.87"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$242 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$200 USD (Bs 2,410.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-17% (Ahorras $42 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4188,7 +4549,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC3360 · Publicado: $222.23 USD (Bs 2,677.87) · Cierre: $200.00 USD (Bs 2,410.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-17%): Antes $242 USD -> Ahora $200 USD. Hasta el 31/12/2026.",
+    "original_price": 242.0,
+    "original_price_bs": 2916.1,
+    "discount_percent": 17,
+    "savings_usd": 42.0,
+    "on_sale": true,
+    "sale_label": "DMK-25 PRO · Controlador MIDI",
+    "sale_group": "offer-donner-10-dmk25-pro"
   },
   {
     "id": "donner-ec3413",
@@ -4198,14 +4566,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "otros-instrumentos",
     "subcategory": "Piano digital / Batería electrónica Donner",
     "model": "EC3413",
-    "description_short": "Donner DED-80 Electric Drum Set (SKU: EC3413). Precio de tienda: $440.00 USD (Bs 5,302.00).",
-    "description_long": "Donner DED-80 Electric Drum Set disponible en Don Bolivia. Donner DED-80 Electric Drum Set (SKU: EC3413). Precio de tienda: $440.00 USD (Bs 5,302.00).",
-    "price": 440.0,
-    "price_bs": 5302.0,
+    "description_short": "¡Especial Diciembre (-9%)! Antes $440 USD · Ahora $400 USD (Bs 4,820.00). Ahorras $40 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner DED-80 Electric Drum Set en promoción Especial de Diciembre en Don Bolivia. Precio regular: $440 USD (Bs 5,302.00) — Precio promo: $400 USD (Bs 4,820.00), ahorrando $40 USD (9% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 400.0,
+    "price_bs": 4820.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -4226,6 +4594,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 5,302.00"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$440 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$400 USD (Bs 4,820.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-9% (Ahorras $40 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4237,7 +4621,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC3413 · Publicado: $440.00 USD (Bs 5,302.00) · Cierre: $400.00 USD (Bs 4,820.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-9%): Antes $440 USD -> Ahora $400 USD. Hasta el 31/12/2026.",
+    "original_price": 440.0,
+    "original_price_bs": 5302.0,
+    "discount_percent": 9,
+    "savings_usd": 40.0,
+    "on_sale": true,
+    "sale_label": "DED-80 · Batería Electrónica",
+    "sale_group": "offer-donner-20-ded80"
   },
   {
     "id": "donner-ec6782",
@@ -4247,10 +4638,10 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "otros-instrumentos",
     "subcategory": "Piano digital / Batería electrónica Donner",
     "model": "EC6782",
-    "description_short": "Donner DED-200Max Electronic Drum Set (SKU: EC6782). Precio de tienda: $825.00 USD (Bs 9,941.25).",
-    "description_long": "Donner DED-200Max Electronic Drum Set disponible en Don Bolivia. Donner DED-200Max Electronic Drum Set (SKU: EC6782). Precio de tienda: $825.00 USD (Bs 9,941.25).",
-    "price": 825.0,
-    "price_bs": 9941.25,
+    "description_short": "¡Especial Diciembre (-9%)! Antes $825 USD · Ahora $750 USD (Bs 9,037.50). Ahorras $75 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner DED-200Max Electronic Drum Set en promoción Especial de Diciembre en Don Bolivia. Precio regular: $825 USD (Bs 9,941.25) — Precio promo: $750 USD (Bs 9,037.50), ahorrando $75 USD (9% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 750.0,
+    "price_bs": 9037.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
@@ -4275,6 +4666,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 9,941.25"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$825 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$750 USD (Bs 9,037.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-9% (Ahorras $75 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4286,7 +4693,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC6782 · Publicado: $825.00 USD (Bs 9,941.25) · Cierre: $750.00 USD (Bs 9,037.50). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-9%): Antes $825 USD -> Ahora $750 USD. Hasta el 31/12/2026.",
+    "original_price": 825.0,
+    "original_price_bs": 9941.25,
+    "discount_percent": 9,
+    "savings_usd": 75.0,
+    "on_sale": true,
+    "sale_label": "DED-200 MAX · Batería Electrónica",
+    "sale_group": "offer-donner-21-ded200-max"
   },
   {
     "id": "donner-ec7247",
@@ -4296,14 +4710,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "otros-instrumentos",
     "subcategory": "Piano digital / Batería electrónica Donner",
     "model": "EC7247",
-    "description_short": "Donner Groove Drum SET (SKU: EC7247). Precio de tienda: $748.00 USD (Bs 9,013.40).",
-    "description_long": "Donner Groove Drum SET disponible en Don Bolivia. Donner Groove Drum SET (SKU: EC7247). Precio de tienda: $748.00 USD (Bs 9,013.40).",
-    "price": 748.0,
-    "price_bs": 9013.4,
+    "description_short": "¡Especial Diciembre (-9%)! Antes $748 USD · Ahora $680 USD (Bs 8,194.00). Ahorras $68 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner Groove Drum SET en promoción Especial de Diciembre en Don Bolivia. Precio regular: $748 USD (Bs 9,013.40) — Precio promo: $680 USD (Bs 8,194.00), ahorrando $68 USD (9% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 680.0,
+    "price_bs": 8194.0,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -4324,6 +4738,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 9,013.40"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$748 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$680 USD (Bs 8,194.00)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-9% (Ahorras $68 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4335,7 +4765,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC7247 · Publicado: $748.00 USD (Bs 9,013.40) · Cierre: $680.00 USD (Bs 8,194.00). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-9%): Antes $748 USD -> Ahora $680 USD. Hasta el 31/12/2026.",
+    "original_price": 748.0,
+    "original_price_bs": 9013.4,
+    "discount_percent": 9,
+    "savings_usd": 68.0,
+    "on_sale": true,
+    "sale_label": "Groove · Batería",
+    "sale_group": "offer-donner-22-groove"
   },
   {
     "id": "donner-ec1137",
@@ -4345,14 +4782,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "accesorios",
     "subcategory": "Accesorio musical Donner",
     "model": "EC1137",
-    "description_short": "Donner Drum Sticks 5A Classic Maple Wood 3 Pair with Carrying Bag (SKU: EC1137). Precio de tienda: $19.00 USD (Bs 228.95).",
-    "description_long": "Donner Drum Sticks 5A Classic Maple Wood 3 Pair with Carrying Bag disponible en Don Bolivia. Donner Drum Sticks 5A Classic Maple Wood 3 Pair with Carrying Bag (SKU: EC1137). Precio de tienda: $19.00 USD (Bs 228.95).",
-    "price": 19.0,
-    "price_bs": 228.95,
+    "description_short": "¡Especial Diciembre (-11%)! Antes $19 USD · Ahora $17 USD (Bs 204.85). Ahorras $2 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner Drum Sticks 5A Classic Maple Wood 3 Pair with Carrying Bag en promoción Especial de Diciembre en Don Bolivia. Precio regular: $19 USD (Bs 228.95) — Precio promo: $17 USD (Bs 204.85), ahorrando $2 USD (11% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 17.0,
+    "price_bs": 204.85,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -4373,6 +4810,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 228.95"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$19 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$17 USD (Bs 204.85)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-11% (Ahorras $2 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4384,7 +4837,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC1137 · Publicado: $19.00 USD (Bs 228.95) · Cierre: $18.95 USD (Bs 228.32). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-11%): Antes $19 USD -> Ahora $17 USD. Hasta el 31/12/2026.",
+    "original_price": 19.0,
+    "original_price_bs": 228.95,
+    "discount_percent": 11,
+    "savings_usd": 2.0,
+    "on_sale": true,
+    "sale_label": "Baquetas 5A · 3 Pares + Estuche",
+    "sale_group": "offer-donner-23-baquetas-5a"
   },
   {
     "id": "donner-ec1301",
@@ -4394,14 +4854,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "accesorios",
     "subcategory": "Accesorio musical Donner",
     "model": "EC1301",
-    "description_short": "Donner EM1 Personal In-Ear Headphone Amplifier (SKU: EC1301). Precio de tienda: $60.50 USD (Bs 729.03).",
-    "description_long": "Donner EM1 Personal In-Ear Headphone Amplifier disponible en Don Bolivia. Donner EM1 Personal In-Ear Headphone Amplifier (SKU: EC1301). Precio de tienda: $60.50 USD (Bs 729.03).",
-    "price": 60.5,
-    "price_bs": 729.03,
+    "description_short": "¡Especial Diciembre (-12%)! Antes $60.50 USD · Ahora $53 USD (Bs 638.65). Ahorras $7.50 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner EM1 Personal In-Ear Headphone Amplifier en promoción Especial de Diciembre en Don Bolivia. Precio regular: $60.50 USD (Bs 729.03) — Precio promo: $53 USD (Bs 638.65), ahorrando $7.50 USD (12% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 53.0,
+    "price_bs": 638.65,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -4422,6 +4882,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 729.03"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$60.50 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$53 USD (Bs 638.65)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-12% (Ahorras $7.50 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4433,7 +4909,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC1301 · Publicado: $60.50 USD (Bs 729.03) · Cierre: $55.00 USD (Bs 662.75). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-12%): Antes $60.50 USD -> Ahora $53 USD. Hasta el 31/12/2026.",
+    "original_price": 60.5,
+    "original_price_bs": 729.03,
+    "discount_percent": 12,
+    "savings_usd": 7.5,
+    "on_sale": true,
+    "sale_label": "EM1 · In-Ear (EC1301)",
+    "sale_group": "offer-donner-17-em1"
   },
   {
     "id": "donner-ec7200",
@@ -4443,14 +4926,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "accesorios",
     "subcategory": "Accesorio musical Donner",
     "model": "EC7200",
-    "description_short": "Donner EM1 Personal In-Ear Headphone Amplifier(Black) (SKU: EC7200). Precio de tienda: $60.50 USD (Bs 729.03).",
-    "description_long": "Donner EM1 Personal In-Ear Headphone Amplifier(Black) disponible en Don Bolivia. Donner EM1 Personal In-Ear Headphone Amplifier(Black) (SKU: EC7200). Precio de tienda: $60.50 USD (Bs 729.03).",
-    "price": 60.5,
-    "price_bs": 729.03,
+    "description_short": "¡Especial Diciembre (-12%)! Antes $60.50 USD · Ahora $53 USD (Bs 638.65). Ahorras $7.50 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner EM1 Personal In-Ear Headphone Amplifier(Black) en promoción Especial de Diciembre en Don Bolivia. Precio regular: $60.50 USD (Bs 729.03) — Precio promo: $53 USD (Bs 638.65), ahorrando $7.50 USD (12% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 53.0,
+    "price_bs": 638.65,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -4471,6 +4954,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 729.03"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$60.50 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$53 USD (Bs 638.65)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-12% (Ahorras $7.50 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4482,7 +4981,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC7200 · Publicado: $60.50 USD (Bs 729.03) · Cierre: $55.00 USD (Bs 662.75). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-12%): Antes $60.50 USD -> Ahora $53 USD. Hasta el 31/12/2026.",
+    "original_price": 60.5,
+    "original_price_bs": 729.03,
+    "discount_percent": 12,
+    "savings_usd": 7.5,
+    "on_sale": true,
+    "sale_label": "EM1 · In-Ear Negro (EC7200)",
+    "sale_group": "offer-donner-18-em1-negro"
   },
   {
     "id": "donner-ec1302",
@@ -4492,14 +4998,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
     "category": "accesorios",
     "subcategory": "Accesorio musical Donner",
     "model": "EC1302",
-    "description_short": "Donner EM2 Personal In-Ear Headphone Amplifier (SKU: EC1302). Precio de tienda: $82.00 USD (Bs 988.10).",
-    "description_long": "Donner EM2 Personal In-Ear Headphone Amplifier disponible en Don Bolivia. Donner EM2 Personal In-Ear Headphone Amplifier (SKU: EC1302). Precio de tienda: $82.00 USD (Bs 988.10).",
-    "price": 82.0,
-    "price_bs": 988.1,
+    "description_short": "¡Especial Diciembre (-15%)! Antes $82 USD · Ahora $70 USD (Bs 843.50). Ahorras $12 USD · Válido hasta el 31/12/2026.",
+    "description_long": "Donner EM2 Personal In-Ear Headphone Amplifier en promoción Especial de Diciembre en Don Bolivia. Precio regular: $82 USD (Bs 988.10) — Precio promo: $70 USD (Bs 843.50), ahorrando $12 USD (15% de descuento). Válido hasta el 31/12/2026. Disponible en showroom Cochabamba con envíos asegurados a toda Bolivia.",
+    "price": 70.0,
+    "price_bs": 843.5,
     "currency": "USD",
     "availability": "available",
     "status": "published",
-    "featured": false,
+    "featured": true,
     "specs": [
       {
         "key": "Marca",
@@ -4520,6 +5026,22 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       {
         "key": "Precio publicado Bs (TC 12.05)",
         "value": "Bs 988.10"
+      },
+      {
+        "key": "Precio Antes",
+        "value": "$82 USD"
+      },
+      {
+        "key": "Precio Oferta Diciembre",
+        "value": "$70 USD (Bs 843.50)"
+      },
+      {
+        "key": "Descuento",
+        "value": "-15% (Ahorras $12 USD)"
+      },
+      {
+        "key": "Vigencia Promoción",
+        "value": "Hasta el 31/12/2026"
       }
     ],
     "images": [
@@ -4531,7 +5053,14 @@ const RAW_PRODUCTS: RawProductEntry[] = [
       }
     ],
     "source": "google_sheets_donner_2026",
-    "notes": "SKU: EC1302 · Publicado: $82.00 USD (Bs 988.10) · Cierre: $75.00 USD (Bs 903.75). Confirmar existencias antes de ofrecer."
+    "notes": "Especial Diciembre Donner (-15%): Antes $82 USD -> Ahora $70 USD. Hasta el 31/12/2026.",
+    "original_price": 82.0,
+    "original_price_bs": 988.1,
+    "discount_percent": 15,
+    "savings_usd": 12.0,
+    "on_sale": true,
+    "sale_label": "EM2 · In-Ear Personal",
+    "sale_group": "offer-donner-19-em2"
   },
   {
     "id": "magma-ge110n",

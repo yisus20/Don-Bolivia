@@ -55,7 +55,7 @@ export function HolidayRibbon() {
   return (
     <div className="xmas-ribbon" role="region" aria-label="Promoción navideña de Fin de Año">
       <div className="xmas-ribbon__inner">
-        <Link href="/catalogo?descuentos=1" className="xmas-ribbon__link">
+        <Link href="/ofertas" className="xmas-ribbon__link">
           <Sparkles size={13} className="xmas-ribbon__icon" aria-hidden="true" />
           <span className="xmas-ribbon__text">
             <strong>ESPECIAL FIN DE AÑO</strong> · ¡Descuentazoooo de hasta <strong>29% OFF</strong> en instrumentos Sire y Donner! Stock limitado

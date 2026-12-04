@@ -111,6 +111,38 @@ export function notifyCatalogUpdated() {
   window.dispatchEvent(new Event('don-bolivia-catalog-updated'))
 }
 
+const LIVE_ORIGIN = 'https://don-bolivia.com'
+
+function normalizeServerData(data: Record<string, unknown>, prefixUploadsWithLiveOrigin: boolean): ServerCatalogState {
+  const rawGalleries =
+    data.galleries && typeof data.galleries === 'object' && !Array.isArray(data.galleries)
+      ? (data.galleries as Record<string, string[]>)
+      : {}
+
+  const galleries: Record<string, string[]> = {}
+  for (const [id, urls] of Object.entries(rawGalleries)) {
+    if (!Array.isArray(urls)) continue
+    galleries[id] = urls
+      .filter(Boolean)
+      .map(u =>
+        prefixUploadsWithLiveOrigin && u.startsWith('/uploads/')
+          ? `${LIVE_ORIGIN}${u}`
+          : u
+      )
+  }
+
+  return {
+    edits:
+      data.edits && typeof data.edits === 'object' && !Array.isArray(data.edits)
+        ? (data.edits as Record<string, Partial<Product>>)
+        : {},
+    galleries,
+    customProducts: Array.isArray(data.customProducts) ? (data.customProducts as Product[]) : [],
+    deletedIds: Array.isArray(data.deletedIds) ? (data.deletedIds as string[]) : [],
+    updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : null,
+  }
+}
+
 export async function hydrateCatalogFromServer(force = false): Promise<boolean> {
   if (typeof window === 'undefined') return false
   if (!force && serverAvailableCache !== null) {
@@ -128,30 +160,42 @@ export async function hydrateCatalogFromServer(force = false): Promise<boolean> 
         headers: { Accept: 'application/json' },
       })
       const contentType = res.headers.get('content-type') || ''
-      if (!res.ok || !contentType.includes('application/json')) {
-        serverAvailableCache = false
-        return false
-      }
-      const json = await res.json()
-      if (!json || json.ok !== true || json.server !== true || !json.data) {
-        serverAvailableCache = false
-        return false
+      if (res.ok && contentType.includes('application/json')) {
+        const json = await res.json()
+        if (json && json.ok === true && json.server === true && json.data) {
+          serverStateCache = normalizeServerData(json.data, false)
+          serverAvailableCache = true
+          notifyCatalogUpdated()
+          return true
+        }
       }
 
-      const data = json.data
-      serverStateCache = {
-        edits: data.edits && typeof data.edits === 'object' && !Array.isArray(data.edits) ? data.edits : {},
-        galleries:
-          data.galleries && typeof data.galleries === 'object' && !Array.isArray(data.galleries)
-            ? data.galleries
-            : {},
-        customProducts: Array.isArray(data.customProducts) ? data.customProducts : [],
-        deletedIds: Array.isArray(data.deletedIds) ? data.deletedIds : [],
-        updatedAt: data.updatedAt || null,
+      // On localhost preview (no PHP runtime), try live production catalog or local preview snapshot
+      const isLocal =
+        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      if (isLocal) {
+        const previewUrls = [`${LIVE_ORIGIN}/api/catalog.php`, '/api/catalog-preview.json']
+        for (const url of previewUrls) {
+          try {
+            const pRes = await fetch(url, { method: 'GET', cache: 'no-store' })
+            const pCt = pRes.headers.get('content-type') || ''
+            if (pRes.ok && pCt.includes('application/json')) {
+              const pJson = await pRes.json()
+              if (pJson && pJson.ok === true && pJson.data) {
+                serverStateCache = normalizeServerData(pJson.data, true)
+                serverAvailableCache = true
+                notifyCatalogUpdated()
+                return true
+              }
+            }
+          } catch {
+            // try next fallback
+          }
+        }
       }
-      serverAvailableCache = true
-      notifyCatalogUpdated()
-      return true
+
+      serverAvailableCache = false
+      return false
     } catch {
       serverAvailableCache = false
       return false
